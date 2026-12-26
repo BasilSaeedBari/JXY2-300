@@ -1,0 +1,13 @@
+deliv_id,title,release_path,linked_reqs,owner,status
+DEL-001,Master CAD Assembly (.sc / STEP),release/cad/,REQ-FRM-002;REQ-FRM-003;REQ-XYG-001,TBD (CAD Engineer),NOT STARTED
+DEL-002,Sheet-Metal DXF Flat Patterns,release/dxf/,REQ-FRM-003;REQ-ZAX-001;REQ-UI-001;REQ-XYG-002,TBD (CAD Engineer),NOT STARTED
+DEL-003,Printed Part STLs (Phase 1 pack),release/stl/,REQ-XYG-002;REQ-TOOL-001;REQ-EXT-001;REQ-PRB-001,TBD (CAD Engineer),NOT STARTED
+DEL-004,Fabrication & Bend Drawings (PDF),release/drawings/,REQ-FRM-003;REQ-ZAX-001;REQ-UI-001,TBD (CAD Engineer),NOT STARTED
+DEL-005,Engineering BOM (price-free CSV/XLSX),release/bom/,REQ-FRM-001;REQ-FRM-004;REQ-XYG-005;REQ-XYG-006;REQ-ELEC-001,TBD (Systems Lead),NOT STARTED
+DEL-006,Wiring Diagram & Grounding Schematic,release/wiring/,REQ-ELEC-002;REQ-ELEC-003;REQ-ELEC-004;REQ-PRB-003;REQ-PRB-005,TBD (Electronics Lead),NOT STARTED
+DEL-007,Marlin 2.x Firmware Config & Build,release/firmware/,REQ-FW-001;REQ-FW-002;REQ-FW-003;REQ-UI-002;REQ-UI-003,TBD (Firmware Lead),NOT STARTED
+DEL-008,Step-by-Step Assembly Guide,release/docs/,REQ-FRM-002;REQ-ZAX-002;REQ-ZAX-003;REQ-ZAX-004,TBD (Doc Lead),NOT STARTED
+DEL-009,User & Calibration Guide,release/docs/,REQ-UI-002;REQ-UI-003;REQ-UI-004;REQ-ELEC-005;REQ-FW-002,TBD (Doc Lead),NOT STARTED
+DEL-010,"Safety Checks (Electrical, Grounding, Phase 2 AC)",release/safety/,REQ-BED-003;REQ-BED-004;REQ-PRB-005;REQ-ELEC-002,TBD (Safety Lead),NOT STARTED
+DEL-011,Acceptance Test Records,release/tests/,All Phase 1 REQs,TBD (QA Lead),NOT STARTED
+DEL-012,Third-Party License Attributions,release/licenses/,REQ-PRB-001,TBD (Systems Lead),IN PROGRESS

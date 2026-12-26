@@ -1,0 +1,22 @@
+# Work Breakdown Structure (WBS)
+
+- **1.0 Reference & SEPM Baseline** *(COMPLETE — awaiting approval)*
+  - 1.1 Inventory, measurement & cross-check (`lookup/`, `builds/`)
+  - 1.2 Requirements, acceptance tests, deliverables & reuse register (`sepm/`, `tests/`, `reuse/`)
+- **2.0 Approval Gate & Bench Proofs** *(NEXT)*
+  - 2.1 Resolve CR-001 to CR-005 & supply missing refs (if any)
+  - 2.2 Measure local COTS samples (2004 LCD PCB, CRMS bend coupon, TR8 leadscrew lead)
+  - 2.3 Build & belt-test single 625ZZ washer-flange idler stack (D17)
+- **3.0 Phase 1 CAD (SolidCraft)** *(HOLD until approval)*
+  - 3.1 `cad/FRM` — bent CRMS frame, corners, motor/idler mounts, angled front bezel
+  - 3.2 `cad/ZAX` — bent CRMS bed carriage, static rod holders, bottom-deck triple-Z belt drive
+  - 3.3 `cad/BED` — 3-point kinematic decoupled cold bed (reserve Phase 2 heater path)
+  - 3.4 `cad/XYG` — flat steel + printed hybrid XY joiners, double-shear 625ZZ idlers
+  - 3.5 `cad/TOOL`, `cad/EXT`, `cad/PRB` — printed X-carriage, V6/MK8, Wade's extruder, BFPTouch
+  - 3.6 `cad/ELEC`, `cad/UI` — Mega/RAMPS/SMPS/5V-buck bay, external USB-B, grounding
+- **4.0 Firmware, Build & Phase 1 Verification**
+  - 4.1 Marlin 2.x config (`cad/FW` → `release/firmware/`)
+  - 4.2 Prototype fabrication, assembly, wiring & grounding check
+  - 4.3 Execute `tests/acceptance.md` (Phase 1) & record evidence in `tests/records/`
+- **5.0 Phase 2 — Heated Bed Add-On** *(Deferred per D22/D23)*
+- **6.0 Release Package** (`release/`)

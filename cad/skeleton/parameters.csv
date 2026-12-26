@@ -1,0 +1,123 @@
+name,unit,expression,value,comment,favorite
+SHEET_T,mm,1.6 mm,1.6,DOCUMENTED (vendor): CRMS 16 ga sheet thickness,false
+SHOP_R_IN,mm,2.0 mm,2,DOCUMENTED (vendor): 90 deg air-bend inside radius (V=12 mm),false
+SHOP_MIN_FLANGE,mm,10.0 mm,10,DOCUMENTED (vendor): Min flange OML to cut edge,false
+SHOP_MIN_HOLE_TO_BEND,mm,8.0 mm,8,DOCUMENTED (vendor): Min hole/slot edge to bend tangent,false
+SHOP_K_FACTOR,,0.42,0.42,PROVISIONAL working baseline K-factor (TST-060),false
+TRAVEL_X,mm,300 mm,300,CONFIRMED (D03): Usable X print travel,false
+TRAVEL_Y,mm,300 mm,300,CONFIRMED (D03): Usable Y print travel,false
+TRAVEL_Z,mm,300 mm,300,CONFIRMED (D03): Usable Z print travel,false
+PLATE_X,mm,310 mm,310,CONFIRMED (D21): Build plate width,false
+PLATE_Y,mm,310 mm,310,CONFIRMED (D21): Build plate depth,false
+ROD_DIA,mm,10 mm,10,"CONFIRMED (D10): Smooth rod OD on X, Y, and Z",false
+T8_DIA,mm,8 mm,8,"CONFIRMED (D11): T8 leadscrew OD (2mm pitch, 4-start, 8mm lead)",false
+BELT_T,mm,1.38 mm,1.38,CONFIRMED: GT2 6 mm timing belt thickness (half-thickness = 0.69 mm),false
+PULLEY_20T_PD,mm,12.7324 mm,12.7324,CONFIRMED (D18): 20T GT2 pitch diameter (R_p = 6.3662 mm),false
+IDLER_625ZZ_OD,mm,16 mm,16,"CONFIRMED (D17): Non-flanged 625ZZ OD (R = 8.0; eff belt R_i = 8.69 mm)",false
+IDLER_625ZZ_W,mm,5 mm,5,CONFIRMED (D17): Non-flanged 625ZZ width,false
+IDLER_WASHER_OD,mm,18 mm,18,CONFIRMED (D17): Large M5 flange washer min OD,false
+NEMA17_W,mm,42 mm,42,CONFIRMED (BREP B08): NEMA 17 faceplate width,false
+LCD_PCB_W,mm,150 mm,150,CONFIRMED (BREP B25): RepRap LCD 2004 PCB width,false
+LCD_PCB_H,mm,55 mm,55,CONFIRMED (BREP B25): RepRap LCD 2004 PCB height,false
+LCD_DEPTH,mm,36.3 mm,36.3,CONFIRMED (BREP B25): RepRap LCD 2004 assembly depth,false
+BFP_W,mm,24.5 mm,24.5,CONFIRMED (BREP B02): BFPTouch main body width,false
+BFP_H,mm,46.5 mm,46.5,CONFIRMED (BREP B02): BFPTouch main body height,false
+BFP_D,mm,23.9 mm,23.9,CONFIRMED (BREP B02): BFPTouch main body depth,false
+SW_L,mm,12.9 mm,12.9,CONFIRMED (BREP B24): Micro limit switch body length,false
+SW_W,mm,6.6 mm,6.6,CONFIRMED (BREP B24): Micro limit switch body width,false
+SW_H,mm,5.9 mm,5.9,CONFIRMED (BREP B24): Micro limit switch body height,false
+PROV_LM10LUU_OD,mm,19 mm,19,"PROVISIONAL: Standard ISO LM10LUU OD; measure local bearing sample",false
+PROV_LM10LUU_LEN,mm,55 mm,55,"PROVISIONAL: Standard ISO LM10LUU length; measure local bearing sample",false
+PROV_NEMA17_LEN,mm,48 mm,48,PROVISIONAL: Worst-case salvaged NEMA 17 body length,false
+PROV_KFL08_L,mm,48 mm,48,PROVISIONAL: KFL08 bottom flange length (avail TBD),false
+PROV_KFL08_W,mm,27 mm,27,PROVISIONAL: KFL08 bottom flange width (avail TBD),false
+PROV_KFL08_H,mm,12 mm,12,"PROVISIONAL: KFL08 bottom flange height (measure real sample, RSK-010)",false
+PROV_KFL08_COLLAR_H,mm,3 mm,3,PROVISIONAL (D11): KFL08 inner-race axial load collar,false
+PROV_FLOAT_MOUNT_W,mm,40 mm,40,PROVISIONAL (D12): T8 XY-float / Z-rigid nut mount keep-out width,false
+PROV_FLOAT_MOUNT_H,mm,18 mm,18,PROVISIONAL (D12): T8 XY-float / Z-rigid nut mount keep-out height,false
+PROV_PULLEY_H,mm,16 mm,16,PROVISIONAL: 20T GT2 pulley overall height,false
+PROV_IDLER_STACK_H,mm,10 mm,10,PROVISIONAL: D17 625ZZ + plain + large M5 washer stack,false
+PROV_JOINER_PLATE_T,mm,1.6 mm,1.6,PROVISIONAL (D07): Flat CRMS XY joiner plate thickness,false
+PROV_BED_PLATE_T,mm,4 mm,4,PROVISIONAL: 310x310 glass/Al build plate thickness,false
+PROV_KINEMATIC_H,mm,22 mm,22,PROVISIONAL: 3-pt kinematic mount + Phase 2 AC heater clearance,false
+PROV_BED_CARR_H,mm,25 mm,25,PROVISIONAL: Bent 1.6 mm CRMS bed carriage stiffener depth,false
+PROV_V6_LEN,mm,62.5 mm,62.5,PROVISIONAL: E3D V6 groove-mount top to nozzle tip,false
+PROV_TOOL_NOZ_Y,mm,'-28 mm,-28,PROVISIONAL: Nozzle Y offset in front (-Y) of X-rod plane,false
+PROV_TOOL_FRONT,mm,28 mm,28,PROVISIONAL: 4010 hotend fan + shroud extent in front of nozzle,false
+PROV_TOOL_LEFT,mm,46 mm,46,PROVISIONAL: Toolhead -X margin from nozzle (sets XYJ_INNER_X),false
+PROV_TOOL_RIGHT,mm,44 mm,44,PROVISIONAL: Toolhead +X extent from nozzle (5015 blower),false
+PROV_BFP_X_OFF,mm,'-25 mm,-25,PROVISIONAL (IF-003): Target <=25 mm (flag 1.6mm heatsink gap for TOOL),false
+PROV_BFP_Y_OFF,mm,0 mm,0,PROVISIONAL (IF-003): BFPTouch Y offset from nozzle,false
+PROV_SMPS_L,mm,200 mm,200,PROVISIONAL: 12V 10-15A SMPS length,false
+PROV_SMPS_W,mm,110 mm,110,PROVISIONAL: 12V 10-15A SMPS width,false
+PROV_SMPS_H,mm,50 mm,50,PROVISIONAL: 12V 10-15A SMPS height,false
+PROV_RAMPS_L,mm,110 mm,110,PROVISIONAL: Mega 2560 + RAMPS 1.4/1.6 length,false
+PROV_RAMPS_W,mm,65 mm,65,PROVISIONAL: Mega 2560 + RAMPS width,false
+PROV_RAMPS_H,mm,45 mm,45,PROVISIONAL: Mega 2560 + RAMPS height,false
+PROV_BUCK_L,mm,45 mm,45,PROVISIONAL: Dedicated 5V SG90 buck converter length,false
+PROV_BUCK_W,mm,22 mm,22,PROVISIONAL: Dedicated 5V SG90 buck converter width,false
+PROV_BUCK_H,mm,15 mm,15,PROVISIONAL: Dedicated 5V SG90 buck converter height,false
+PROV_SSR_L,mm,63 mm,63,PROVISIONAL (D22): Phase 2 SSR reserved keep-out length,false
+PROV_SSR_W,mm,45 mm,45,PROVISIONAL (D22): Phase 2 SSR reserved keep-out width,false
+PROV_SSR_H,mm,25 mm,25,PROVISIONAL (D22): Phase 2 SSR reserved keep-out height,false
+PROV_EXT_W,mm,60 mm,60,PROVISIONAL (D19): Frame-mounted Bowden extruder width,false
+PROV_EXT_D,mm,55 mm,55,PROVISIONAL (D19): Frame-mounted Bowden extruder depth,false
+PROV_EXT_H,mm,65 mm,65,PROVISIONAL (D19): Frame-mounted Bowden extruder height,false
+PROV_PAR_X_RODS,mm,0.10 mm,0.1,PROVISIONAL (IF-002): X-axis rod parallelism tolerance,false
+PROV_PAR_Y_RODS,mm,0.15 mm,0.15,PROVISIONAL (IF-017): Y-axis rod parallelism tolerance,false
+PROV_PAR_Z_RODS,mm,0.15 mm,0.15,PROVISIONAL (IF-018): Z-axis rod parallelism tolerance,false
+BELT_R_IDLER,mm,IDLER_625ZZ_OD / 2 + BELT_T / 2,8.69,Smooth 625ZZ effective belt centreline radius (8.69 mm),false
+BELT_R_PULLEY,mm,PULLEY_20T_PD / 2,6.3662,20T GT2 pitch radius (6.3662 mm),false
+FRAME_COL_W,mm,24 mm,24,Skeleton corner bar envelope width (Option B adopted for FRM detail),false
+ELEC_BAY_H,mm,110 mm,110,Enclosed electronics & Z-drive bay height,false
+X_ROD_SPACING_Z,mm,50 mm,50,Vertical X-rod C-C spacing (IF-002),false
+BELT_Z_OFF,mm,7.5 mm,7.5,CoreXY Belt A (+7.5 -> 582.5) and Belt B (-7.5 -> 567.5),false
+XYJ_IDLER_Y_OFF,mm,10 mm,10,"XY joiner idler Y offset (+/-7.5 mm -> 15 mm C-C, clears neighbor sleeves)",false
+XYJ_Y_LEN,mm,PROV_LM10LUU_LEN + 10 mm,65,XY joiner Y length (65 mm),false
+XYJ_INNER_X,mm,TRAVEL_X / 2 + PROV_TOOL_LEFT + 6 mm,202,"XY joiner inner face |X| (202 mm; clear span 404 mm)",false
+XY_IDLER_X,mm,XYJ_INNER_X + 10 mm,212,XY joiner & rear 625ZZ idler |X| (212 mm -> moving Y-span at 220.69 mm),false
+Y_ROD_X,mm,XYJ_INNER_X + 34 mm,236,Y-axis 10 mm smooth rod center |X| (236 mm -> >=2.02 mm wall-to-belt),false
+XYJ_OUTER_X,mm,Y_ROD_X + 14 mm,250,"XY joiner outer face |X| (250 mm; NO return-belt slot)",false
+XY_FRONT_IN_IDLER_X,mm,XY_IDLER_X + 2 * BELT_R_IDLER,229.38,"Front-inner 625ZZ idler |X| (229.38 mm; east tangent = 220.69 mm EXACT)",false
+XY_FRONT_OUT_IDLER_X,mm,XYJ_OUTER_X + 2 mm,252,Front-outer 625ZZ idler |X| (252 mm -> outboard return belt at 260.69 mm),false
+XYMOT_X,mm,XY_FRONT_OUT_IDLER_X + BELT_R_IDLER - BELT_R_PULLEY,254.3238,"Rear XY motor |X| (254.3238 mm; outer tangent = 260.69 mm EXACT)",false
+XYJ_INNER_H,mm,X_ROD_SPACING_Z + ROD_DIA + 8 mm,68,XY joiner printed block height (68 mm),false
+FRAME_INNER_X_HALF,mm,XYMOT_X + NEMA17_W / 2 + 2.6762 mm,278,Half inner chamber X (278 mm -> outer bar envelope X = 604 mm),false
+FRAME_OUTER_X,mm,2 * (FRAME_INNER_X_HALF + FRAME_COL_W),604,"Outer skeleton bar envelope X (604 mm; Option B sheet frame saves ~45 mm)",false
+Y_XROD_MIN,mm,'-TRAVEL_Y / 2 - PROV_TOOL_NOZ_Y,-122,X-rod Y at front travel limit (-122 mm),false
+Y_XROD_MAX,mm,TRAVEL_Y / 2 - PROV_TOOL_NOZ_Y,178,X-rod Y at rear travel limit (+178 mm),false
+FRAME_INNER_Y_FRONT,mm,'-TRAVEL_Y / 2 - PROV_TOOL_FRONT - 34 mm,-212,Front inner frame wall Y (-212 mm),false
+XY_FRONT_IDLER_Y,mm,FRAME_INNER_Y_FRONT + 20 mm,-192,"Front double-idler pair Y (-192 mm; horizontal front link at -200.69)",false
+Y_ROD_Y_MIN,mm,'-176 mm,-176,Y-rod front clamp Y (behind front idlers at -192),false
+Y_ROD_Y_MAX,mm,226 mm,226,Y-rod rear clamp Y (in front of rear belt cross-spans),false
+XY_REAR_IDLER_Y,mm,Y_XROD_MAX + XYJ_Y_LEN / 2 + 13.5 mm,224,Rear opposite-belt 625ZZ idler Y (+224 mm),false
+XYMOT_Y,mm,Y_XROD_MAX + XYJ_Y_LEN / 2 + 37.5 mm,248,Rear XY motor shaft Y (+248 mm),false
+FRAME_INNER_Y_REAR,mm,XYMOT_Y + NEMA17_W / 2 + 6 mm,275,Rear inner frame wall Y (+275 mm),false
+FRAME_OUTER_Y_FRONT,mm,FRAME_INNER_Y_FRONT - FRAME_COL_W,-236,Outer frame front face Y (-236 mm),false
+FRAME_OUTER_Y_REAR,mm,FRAME_INNER_Y_REAR + FRAME_COL_W,299,Outer frame rear face Y (+299 mm),false
+FRAME_OUTER_Y,mm,FRAME_OUTER_Y_REAR - FRAME_OUTER_Y_FRONT,535,Outer frame Y depth (535 mm),false
+Z_BOT_HOLDER_H,mm,18 mm,18,Static bent CRMS Z rod holder height (slotted),false
+Z_OVERTRAVEL,mm,5 mm,5,Z mechanical overtravel margin per end,false
+Z_CARR_TOP_ZMAX,mm,ELEC_BAY_H + Z_BOT_HOLDER_H + Z_OVERTRAVEL + PROV_LM10LUU_LEN,188,Bed carriage top Z at Z=300 (188 mm),false
+Z_NOZZLE_TIP,mm,Z_CARR_TOP_ZMAX + PROV_KINEMATIC_H + PROV_BED_PLATE_T + TRAVEL_Z,514,Nozzle tip Z / Z=0 print plane (514 mm),false
+Z_GANTRY,mm,Z_NOZZLE_TIP + 61 mm,575,XY gantry & Y-rod centerline Z (575 mm),false
+FRAME_OUTER_Z,mm,Z_GANTRY + X_ROD_SPACING_Z / 2 + 30 mm,630,Outer frame Z height (630 mm),false
+Z_ROD_X,mm,PLATE_X / 2 + 40 mm,195,Z guide rod |X| (195 mm),false
+Z_ROD_Y,mm,0 mm,0,Z guide rod Y,false
+Z_ROD_LEN,mm,Z_CARR_TOP_ZMAX + TRAVEL_Z + Z_OVERTRAVEL + Z_BOT_HOLDER_H - ELEC_BAY_H,401,Z smooth rod length (401 mm),false
+X_ROD_LEN,mm,2 * (XYJ_INNER_X + 28 mm),460,"X smooth rod length (460 mm; 28 mm socket depth each side)",false
+Y_ROD_LEN,mm,Y_ROD_Y_MAX - Y_ROD_Y_MIN,402,Y smooth rod length (402 mm),false
+Z_SCREW_FX,mm,180 mm,180,FIXED front T8 leadscrew |X|,false
+Z_SCREW_FY,mm,'-140 mm,-140,FIXED front T8 leadscrew Y,false
+Z_SCREW_RY,mm,190 mm,190,FIXED rear-center T8 leadscrew Y,false
+Z_IDLER_X,mm,30 mm,30,Z closed-belt backside 625ZZ idler |X|,false
+Z_IDLER_Y,mm,'-65 mm,-65,Z closed-belt backside 625ZZ idler Y,false
+Z_MOT_Y,mm,'-118 mm,-118,Z NEMA 17 nominal Y (tension slot +/-15mm -> -133..-103),false
+Z_MOT_SLOT_HALF,mm,15 mm,15,ADOPTED (Rev 7): Z motor tension slot half-travel +/-15 mm,false
+Z_BELT_Z,mm,ELEC_BAY_H - SHEET_T - 12.4 mm,96,Z closed-loop GT2 belt plane Z (96.0 mm),false
+T8_LEN,mm,400 mm,400,Standard uncut COTS 400 mm T8 leadscrew,false
+T8_BOT_Z,mm,Z_BELT_Z - PROV_PULLEY_H / 2,88,T8 bottom Z flush w/ 20T pulley (88.0 mm),false
+T8_TOP_Z,mm,T8_BOT_Z + T8_LEN,488,T8 free top Z (488.0 mm),false
+POSE_X,mm,0 mm,0,"Live nozzle X pose in [-150, +150]",false
+POSE_Y,mm,0 mm,0,"Live nozzle Y pose in [-150, +150]",false
+POSE_Z,mm,150 mm,150,"Live print height Z in [0, 300]",false

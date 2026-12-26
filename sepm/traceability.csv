@@ -1,0 +1,67 @@
+decision,req_id,subsystem,reuse_or_new,deliverables,test_id,phase
+D01,REQ-XYG-001,XYG,"NEW (flat steel + printed hybrid, 10 mm rods + LM10LUU, 625ZZ double-shear; HyperCube B11 REF)",DEL-001;DEL-002;DEL-003;DEL-005,TST-001,Phase 1
+D02,REQ-FRM-001,FRM,NEW (open 1.6 mm CRMS frame + enclosed elec bay + opt. acrylic mounts),DEL-001;DEL-002;DEL-004;DEL-005,TST-002,Phase 1
+D03,REQ-FRM-002a,FRM,NEW (open 1.6 mm CRMS frame + enclosed elec bay + opt. acrylic mounts),DEL-001;DEL-002;DEL-004;DEL-005,TST-003,Phase 1
+D03,REQ-FRM-002b,FRM,NEW (open 1.6 mm CRMS frame + enclosed elec bay + opt. acrylic mounts),DEL-001;DEL-002;DEL-004;DEL-005,TST-004,Phase 1
+D03,REQ-FRM-002c,FRM,NEW (open 1.6 mm CRMS frame + enclosed elec bay + opt. acrylic mounts),DEL-001;DEL-002;DEL-004;DEL-005,TST-005,Phase 1
+D04,REQ-FRM-003a,FRM,NEW (open 1.6 mm CRMS frame + enclosed elec bay + opt. acrylic mounts),DEL-001;DEL-002;DEL-004;DEL-005,TST-006,Phase 1
+D04,REQ-FRM-003b,FRM,NEW (open 1.6 mm CRMS frame + enclosed elec bay + opt. acrylic mounts),DEL-001;DEL-002;DEL-004;DEL-005,TST-007,Phase 1
+D04,REQ-FRM-003c,FRM,NEW (open 1.6 mm CRMS frame + enclosed elec bay + opt. acrylic mounts),DEL-001;DEL-002;DEL-004;DEL-005,TST-008,Phase 1
+D05,REQ-ZAX-001a,ZAX,"NEW (FIXED 3x T8 triangle, 2x 10 mm rods + LM10LUU, fixed flanges, slotted Z motor mount)",DEL-001;DEL-002;DEL-004;DEL-008,TST-009,Phase 1
+D05,REQ-ZAX-001b,ZAX,"NEW (FIXED 3x T8 triangle, 2x 10 mm rods + LM10LUU, fixed flanges, slotted Z motor mount)",DEL-001;DEL-002;DEL-004;DEL-008,TST-010,Phase 1
+D06,REQ-UI-001,UI,ASIS + NEW (R036 LCD 2004 BREP + bezel cutout),DEL-002;DEL-006;DEL-009,TST-011,Phase 1
+D07,REQ-XYG-002a,XYG,"NEW (flat steel + printed hybrid, 10 mm rods + LM10LUU, 625ZZ double-shear; HyperCube B11 REF)",DEL-001;DEL-002;DEL-003;DEL-005,TST-012,Phase 1
+D07,REQ-XYG-002b,XYG,"NEW (flat steel + printed hybrid, 10 mm rods + LM10LUU, 625ZZ double-shear; HyperCube B11 REF)",DEL-001;DEL-002;DEL-003;DEL-005,TST-013,Phase 1
+D08,REQ-XYG-003,XYG,"NEW (flat steel + printed hybrid, 10 mm rods + LM10LUU, 625ZZ double-shear; HyperCube B11 REF)",DEL-001;DEL-002;DEL-003;DEL-005,TST-014,Phase 1
+D09,REQ-TOOL-001,TOOL,"MOD (R007 Plate42 / R008-R009 V6 mount, 1.75 mm Bowden)",DEL-001;DEL-003;DEL-005,TST-015,Phase 1
+D10,REQ-XYG-004a,XYG,"NEW (flat steel + printed hybrid, 10 mm rods + LM10LUU, 625ZZ double-shear; HyperCube B11 REF)",DEL-001;DEL-002;DEL-003;DEL-005,TST-016,Phase 1
+D10,REQ-XYG-004b,ZAX,NEW (2x 10 mm Z guide rods + LM10LUU separate from screws; skeleton check),DEL-001;DEL-002;DEL-004;DEL-008,TST-017,Phase 1
+D11,REQ-ZAX-002,ZAX,"NEW (FIXED 3x T8 triangle, 2x 10 mm rods + LM10LUU, fixed flanges, slotted Z motor mount)",DEL-001;DEL-002;DEL-004;DEL-008,TST-018,Phase 1
+D12,REQ-ZAX-003a,ZAX,"NEW (FIXED 3x T8 triangle, 2x 10 mm rods + LM10LUU, fixed flanges, slotted Z motor mount)",DEL-001;DEL-002;DEL-004;DEL-008,TST-019,Phase 1
+D12,REQ-ZAX-003b,ZAX,"NEW (Z motor tension slots + assembly alignment slots on deck flange holes & Z rod holders)",DEL-001;DEL-002;DEL-004;DEL-008,TST-020,Phase 1
+D13,REQ-ZAX-004,ZAX,"NEW (2-screw deck flange mount, assembly alignment slots per D12; Herator2 concept REF)",DEL-001;DEL-002;DEL-004;DEL-008,TST-021,Phase 1
+D14,REQ-BED-001,BED,"MOD (R006 kinematic concept + D12 XY-float T8 nut mounts; 310x310 plate; Phase 2 heater deferred)",DEL-001;DEL-002;DEL-010,TST-022,Phase 1
+D15,REQ-FRM-004,FRM,NEW (open 1.6 mm CRMS frame + enclosed elec bay + opt. acrylic mounts),DEL-001;DEL-002;DEL-004;DEL-005,TST-023,Phase 1
+D16,REQ-ELEC-001,ELEC,BUY + MOD (COTS + R033/R034 X/Y microswitches; PE separate from 12 V GND),DEL-005;DEL-006;DEL-010,TST-024,Phase 1
+D17,REQ-XYG-005a,XYG,"NEW (flat steel + printed hybrid, 10 mm rods + LM10LUU, 625ZZ double-shear; HyperCube B11 REF)",DEL-001;DEL-002;DEL-003;DEL-005,TST-025,Phase 1
+D17,REQ-XYG-005b,XYG,"NEW (flat steel + printed hybrid, 10 mm rods + LM10LUU, 625ZZ double-shear; HyperCube B11 REF)",DEL-001;DEL-002;DEL-003;DEL-005,TST-026,Phase 1
+D18,REQ-XYG-006,XYG,"NEW (flat steel + printed hybrid, 10 mm rods + LM10LUU, 625ZZ double-shear; HyperCube B11 REF)",DEL-001;DEL-002;DEL-003;DEL-005,TST-027,Phase 1
+D19,REQ-EXT-001,EXT,BUY (MK8 kit preferred) / fallback NEW (Wade's w/ M8 exception),DEL-003;DEL-005,TST-028,Phase 1
+D20,REQ-TOOL-002,TOOL,"MOD (R007 Plate42 / R008-R009 V6 mount, 1.75 mm Bowden)",DEL-001;DEL-003;DEL-005,TST-029,Phase 1
+D21,REQ-BED-002,BED,MOD (R006 kinematic concept; 310x310 plate; Phase 2 heater deferred),DEL-001;DEL-002;DEL-010,TST-030,Phase 1
+D22,REQ-BED-003,BED,MOD (R006 kinematic concept; 310x310 plate; Phase 2 heater deferred),DEL-001;DEL-002;DEL-010,TST-031,Phase 2
+D23,REQ-BED-004,BED,MOD (R006 kinematic concept; 310x310 plate; Phase 2 heater deferred),DEL-001;DEL-002;DEL-010,TST-032,Phase 2
+D24,REQ-ELEC-002,ELEC,BUY + MOD (COTS + R033/R034 X/Y microswitches; PE separate from 12 V GND),DEL-005;DEL-006;DEL-010,TST-033,Phase 1
+D25,REQ-ELEC-003,ELEC,BUY + MOD (COTS + R033/R034 X/Y microswitches; PE separate from 12 V GND),DEL-005;DEL-006;DEL-010,TST-034,Phase 1
+D26,REQ-ELEC-004,ELEC,BUY + MOD (COTS + R033/R034 X/Y microswitches; PE separate from 12 V GND),DEL-005;DEL-006;DEL-010,TST-035,Phase 1
+D27,REQ-UI-002,UI,ASIS + NEW (R036 LCD 2004 BREP + bezel cutout),DEL-002;DEL-006;DEL-009,TST-036,Phase 1
+D28,REQ-UI-003,UI,ASIS + NEW (R036 LCD 2004 BREP + bezel cutout),DEL-002;DEL-006;DEL-009,TST-037,Phase 1
+D29,REQ-UI-004a,UI,ASIS + NEW (R036 LCD 2004 BREP + bezel cutout),DEL-002;DEL-006;DEL-009,TST-038,Phase 1
+D29,REQ-UI-004b,UI,ASIS + NEW (R036 LCD 2004 BREP + bezel cutout),DEL-002;DEL-006;DEL-009,TST-039,Phase 1
+D30,REQ-ELEC-005,ELEC,BUY + MOD (COTS + R033/R034 X/Y microswitches; PE separate from 12 V GND),DEL-005;DEL-006;DEL-010,TST-040,Phase 1
+D31,REQ-ELEC-006,ELEC,BUY + MOD (COTS + R033/R034 X/Y microswitches; PE separate from 12 V GND),DEL-005;DEL-006;DEL-010,TST-041,Phase 1
+D31,REQ-FW-001,FW,MOD (Marlin 2.x GPL-3.0),DEL-007;DEL-009,TST-042,Phase 1
+D32,REQ-PRB-001,PRB,"MUST (R001–R005 BFPTouch, always fitted, Z-min homing + ABL)",DEL-003;DEL-006;DEL-012,TST-043,Phase 1
+D33,REQ-PRB-002,PRB,"MUST (R001–R005 BFPTouch, always fitted, Z-min homing + ABL)",DEL-003;DEL-006;DEL-012,TST-044,Phase 1
+D34,REQ-PRB-003,PRB,"MUST (R001–R005 BFPTouch, always fitted, Z-min homing + ABL)",DEL-003;DEL-006;DEL-012,TST-045,Phase 1
+D35,REQ-PRB-004,PRB,"MUST (R001–R005 BFPTouch, always fitted, Z-min homing + ABL)",DEL-003;DEL-006;DEL-012,TST-046,Phase 1
+D36,REQ-PRB-005a,PRB,"MUST (R001–R005 BFPTouch, always fitted, Z-min homing + ABL)",DEL-003;DEL-006;DEL-012,TST-047,Phase 1
+D36,REQ-PRB-005b,PRB,"MUST (R001–R005 BFPTouch, always fitted, Z-min homing + ABL)",DEL-003;DEL-006;DEL-012,TST-048,Phase 1
+D37,REQ-FW-002,FW,MOD (Marlin 2.x GPL-3.0),DEL-007;DEL-009,TST-049,Phase 1
+D38,REQ-FW-003,FW,MOD (Marlin 2.x GPL-3.0),DEL-007;DEL-009,TST-050,Phase 1
+D39,REQ-FRM-005,FRM,NEW (open 1.6 mm CRMS frame + enclosed elec bay + opt. acrylic mounts),DEL-001;DEL-002;DEL-004;DEL-005,TST-051,Phase 1
+D40,REQ-FRM-006,FRM,SUPERSEDED by REQ-PRD-007,DEL-001;DEL-002;DEL-004;DEL-005,TST-052,Phase 1
+PROD,REQ-PRD-001,FRM,NEW (open 1.6 mm CRMS frame + enclosed elec bay + opt. acrylic mounts),DEL-001;DEL-002;DEL-004;DEL-005,TST-053,Phase 1
+PROD,REQ-PRD-002,XYG,"NEW (flat steel + printed hybrid, 10 mm rods + LM10LUU, 625ZZ double-shear; HyperCube B11 REF)",DEL-001;DEL-002;DEL-003;DEL-005,TST-054,Phase 1
+PROD,REQ-PRD-003,FRM,NEW (open 1.6 mm CRMS frame + enclosed elec bay + opt. acrylic mounts),DEL-001;DEL-002;DEL-004;DEL-005,TST-055,Phase 1
+PROD,REQ-PRD-004,ELEC,BUY + MOD (COTS + R033/R034 X/Y microswitches; PE separate from 12 V GND),DEL-005;DEL-006;DEL-010,TST-056,Phase 1
+PROD,REQ-PRD-005,FRM,NEW (open 1.6 mm CRMS frame + enclosed elec bay + opt. acrylic mounts),DEL-001;DEL-002;DEL-004;DEL-005,TST-057,Phase 1
+PROD,REQ-PRD-006,FRM,NEW (open 1.6 mm CRMS frame + enclosed elec bay + opt. acrylic mounts),DEL-001;DEL-002;DEL-004;DEL-005,TST-058,Phase 1
+PROD,REQ-PRD-007,FRM,NEW (open 1.6 mm CRMS frame + enclosed elec bay + opt. acrylic mounts),DEL-001;DEL-002;DEL-004;DEL-005,TST-059,Phase 1
+FAB,REQ-FAB-001,FRM,NEW (open 1.6 mm CRMS frame + enclosed elec bay + opt. acrylic mounts),DEL-001;DEL-002;DEL-004;DEL-005,TST-060,Phase 1
+OWN-Z,REQ-ZAX-005,ZAX,"NEW (FIXED 3x T8 triangle, 2x 10 mm rods + LM10LUU, fixed flanges, slotted Z motor mount)",DEL-001;DEL-002;DEL-004;DEL-008,TST-061,Phase 1
+OWN-Z,REQ-ZAX-006,ZAX,"NEW (FIXED 3x T8 triangle, 2x 10 mm rods + LM10LUU, fixed flanges, slotted Z motor mount)",DEL-001;DEL-002;DEL-004;DEL-008,TST-062,Phase 1
+OWN-Z,REQ-ZAX-007,ZAX,"NEW (FIXED 3x T8 triangle, 2x 10 mm rods + LM10LUU, fixed flanges, slotted Z motor mount)",DEL-001;DEL-002;DEL-004;DEL-008,TST-063,Phase 1
+OWN-Z,REQ-FW-004,FW,MOD (Marlin 2.x GPL-3.0),DEL-007;DEL-009,TST-064,Phase 1
+D12,REQ-ZAX-008,ZAX,"NEW (3x XY-floating / Z-rigid T8 nut mounts + free T8 screw tops per D12 restored)",DEL-001;DEL-002;DEL-003;DEL-008,TST-065,Phase 1
+D08;D17,REQ-XYG-007,XYG,"NEW (0-DOF tangent-and-arc belts on pitch/eff radii + open joiner/bracket belt channels >= 1.5 mm clearance)",DEL-001;DEL-002;DEL-003;DEL-005,TST-066,Phase 1

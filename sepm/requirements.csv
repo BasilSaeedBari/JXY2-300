@@ -1,0 +1,67 @@
+req_id,source_decision,subsystem,priority,phase,statement
+REQ-XYG-001,D01,XYG,MUST,Phase 1,The motion system shall use a CoreXY belt architecture drawn from scratch in SolidCraft (HyperCube B11 = REF only).
+REQ-FRM-001,D02,FRM,MUST,Phase 1,Every BOM item shall be individually sourceable through local channels without importing a full printer kit.
+REQ-FRM-002a,D03,FRM,MUST,Phase 1,The printer shall achieve unobstructed X travel of at least 300.0 mm.
+REQ-FRM-002b,D03,FRM,MUST,Phase 1,The printer shall achieve unobstructed Y travel of at least 300.0 mm.
+REQ-FRM-002c,D03,FRM,MUST,Phase 1,The printer shall achieve unobstructed Z travel of at least 300.0 mm.
+REQ-FRM-003a,D04,FRM,MUST,Phase 1,"Open static frame (Option B: bent side/rear windowed panels + closed top perimeter ring + front lower electronics bay wall + front top cross member carrying Y-rod front ends & front idler pairs; 2-edge C-bends + tab-and-slot only, no 4-edge box flanges), enclosed electronics bay, motor mounts, and rear idler mounts shall be fiber-cut 1.6 mm CRMS (16 ga) per sepm/fab_constraints.md; frame includes mounting points for optional outer acrylic panels (printer must work without them)."
+REQ-FRM-003b,D04,FRM,MUST,Phase 1,"All 90° air bends shall use SHOP_R_IN = 2.0 mm, V = 12.0 mm, and minimum flange SHOP_MIN_FLANGE >= 10.0 mm."
+REQ-FRM-003c,D04,FRM,MUST,Phase 1,All holes and slots on bent sheet parts shall maintain edge-to-bend distance >= SHOP_MIN_HOLE_TO_BEND (8.0 mm).
+REQ-ZAX-001a,D05,ZAX,MUST,Phase 1,The Z-axis bed carriage shall be fabricated from laser-cut and bent 1.6 mm CRMS per sepm/fab_constraints.md.
+REQ-ZAX-001b,D05,ZAX,MUST,Phase 1,The static Z rod holders shall be fabricated from laser-cut and bent 1.6 mm CRMS per sepm/fab_constraints.md.
+REQ-UI-001,D06,UI,MUST,Phase 1,"The angled sheet-metal front bezel shall have laser-cut apertures matching the RepRap LCD 2004 BREP (window 98.0x40.5 mm, encoder Ø7.5 mm, reset Ø7.0 mm, buzzer Ø13.0 mm; PCB 150.0x55.0 mm)."
+REQ-XYG-002a,D07,XYG,MUST,Phase 1,"XY joiner rod and bearing blocks shall be 3D printed in PETG, ABS, or ASA."
+REQ-XYG-002b,D07,XYG,MUST,Phase 1,"Each XY joiner printed block shall be sandwiched top and bottom between flat, unbent laser-cut steel plates (1.6 mm CRMS to start; confirm by joiner prototype)."
+REQ-XYG-003,D08,XYG,MUST,Phase 1,Every XY idler pulley shaft shall be supported in double shear through flat steel plates.
+REQ-TOOL-001,D09,TOOL,MUST,Phase 1,The toolhead and X-carriage shall be 100% 3D printed.
+REQ-XYG-004a,D10,XYG,MUST,Phase 1,The X-axis and Y-axis shall each use two 10.0 mm OD smooth rods with LM10LUU linear bearings; verify LM10LUU length against travel and carriage space in CAD.
+REQ-XYG-004b,D10,ZAX,MUST,Phase 1,The Z-axis shall use smooth rods separate from the leadscrews: start with two 10.0 mm OD rods + LM10LUU bearings and confirm by skeleton constraint check (report if it fails).
+REQ-ZAX-002,D11,ZAX,MUST,Phase 1,"Z drive is FIXED: three T8 leadscrews (2 mm pitch, 4-start, 8 mm lead; Z = 400 steps/mm @ 1.8° motor, 1/16, 1:1; verify step angle per unit) in a triangle (2 front corners, 1 rear centre), one NEMA 17 under deck (20T 5 mm pulley) driving all three screws (20T 8 mm pulleys) via one closed GT2 belt. Do not change screw count or layout."
+REQ-ZAX-003a,D12,ZAX,MUST,Phase 1,"The bed shall use a three-point tripod layout (two front corners, one rear center)."
+REQ-ZAX-003b,D12,ZAX,MUST,Phase 1,"Belt tensioning slots (+/-15 mm, Z_MOT_Y -103..-133 mm) shall be placed on the Z motor mount; bottom CRMS deck leadscrew-flange screw holes and Z rod holders shall be slotted for alignment at assembly (distinct from belt tensioning)."
+REQ-ZAX-004,D13,ZAX,MUST,Phase 1,"Each leadscrew bearing flange shall bolt directly with two screws through the flat bottom CRMS deck (slotted for assembly alignment per D12; new design, Herator2 concept only; CR-003)."
+REQ-BED-001,D14,BED,MUST,Phase 1,"The bed carriage shall provide three-point kinematic decoupling so thermal expansion cannot bind Z rods or leadscrews, working alongside the XY-floating, Z-rigid T8 nut mounts (D12)."
+REQ-FRM-004,D15,FRM,MUST,Phase 1,Our own structural and mechanical joints shall use metric M3 or M5 fasteners (hardware belonging to bought parts is exempt). Approved exceptions: BFPTouch 2x 2x8 mm SG90 screws (CR-004); M8 hobbed bolt only if Wade's fallback is used (D19).
+REQ-ELEC-001,D16,ELEC,MUST,Phase 1,"Motion axes shall use locally sourced or salvaged NEMA 17 stepper motors; verify step angle (1.8° vs 0.9°) on ALL motors (X, Y, Z, and E) per unit."
+REQ-XYG-005a,D17,XYG,MUST,Phase 1,Each smooth idler and Z-belt tensioner shall use exactly one non-flanged 625ZZ bearing (5x16x5 mm) on an M5 bolt.
+REQ-XYG-005b,D17,XYG,MUST,Phase 1,Each side of the 625ZZ bearing shall have one ~10 mm OD plain M5 washer followed by one >=18 mm OD large M5 washer (or printed flange fallback).
+REQ-XYG-006,D18,XYG,MUST,Phase 1,"The printer shall standardize on two 20T aluminum GT2 pulley SKUs: 5 mm bore (for X, Y, and Z motors) and 8 mm bore (for the three T8 leadscrews) per CR-007."
+REQ-EXT-001,D19,EXT,SHOULD,Phase 1,"Extruder shall be Bowden, mounted on the frame. Prefer a bought MK8-type kit (availability TBD); fallback is 3D-printed 3:1/4:1 herringbone Wade's with approved M8 hobbed bolt."
+REQ-TOOL-002,D20,TOOL,MUST,Phase 1,"Hotend shall be a V6 hotend for 1.75 mm filament with standardized nozzles, heatbreaks, thermistors, and heater cartridges. Owner picks (availability TBD): 12 V 40 W V6 heater, 100k NTC thermistor, 4010 hotend fan (12 V), and 5015 part-cooling blower (12 V)."
+REQ-BED-002,D21,BED,MUST,Phase 1,Build plate shall be a locally cut 310 x 310 mm glass or aluminum plate delivering a 300 x 300 mm usable print area.
+REQ-BED-003,D22,BED,MUST,Phase 2,"A 220 V AC silicone or nichrome heated bed switched by relay/SSR shall be added after Phase 1; Phase 1 CAD shall reserve space, mounting, and wiring path."
+REQ-BED-004,D23,BED,SHOULD,Phase 2,Heated bed heating wire loops shall be routed denser near the outer perimeter.
+REQ-ELEC-002,D24,ELEC,MUST,Phase 1,The DC bus shall operate on a 12 V 10A–15A SMPS power supply.
+REQ-ELEC-003,D25,ELEC,MUST,Phase 1,Control electronics shall use an Arduino Mega 2560 + RAMPS 1.4/1.6 shield with diode D1 installed.
+REQ-ELEC-004,D26,ELEC,MUST,Phase 1,Stepper drivers shall be plug-in A4988 modules configured for 1/16 microstepping.
+REQ-UI-002,D27,UI,MUST,Phase 1,The display shall be a standard 20x4 (2004) character LCD.
+REQ-UI-003,D28,UI,MUST,Phase 1,The printer shall support standalone printing from a full-size SD card slot.
+REQ-UI-004a,D29,UI,MUST,Phase 1,The front UI shall include one click-wheel rotary encoder.
+REQ-UI-004b,D29,UI,MUST,Phase 1,The front UI shall include one dedicated reset or emergency-stop button.
+REQ-ELEC-005,D30,ELEC,MUST,Phase 1,The Arduino Mega USB-B port shall be accessible outside the electronics bay.
+REQ-ELEC-006,D31,ELEC,MUST,Phase 1,X and Y homing shall use mechanical micro limit switches on 10 mm rod-clamp mounts. NO Z microswitch — Z homes on BFPTouch (Z-min).
+REQ-FW-001,D31,FW,MUST,Phase 1,"Firmware shall be lean Marlin 2.x configured for CoreXY, Mega/RAMPS, A4988, 2004 LCD, X/Y microswitches, and BFPTouch Z-min homing."
+REQ-PRB-001,D32,PRB,MUST,Phase 1,"BFPTouch (Bruno Porto, Printables 454827, CC BY 4.0) shall be always fitted and used for Z-min homing, bed probing, and auto bed mesh leveling."
+REQ-PRB-002,D33,PRB,MUST,Phase 1,"BFPTouch shall use a TowerPro SG90 servo, TCST2103 optical endstop, M3x30 bolt, and cut pen spring."
+REQ-PRB-003,D34,PRB,MUST,Phase 1,The SG90 servo shall be powered from a dedicated 5 V buck converter fed by the 12 V SMPS with common ground to RAMPS.
+REQ-PRB-004,D35,PRB,MUST,Phase 1,The BFPTouch optical flag shall be solid matte black filament or painted matte black.
+REQ-PRB-005a,D36,PRB,MUST,Phase 1,BFPTouch shall be mounted clear of the hotend cooling fan exhaust path.
+REQ-PRB-005b,D36,PRB,MUST,Phase 1,"Mains protective earth (PE) shall bond the sheet-metal frame, metallic bed support, and motor chassis, kept SEPARATE from the 12 V DC return (GND). Glass build plate is excluded from continuity tests."
+REQ-FW-002,D37,FW,MUST,Phase 1,Firmware shall enable AUTO_BED_LEVELING_BILINEAR (3x3 or 5x5 grid) with the always-fitted BFPTouch.
+REQ-FW-003,D38,FW,MUST,Phase 1,Firmware shall enable leveling fade height at 10.0 mm using Marlin macros ENABLE_LEVELING_FADE_HEIGHT and DEFAULT_LEVELING_FADE_HEIGHT 10.0 (M420 Z10).
+REQ-FRM-005,D39,FRM,MUST,Phase 1,"Product target selling price is fixed at PKR 75,000 (business baseline; excluded from engineering BOM CSVs)."
+REQ-FRM-006,D40,FRM,SUPERSEDED,Phase 1,"SUPERSEDED by REQ-PRD-007 (unit build budget ceiling PKR 50,000 per D40)."
+REQ-PRD-001,PROD,FRM,MUST,Phase 1,"Usable print volume shall be >= 300 x 300 x 300 mm without colliding with clamps, bezel, or probe."
+REQ-PRD-002,PROD,XYG,MUST,Phase 1,"Dimensional print accuracy on a 20 mm calibration cube shall measure 19.80–20.20 mm on every axis (X, Y, Z)."
+REQ-PRD-003,PROD,FRM,MUST,Phase 1,"The two diagonals of each assembled frame face (X-Y, X-Z, Y-Z) shall differ by no more than 1.0 mm."
+REQ-PRD-004,PROD,ELEC,MUST,Phase 1,"Electrical safety prior to power-on: strain relief, fused mains inlet, covered/protected 12 V terminals, and mains PE continuity (< 1.0 ohm on frame, metallic bed support, and motors; PE separate from 12 V GND; glass excluded)."
+REQ-PRD-005,PROD,FRM,SHOULD,Phase 1,Total mechanical+electrical assembly time: no limit for now; record actual hours (no pass/fail).
+REQ-PRD-006,PROD,FRM,SHOULD,Phase 1,Unique custom part count (sheet + printed SKUs): no limit for now; record actual count (no pass/fail).
+REQ-PRD-007,PROD,FRM,MUST,Phase 1,"Total unit build cost (tracked in separate commercial sheet) shall be <= PKR 50,000 per D40."
+REQ-FAB-001,FAB,FRM,MUST,Phase 1,First-article check (non-blocking): compare actual bent 1.6 mm CRMS dimensions against working K=0.42 during first printer build and record in tests/records/.
+REQ-ZAX-005,OWN-Z,ZAX,MUST,Phase 1,Each T8 leadscrew bottom bearing shall carry both axial bed load and radial belt side load (candidate: KFL08 flange pillow block; local availability TBD).
+REQ-ZAX-006,OWN-Z,ZAX,MUST,Phase 1,Belt wrap angle on every Z-drive pulley (1x motor 20T 5 mm + 3x screw 20T 8 mm) shall be checked and documented to prevent tooth skipping under load.
+REQ-ZAX-007,OWN-Z,ZAX,MUST,Phase 1,"With the fully loaded bed, record whether the bed moves/drops when the Z motor is unpowered; it must not fall fast enough to cause damage (pass limit TBD owner)."
+REQ-FW-004,OWN-Z,FW,MUST,Phase 1,Marlin firmware shall keep the Z stepper driver energized while idle (e.g. DISABLE_INACTIVE_Z false).
+REQ-ZAX-008,D12,ZAX,MUST,Phase 1,"All three T8 leadscrew nut mounts shall float sideways (XY) while staying rigid vertically (Z), and all three T8 leadscrew top ends shall stay free (unconstrained)."
+REQ-XYG-007,D08;D17,XYG,MUST,Phase 1,"CoreXY and Z belt paths shall be modeled and verified as true tangent-and-arc paths on exact pitch/effective circles (20T PD 12.7324 mm / R=6.3662 mm; 625ZZ R_eff=8.69 mm) with verified toothed-side engagement on all 20T pulleys, real belt entry/exit openings in joiners and brackets providing >= 1.5 mm belt-to-edge clearance across full travel, and zero rectangular/link placeholder belt bodies."

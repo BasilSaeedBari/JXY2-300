@@ -1,0 +1,119 @@
+id,build,claim,value,unit,tag,source
+E0001,B01,build_volume,220x180x150 (MK1 upgrade sheet: 220x200x200),mm,DOCUMENTED,Inspiration/BatonCoreXY/591215-*.pdf & Baton CoreXY.xlsx
+E0002,B01,license,CC BY 4.0,-,DOCUMENTED,Inspiration/BatonCoreXY/591215-*.pdf & Baton CoreXY.xlsx
+E0003,B01,commercial_use_allowed,yes,bool,DOCUMENTED,Inspiration/BatonCoreXY/591215-*.pdf & Baton CoreXY.xlsx
+E0004,B02,build_volume,N/A (probe subsystem),mm,DOCUMENTED+MEASURED,Inspiration/BFPTouch/454827-*.pdf; SolidCraft BREP; scripts/03_batch_measure.py
+E0005,B02,license,CC BY 4.0,-,DOCUMENTED,Inspiration/BFPTouch/454827-*.pdf; SolidCraft BREP; scripts/03_batch_measure.py
+E0006,B02,commercial_use_allowed,yes,bool,DOCUMENTED,Inspiration/BFPTouch/454827-*.pdf; SolidCraft BREP; scripts/03_batch_measure.py
+E0007,B02,stl_count,10,pcs,MEASURED,work/measurements/B02.json
+E0008,B02,stl_unique_hash_count,10,pcs,MEASURED,work/measurements/B02.json
+E0009,B02,stl_total_volume,33.1,cm3,MEASURED,work/measurements/B02.json
+E0010,B03,build_volume,UNKNOWN (no PDF/BOM/README),mm,DOCUMENTED,Inspiration/BoxR/dutchman-batch-report.md
+E0011,B03,license,UNKNOWN (no license file in folder),-,DOCUMENTED,Inspiration/BoxR/dutchman-batch-report.md
+E0012,B03,commercial_use_allowed,UNKNOWN,bool,DOCUMENTED,Inspiration/BoxR/dutchman-batch-report.md
+E0013,B04,build_volume,310x300x310 (approx per PDF),mm,DOCUMENTED+MEASURED,Inspiration/BugBu 310/443703-*.pdf; work/measurements/B04.json
+E0014,B04,license,CC BY-NC 4.0,-,DOCUMENTED,Inspiration/BugBu 310/443703-*.pdf; work/measurements/B04.json
+E0015,B04,commercial_use_allowed,no,bool,DOCUMENTED,Inspiration/BugBu 310/443703-*.pdf; work/measurements/B04.json
+E0016,B04,stl_count,60,pcs,MEASURED,work/measurements/B04.json
+E0017,B04,stl_unique_hash_count,60,pcs,MEASURED,work/measurements/B04.json
+E0018,B04,stl_total_volume,2093.9,cm3,MEASURED,work/measurements/B04.json
+E0019,B05,build_volume,UNKNOWN (no BOM/spec in PDF; 500mm MGN12 rail in STEP),mm,DOCUMENTED+MEASURED,Inspiration/CoreBot V2/70571-*.pdf; work/measurements/B05.json
+E0020,B05,license,CC BY-SA 4.0,-,DOCUMENTED,Inspiration/CoreBot V2/70571-*.pdf; work/measurements/B05.json
+E0021,B05,commercial_use_allowed,yes,bool,DOCUMENTED,Inspiration/CoreBot V2/70571-*.pdf; work/measurements/B05.json
+E0022,B05,stl_count,9,pcs,MEASURED,work/measurements/B05.json
+E0023,B05,stl_unique_hash_count,9,pcs,MEASURED,work/measurements/B05.json
+E0024,B05,stl_total_volume,88.8,cm3,MEASURED,work/measurements/B05.json
+E0025,B06,build_volume,212x178x195 (per README.txt with 340x340x440 frame),mm,DOCUMENTED+MEASURED,Inspiration/CoreXYCube/README.txt & BeltedZ/README.txt; work/measurements/B06.json
+E0026,B06,license,"UNKNOWN (LICENSE.txt present, not fully parsed)",-,DOCUMENTED,Inspiration/CoreXYCube/README.txt & BeltedZ/README.txt; work/measurements/B06.json
+E0027,B06,commercial_use_allowed,UNKNOWN,bool,DOCUMENTED,Inspiration/CoreXYCube/README.txt & BeltedZ/README.txt; work/measurements/B06.json
+E0028,B06,stl_count,35,pcs,MEASURED,work/measurements/B06.json
+E0029,B06,stl_unique_hash_count,35,pcs,MEASURED,work/measurements/B06.json
+E0030,B06,stl_total_volume,1088.4,cm3,MEASURED,work/measurements/B06.json
+E0031,B06,unreadable_cad_files,4,pcs,MEASURED,lookup/files.csv
+E0032,B07,build_volume,295x245x180,mm,DOCUMENTED+MEASURED,Inspiration/Darwin Evo 3D/685181-*.pdf & RepRap Darwin Evo Public BOM.xlsx; work/measurements/B07.json
+E0033,B07,license,GPL-3.0,-,DOCUMENTED,Inspiration/Darwin Evo 3D/685181-*.pdf & RepRap Darwin Evo Public BOM.xlsx; work/measurements/B07.json
+E0034,B07,commercial_use_allowed,yes,bool,DOCUMENTED,Inspiration/Darwin Evo 3D/685181-*.pdf & RepRap Darwin Evo Public BOM.xlsx; work/measurements/B07.json
+E0035,B07,stl_count,93,pcs,MEASURED,work/measurements/B07.json
+E0036,B07,stl_unique_hash_count,91,pcs,MEASURED,work/measurements/B07.json
+E0037,B07,stl_total_volume,1519.6,cm3,MEASURED,work/measurements/B07.json
+E0038,B07,unreadable_cad_files,1,pcs,MEASURED,lookup/files.csv
+E0039,B08,build_volume,N/A (COTS component library),mm,MEASURED,work/measurements/B08.json; work/step_details.txt
+E0040,B08,license,UNKNOWN (mixed COTS models),-,DOCUMENTED,work/measurements/B08.json; work/step_details.txt
+E0041,B08,commercial_use_allowed,UNKNOWN,bool,DOCUMENTED,work/measurements/B08.json; work/step_details.txt
+E0042,B09,build_volume,Scalable; bed hole distance 209-330mm,mm,DOCUMENTED+MEASURED,Inspiration/ForkLIFT/454812-*.pdf; work/measurements/B09.json
+E0043,B09,license,CC BY-SA 4.0,-,DOCUMENTED,Inspiration/ForkLIFT/454812-*.pdf; work/measurements/B09.json
+E0044,B09,commercial_use_allowed,yes,bool,DOCUMENTED,Inspiration/ForkLIFT/454812-*.pdf; work/measurements/B09.json
+E0045,B09,stl_count,127,pcs,MEASURED,work/measurements/B09.json
+E0046,B09,stl_unique_hash_count,122,pcs,MEASURED,work/measurements/B09.json
+E0047,B09,stl_total_volume,5980.1,cm3,MEASURED,work/measurements/B09.json
+E0048,B10,build_volume,Configurable (multiple XY/Z/frame variants in 28 BOM xlsx files),mm,DOCUMENTED+MEASURED,Inspiration/HEVOrt/bom/*.xlsx & README.md; work/measurements/B10.json
+E0049,B10,license,GPL-3.0 (LICENSE.md present),-,DOCUMENTED,Inspiration/HEVOrt/bom/*.xlsx & README.md; work/measurements/B10.json
+E0050,B10,commercial_use_allowed,yes,bool,DOCUMENTED,Inspiration/HEVOrt/bom/*.xlsx & README.md; work/measurements/B10.json
+E0051,B10,stl_count,373,pcs,MEASURED,work/measurements/B10.json
+E0052,B10,stl_unique_hash_count,353,pcs,MEASURED,work/measurements/B10.json
+E0053,B10,stl_total_volume,16470.6,cm3,MEASURED,work/measurements/B10.json
+E0054,B11,build_volume,200x200x155,mm,DOCUMENTED,Inspiration/HyperCube/README.txt & LICENSE.txt
+E0055,B11,license,CC BY-NC (per LICENSE.txt),-,DOCUMENTED,Inspiration/HyperCube/README.txt & LICENSE.txt
+E0056,B11,commercial_use_allowed,no,bool,DOCUMENTED,Inspiration/HyperCube/README.txt & LICENSE.txt
+E0057,B12,build_volume,300x300x300 (PDF says '300cm^3' — likely typo for 300mm cube),mm,DOCUMENTED+MEASURED,Inspiration/Kraken-K2/828095-*.pdf; work/step_details.txt
+E0058,B12,license,CC BY 4.0,-,DOCUMENTED,Inspiration/Kraken-K2/828095-*.pdf; work/step_details.txt
+E0059,B12,commercial_use_allowed,yes,bool,DOCUMENTED,Inspiration/Kraken-K2/828095-*.pdf; work/step_details.txt
+E0060,B13,build_volume,225x145x150,mm,DOCUMENTED+MEASURED,Inspiration/MakerBoxReplicator/README.txt; work/measurements/B13.json
+E0061,B13,license,UNKNOWN (LICENSE.txt not parsed),-,DOCUMENTED,Inspiration/MakerBoxReplicator/README.txt; work/measurements/B13.json
+E0062,B13,commercial_use_allowed,UNKNOWN,bool,DOCUMENTED,Inspiration/MakerBoxReplicator/README.txt; work/measurements/B13.json
+E0063,B13,stl_count,509,pcs,MEASURED,work/measurements/B13.json
+E0064,B13,stl_unique_hash_count,509,pcs,MEASURED,work/measurements/B13.json
+E0065,B13,stl_total_volume,13930.5,cm3,MEASURED,work/measurements/B13.json
+E0066,B13,unreadable_cad_files,122,pcs,MEASURED,lookup/files.csv
+E0067,B14,build_volume,300x300x300 (VC4.0 300 variant; 400 & 500 also in BOM),mm,DOCUMENTED+MEASURED,Inspiration/RatRig/PUBLIC BOM - Rat Rig V-Core 4.0.xlsx & README.md; work/measurements/B14.json
+E0068,B14,license,CC BY-NC-SA 4.0 (README.md),-,DOCUMENTED,Inspiration/RatRig/PUBLIC BOM - Rat Rig V-Core 4.0.xlsx & README.md; work/measurements/B14.json
+E0069,B14,commercial_use_allowed,no,bool,DOCUMENTED,Inspiration/RatRig/PUBLIC BOM - Rat Rig V-Core 4.0.xlsx & README.md; work/measurements/B14.json
+E0070,B14,stl_count,424,pcs,MEASURED,work/measurements/B14.json
+E0071,B14,stl_unique_hash_count,417,pcs,MEASURED,work/measurements/B14.json
+E0072,B14,stl_total_volume,9878.2,cm3,MEASURED,work/measurements/B14.json
+E0073,B15,build_volume,UNKNOWN (no BOM/dimensions in PDF),mm,DOCUMENTED+MEASURED,Inspiration/Shoaib Khan CoreXY 3d/443477-*.pdf; work/measurements/B15.json
+E0074,B15,license,CC0 / Public Domain,-,DOCUMENTED,Inspiration/Shoaib Khan CoreXY 3d/443477-*.pdf; work/measurements/B15.json
+E0075,B15,commercial_use_allowed,yes,bool,DOCUMENTED,Inspiration/Shoaib Khan CoreXY 3d/443477-*.pdf; work/measurements/B15.json
+E0076,B15,stl_count,34,pcs,MEASURED,work/measurements/B15.json
+E0077,B15,stl_unique_hash_count,34,pcs,MEASURED,work/measurements/B15.json
+E0078,B15,stl_total_volume,425.1,cm3,MEASURED,work/measurements/B15.json
+E0079,B16,build_volume,215x220x220 (scalable in 50mm increments),mm,DOCUMENTED+MEASURED,Inspiration/SimpleCore/1473500-*.pdf; work/measurements/B16.json
+E0080,B16,license,CC BY-NC-SA 4.0,-,DOCUMENTED,Inspiration/SimpleCore/1473500-*.pdf; work/measurements/B16.json
+E0081,B16,commercial_use_allowed,no,bool,DOCUMENTED,Inspiration/SimpleCore/1473500-*.pdf; work/measurements/B16.json
+E0082,B16,stl_count,59,pcs,MEASURED,work/measurements/B16.json
+E0083,B16,stl_unique_hash_count,59,pcs,MEASURED,work/measurements/B16.json
+E0084,B16,stl_total_volume,1130.0,cm3,MEASURED,work/measurements/B16.json
+E0085,B17,build_volume,UNKNOWN (single STEP only),mm,MEASURED,work/measurements/B17.json; work/step_details.txt
+E0086,B17,license,UNKNOWN (no license file),-,DOCUMENTED,work/measurements/B17.json; work/step_details.txt
+E0087,B17,commercial_use_allowed,UNKNOWN,bool,DOCUMENTED,work/measurements/B17.json; work/step_details.txt
+E0088,B18,build_volume,UNKNOWN (scalable modular design),mm,DOCUMENTED+MEASURED,Inspiration/SolidCore CoreXY/221066-*.pdf; work/measurements/B18.json
+E0089,B18,license,CC BY-SA 4.0,-,DOCUMENTED,Inspiration/SolidCore CoreXY/221066-*.pdf; work/measurements/B18.json
+E0090,B18,commercial_use_allowed,yes,bool,DOCUMENTED,Inspiration/SolidCore CoreXY/221066-*.pdf; work/measurements/B18.json
+E0091,B18,stl_count,19,pcs,MEASURED,work/measurements/B18.json
+E0092,B18,stl_unique_hash_count,19,pcs,MEASURED,work/measurements/B18.json
+E0093,B18,stl_total_volume,1156.4,cm3,MEASURED,work/measurements/B18.json
+E0094,B18,unreadable_cad_files,2,pcs,MEASURED,lookup/files.csv
+E0095,B19,build_volume,UNKNOWN (no BOM/dimensions in PDF; build.zip absent),mm,DOCUMENTED+MEASURED,Inspiration/Square 3 (CoreXY 3d printer)/367889-*.pdf; work/measurements/B19.json
+E0096,B19,license,CC0 / Public Domain,-,DOCUMENTED,Inspiration/Square 3 (CoreXY 3d printer)/367889-*.pdf; work/measurements/B19.json
+E0097,B19,commercial_use_allowed,yes,bool,DOCUMENTED,Inspiration/Square 3 (CoreXY 3d printer)/367889-*.pdf; work/measurements/B19.json
+E0098,B19,stl_count,15,pcs,MEASURED,work/measurements/B19.json
+E0099,B19,stl_unique_hash_count,15,pcs,MEASURED,work/measurements/B19.json
+E0100,B19,stl_total_volume,422.7,cm3,MEASURED,work/measurements/B19.json
+E0101,B20,build_volume,UNKNOWN (requires >350x350 printer to print one-piece frame),mm,DOCUMENTED+MEASURED,Inspiration/The 100 space edition/965625-*.pdf; work/step_details.txt
+E0102,B20,license,CC BY-NC-SA 4.0,-,DOCUMENTED,Inspiration/The 100 space edition/965625-*.pdf; work/step_details.txt
+E0103,B20,commercial_use_allowed,no,bool,DOCUMENTED,Inspiration/The 100 space edition/965625-*.pdf; work/step_details.txt
+E0104,B21,build_volume,N/A (Ender 5 S1 triple-Z subsystem),mm,DOCUMENTED+MEASURED,Inspiration/Triple Z mod for Ender 5 S1 belt driven/746003-*.pdf; work/measurements/B21.json
+E0105,B21,license,CC BY-NC 4.0,-,DOCUMENTED,Inspiration/Triple Z mod for Ender 5 S1 belt driven/746003-*.pdf; work/measurements/B21.json
+E0106,B21,commercial_use_allowed,no,bool,DOCUMENTED,Inspiration/Triple Z mod for Ender 5 S1 belt driven/746003-*.pdf; work/measurements/B21.json
+E0107,B21,stl_count,10,pcs,MEASURED,work/measurements/B21.json
+E0108,B21,stl_unique_hash_count,10,pcs,MEASURED,work/measurements/B21.json
+E0109,B21,stl_total_volume,224.7,cm3,MEASURED,work/measurements/B21.json
+E0110,B22,build_volume,UNKNOWN (no PDF/BOM in folder),mm,MEASURED,work/measurements/B22.json; work/step_details.txt
+E0111,B22,license,UNKNOWN (no license/PDF in folder),-,DOCUMENTED,work/measurements/B22.json; work/step_details.txt
+E0112,B22,commercial_use_allowed,UNKNOWN,bool,DOCUMENTED,work/measurements/B22.json; work/step_details.txt
+E0113,B02,bfptouch_flag_brep_volume,905.69,mm3,MEASURED,SolidCraft MCP file.insert_step + measure
+E0114,B02,bfptouch_flag_stl_volume,905.82,mm3,MEASURED,scripts/02_measure_common.py
+E0115,B02,bfptouch_cover_light_brep_volume,1884.83,mm3,MEASURED,SolidCraft MCP file.insert_step + measure
+E0116,B02,bfptouch_cover_light_stl_volume,1885.04,mm3,MEASURED,scripts/02_measure_common.py
+E0117,B16,side_panel_dxf_perimeter,1676.0,mm,MEASURED,scripts/02_measure_common.py (matches 2*(364+474)=1676.0)
+E0118,B16,top_panel_dxf_perimeter,1456.0,mm,MEASURED,scripts/02_measure_common.py (matches 4*364=1456.0)

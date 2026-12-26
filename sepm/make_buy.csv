@@ -1,0 +1,20 @@
+id,subsystem,item,action,basis,rationale
+MB-001,FRM,"Static frame, corners, motor mounts, rear idler mounts, front bezel",new,CRMS/MS sheet metal (fiber-cut + air-bent),No 300^3 bent-sheet CoreXY with commercial license in Inspiration/
+MB-002,XYG,XY joiners (flat steel top/bottom plates + printed rod/bearing blocks),new,Flat laser-cut 1.6 mm CRMS (to start; confirm by joiner prototype) + PETG/ABS/ASA blocks,Unique flat-plate hybrid + 625ZZ double-shear per D07/D08/D17; HyperCube is NC (CR-001)
+MB-003,XYG,"10 mm smooth rods (X, Y, and Z — Z starts with 2 rods) + LM10LUU linear bearings",buy,Local hardened steel rod stock,Standard COTS
+MB-004,XYG,625ZZ bearings (5x16x5 mm) + M5 plain & >=18 mm OD washers,buy,Standard COTS (D17),Standard COTS
+MB-005,XYG,"20T aluminum GT2 drive pulleys: 5 mm bore (X,Y,Z motors) & 8 mm bore (3x T8 screws) + GT2 6 mm belt",buy,Two pulley SKUs per CR-007 (updated D18),Standard COTS
+MB-006,TOOL,X-carriage & hotend mount (100% printed),modify,Modify R007 (B09 Plate42) or R008/R009 (B15 V6 mount),CC BY-SA 4.0 / CC0 commercial-friendly
+MB-007,TOOL,"V6 hotend (1.75 mm) + 12 V 40 W heater + 100k NTC thermistor + 4010 hotend fan + 5015 blower + nozzles/heatbreaks (owner picks, availability TBD)",buy,Standard universal SKU (D20),Standard COTS
+MB-008,EXT,Bowden frame-mounted extruder: prefer bought MK8-type kit (avail TBD); fallback Wade's geared (M8 exception),buy (fallback: new),3D printed + M8 hardware,No licensed Wade's STL in Inspiration/; needs new CAD
+MB-009,ZAX,Bent sheet-metal bed carriage & static Z rod holders,new,CRMS/MS laser-cut + bent,Unique to our sheet-metal architecture (D05); Herator2 missing (CR-003)
+MB-010,ZAX,"3x T8 leadscrews (2 mm pitch, 4-start, 8 mm lead) + nuts + bottom axial/radial bearings (KFL08 candidate, avail TBD) + closed-loop GT2 belt",buy,Local COTS (D11/D13),Standard COTS
+MB-011,BED,3-point kinematic decoupling bed mounts,modify,"Concept/geometry adapted from R006 (B18, CC BY-SA 4.0)",Meets D14; adapt to bent CRMS
+MB-012,BED,"310x310 mm glass or aluminum build plate (300x300 usable, Phase 1 cold bed)",buy,Locally cut plate (D21),Standard COTS
+MB-013,BED,220 V AC silicone/nichrome heater + SSR/relay (Phase 2 deferred),buy,Deferred per D22/D23,Phase 2 only
+MB-014,ELEC,"NEMA 17 motors (salvaged/local), Arduino Mega 2560, RAMPS 1.4/1.6, A4988 drivers, 12V 10-15A SMPS",buy,Standard COTS (D16/D24-D26),Standard COTS
+MB-015,UI,2004 (20x4) char LCD + SD slot + rotary encoder + reset/e-stop,buy,Standard COTS (D27-D29),Standard COTS
+MB-016,PRB,"BFPTouch printed body, flag, cover, horn",reuse,"R001–R005 (B02, CC BY 4.0)",Required by D32; BREP verified
+MB-017,PRB,"SG90 servo, TCST2103 optical endstop, M3x30, pen spring, 5V buck converter",buy,Standard COTS (D33/D34),Standard COTS
+MB-018,FW,Marlin 2.x firmware configuration,modify,Upstream Marlin 2.x (GPL-3.0),Standard open-source firmware (D31/D37/D38)
+MB-019,FRM,"Metric M3 & M5 bolts, nuts, washers (for our own joints; bought-part hardware exempt)",buy,Standard COTS (D15),Standard COTS

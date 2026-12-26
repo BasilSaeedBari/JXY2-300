@@ -1,0 +1,15 @@
+# Third-party reference archives & scratch (not part of JXY2-300 repo; >2.9 GB)
+Inspiration/
+work/
+
+# SolidCraft lock & backup files
+*.sc.lock
+.~*.lock
+*.sc.bak
+*.bak
+
+# Python / OS artifacts
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
