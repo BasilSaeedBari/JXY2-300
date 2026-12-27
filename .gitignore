@@ -2,11 +2,15 @@
 Inspiration/
 work/
 
-# SolidCraft lock & backup files
+# SolidCraft lock, backup & temp sweep files
 *.sc.lock
 .~*.lock
 *.sc.bak
 *.bak
+*_tmp.sc
+*_temp.sc
+verify_sweep_*.sc
+*.tmp
 
 # Python / OS artifacts
 __pycache__/
