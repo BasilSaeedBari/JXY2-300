@@ -226,12 +226,20 @@ def check_manifest(path):
 
 def main():
     repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(repo, "cad", "FRM", "frame_holes_manifest.json")
-    if not os.path.exists(path):
-        print(f"ERROR: manifest not found: {path}")
-        sys.exit(2)
-    nfail = check_manifest(path)
-    sys.exit(1 if nfail > 0 else 0)
+    if len(sys.argv) > 1:
+        paths = sys.argv[1:]
+    else:
+        paths = [os.path.join(repo, "cad", "FRM", "frame_holes_manifest.json")]
+        zax_p = os.path.join(repo, "cad", "ZAX", "zax_holes_manifest.json")
+        if os.path.exists(zax_p):
+            paths.append(zax_p)
+    total_fail = 0
+    for path in paths:
+        if not os.path.exists(path):
+            print(f"ERROR: manifest not found: {path}")
+            sys.exit(2)
+        total_fail += check_manifest(path)
+    sys.exit(1 if total_fail > 0 else 0)
 
 
 if __name__ == "__main__":
