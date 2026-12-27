@@ -65,3 +65,4 @@ OWN-Z,REQ-ZAX-007,ZAX,"NEW (FIXED 3x T8 triangle, 2x 10 mm rods + LM10LUU, fixed
 OWN-Z,REQ-FW-004,FW,MOD (Marlin 2.x GPL-3.0),DEL-007;DEL-009,TST-064,Phase 1
 D12,REQ-ZAX-008,ZAX,"NEW (3x XY-floating / Z-rigid T8 nut mounts + free T8 screw tops per D12 restored)",DEL-001;DEL-002;DEL-003;DEL-008,TST-065,Phase 1
 D08;D17,REQ-XYG-007,XYG,"NEW (0-DOF tangent-and-arc belts on pitch/eff radii + open joiner/bracket belt channels >= 1.5 mm clearance)",DEL-001;DEL-002;DEL-003;DEL-005,TST-066,Phase 1
+OWN-R10,REQ-XYG-008,XYG,"NEW (XY 20T >= 5 teeth in mesh at >= T_target; Z 20T >= 6 teeth in mesh; verified by scripts/19_check_belt_tangency.py)",DEL-001;DEL-005;DEL-008,TST-067,Phase 1

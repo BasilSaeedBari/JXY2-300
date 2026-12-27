@@ -72,7 +72,7 @@ FRAME_COL_W,mm,24 mm,24,Skeleton corner bar envelope width (Option B adopted for
 ELEC_BAY_H,mm,110 mm,110,Enclosed electronics & Z-drive bay height,false
 X_ROD_SPACING_Z,mm,50 mm,50,Vertical X-rod C-C spacing (IF-002),false
 BELT_Z_OFF,mm,7.5 mm,7.5,CoreXY Belt A (+7.5 -> 582.5) and Belt B (-7.5 -> 567.5),false
-XYJ_IDLER_Y_OFF,mm,10 mm,10,"XY joiner idler Y offset (+/-7.5 mm -> 15 mm C-C, clears neighbor sleeves)",false
+XYJ_IDLER_Y_OFF,mm,BELT_R_IDLER,8.69,"XY joiner idler Y offset (+/-7.5 mm -> 15 mm C-C, clears neighbor sleeves)",false
 XYJ_Y_LEN,mm,PROV_LM10LUU_LEN + 10 mm,65,XY joiner Y length (65 mm),false
 XYJ_INNER_X,mm,TRAVEL_X / 2 + PROV_TOOL_LEFT + 6 mm,202,"XY joiner inner face |X| (202 mm; clear span 404 mm)",false
 XY_IDLER_X,mm,XYJ_INNER_X + 10 mm,212,XY joiner & rear 625ZZ idler |X| (212 mm -> moving Y-span at 220.69 mm),false

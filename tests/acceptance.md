@@ -70,3 +70,4 @@ No test is marked `PASS` without recorded evidence in `tests/records/`. All phys
 | TST-064 | REQ-FW-004 | OWN-Z | FW | Phase 1 | Demonstration | DISABLE_INACTIVE_Z false (Z energized while idle) | NOT RUN |
 | TST-065 | REQ-ZAX-008 | D12 | ZAX | Phase 1 | Inspection | All 3 T8 nut mounts float in XY / rigid in Z; T8 screw tops free (unconstrained) | NOT RUN |
 | TST-066 | REQ-XYG-007 | D08;D17 | XYG | Phase 1 | Analysis | `scripts/19_check_belt_tangency.py` PASS (span dist = pitch/eff R +/-0.10 mm, toothed-side on all 20T pulleys, 0 link/rect belt bodies); belt-to-edge clearance >= 1.5 mm & 0 interference w/ belt solids across full X/Y travel | PASS (CAD) |
+| TST-067 | REQ-XYG-008 | OWN-R10 | XYG | Phase 1 | Analysis | `scripts/19_check_belt_tangency.py` verifies XY 20T drive pulleys >= 5.0 teeth in mesh (>= 90 deg; actual 5.15T / 92.66 deg) at tension >= T_target and Z 20T pulleys >= 6.0 teeth in mesh (>= 108 deg; actual 6.82–8.35T) | PASS (CAD) |

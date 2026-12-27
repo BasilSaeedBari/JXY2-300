@@ -11,7 +11,12 @@ Validates exported SolidCraft belt sketches and belt solid bodies against:
        - Smooth 625ZZ idler effective radius: R_i = 16.0 / 2 + 1.38 / 2 = 8.6900 mm
   4. Correct wrap side (TOOTHED vs SMOOTH_BACK) tracked from start-span tooth side;
      every 20T toothed drive pulley MUST engage the TOOTHED side of the belt.
-  5. Prints full pulley/idler wrap-angle table and exits 0 only on 100% PASS.
+  5. Carriage belt interface checks (CoreXY):
+       - Every X-span terminates at its declared carriage clamp point (+/-0.10 mm).
+       - Belt A left/right X-spans are co-linear (same Y, same Z +/-0.10 mm -> zero Rz twist);
+         same for Belt B.
+       - Left and Right joiner idlers are true mirrors about X=0 (+/-0.05 mm).
+  6. Prints full pulley/idler wrap-angle table and exits 0 only on 100% PASS.
 
 Usage:
   python scripts/19_check_belt_tangency.py [json_path ...]
@@ -246,6 +251,12 @@ def check_belt_sketch(belt_cfg, sk_data):
         if spec["type"] == "20T" and contact != "TOOTHED":
             failures.append(f"{name}/{spec['name']}: 20T toothed pulley wrapped on {contact} side (MUST be TOOTHED)")
             ok = False
+        if spec["type"] == "20T":
+            teeth_in_mesh = 20.0 * wrap_deg / 360.0
+            min_teeth = 6.0 if "Z_Belt" in name else 5.0
+            if teeth_in_mesh < min_teeth:
+                failures.append(f"{name}/{spec['name']}: {teeth_in_mesh:.2f} teeth in mesh < {min_teeth:.1f} min (REQ-XYG-008)")
+                ok = False
         if spec.get("expected_contact") and contact != spec["expected_contact"]:
             failures.append(f"{name}/{spec['name']}: contact={contact} != expected {spec['expected_contact']}")
             ok = False
@@ -264,7 +275,32 @@ def check_belt_sketch(belt_cfg, sk_data):
             "status": "PASS" if ok else "FAIL"
         })
 
-    return failures, rows
+    # Additional CoreXY carriage clamp & X-span co-linearity checks
+    xspan_info = None
+    if not is_closed and len(chain) >= 3 and chain[0]["kind"] == "line" and chain[-1]["kind"] == "line":
+        s_in, s_out = chain[0]["p_in"], chain[0]["p_out"]
+        e_in, e_out = chain[-1]["p_in"], chain[-1]["p_out"]
+        xspan_info = {
+            "start_pt": s_in, "start_y": s_in[1], "start_dy": abs(s_out[1] - s_in[1]),
+            "end_pt": e_out,  "end_y": e_out[1],  "end_dy": abs(e_out[1] - e_in[1]),
+            "z_mm": belt_cfg["z_mm"],
+        }
+        clamps = belt_cfg.get("carriage_clamps")
+        if clamps:
+            for key, pt in [("start", s_in), ("end", e_out)]:
+                if key in clamps:
+                    exp = clamps[key]
+                    d_err = dist(pt, exp)
+                    if d_err > TOL_TANGENCY_MM:
+                        failures.append(f"{name}: carriage clamp '{key}' at ({pt[0]:.2f},{pt[1]:.2f}) != expected ({exp[0]:.2f},{exp[1]:.2f}) (err={d_err:.3f} mm)")
+            if belt_cfg.get("require_colinear_xspans", False):
+                dy_spans = abs(s_in[1] - e_out[1])
+                if dy_spans > TOL_TANGENCY_MM:
+                    failures.append(f"{name}: X-spans NOT co-linear (Y_start={s_in[1]:.3f} vs Y_end={e_out[1]:.3f}, dY={dy_spans:.3f} mm > {TOL_TANGENCY_MM} mm -> carriage Rz twist!)")
+                if xspan_info["start_dy"] > TOL_TANGENCY_MM or xspan_info["end_dy"] > TOL_TANGENCY_MM:
+                    failures.append(f"{name}: X-span not parallel to X axis (start_dy={xspan_info['start_dy']:.3f}, end_dy={xspan_info['end_dy']:.3f} mm)")
+
+    return failures, rows, xspan_info
 
 
 def check_dump(json_path):
@@ -294,17 +330,38 @@ def check_dump(json_path):
         else:
             print(f"  [BODY OK] {bname:18s} | closed={b['closed']} | faces={b['faces']:2d} (cyl={cyl:2d}, plane={ftypes.get('plane',0):2d}) | vol={b['volume_mm3']:.1f} mm^3")
 
-    # 2. Sketch tangency, wrap angle & tooth-side checks
+    # 2. Sketch tangency, wrap angle, tooth-side, clamp & co-linearity checks
+    all_rows = []
     for belt_cfg in data["belts"]:
         sk = data["sketches"][belt_cfg["sketch"]]
-        fails, rows = check_belt_sketch(belt_cfg, sk)
+        fails, rows, xinfo = check_belt_sketch(belt_cfg, sk)
         all_failures.extend(fails)
+        all_rows.extend(rows)
         print(f"\n  Belt: {belt_cfg['name']} (Z={belt_cfg['z_mm']} mm, DOF={sk['dof']}, L={sk['totalLen']:.2f} mm, start teeth on {belt_cfg['start_teeth_side']} of travel)")
+        if xinfo and belt_cfg.get("carriage_clamps"):
+            print(f"        X-spans: start=({xinfo['start_pt'][0]:+.2f},{xinfo['start_pt'][1]:+.2f}) end=({xinfo['end_pt'][0]:+.2f},{xinfo['end_pt'][1]:+.2f}) | dY={abs(xinfo['start_y']-xinfo['end_y']):.4f} mm")
         print(f"  {'Pulley':10s} {'Type':6s} {'Axis (X, Y) mm':20s} {'R (mm)':8s} {'Turn':4s} {'Wrap':8s} {'Contact Side':12s} {'|d_in-R|':9s} {'|d_out-R|':9s} {'Result'}")
         print(f"  {'-'*10} {'-'*6} {'-'*20} {'-'*8} {'-'*4} {'-'*8} {'-'*12} {'-'*9} {'-'*9} {'-'*6}")
         for r in rows:
             ax = f"({r['axis'][0]:+7.2f}, {r['axis'][1]:+7.2f})"
             print(f"  {r['pulley']:10s} {r['type']:6s} {ax:20s} {r['r_mm']:8.4f} {r['sense']:4s} {r['wrap_deg']:6.2f}dg {r['contact']:12s} {r['err_in']:8.5f}  {r['err_out']:8.5f}  {r['status']}")
+
+    # 3. Left / Right joiner idler mirror symmetry check about X=0 (whole-machine models)
+    left_xyj = sorted([r for r in all_rows if r["pulley"] in ("XYJ_LA", "XYJ_LB")], key=lambda r: r["axis"][1])
+    right_xyj = sorted([r for r in all_rows if r["pulley"] in ("XYJ_RA", "XYJ_RB")], key=lambda r: r["axis"][1])
+    if len(left_xyj) == 2 and len(right_xyj) == 2:
+        print("\n  Joiner Idler X=0 Mirror Symmetry Check (position, wrap sense & tooth side):")
+        for lr, rr in zip(left_xyj, right_xyj):
+            ln, (lx, ly) = lr["pulley"], lr["axis"]
+            rn, (rx, ry) = rr["pulley"], rr["axis"]
+            ex = abs(lx + rx)
+            ey = abs(ly - ry)
+            sense_mirror = (lr["sense"] != rr["sense"])
+            contact_same = (lr["contact"] == rr["contact"])
+            st = "PASS" if (ex <= 0.05 and ey <= 0.05 and sense_mirror and contact_same) else "FAIL"
+            print(f"    {ln} ({lx:+.2f},{ly:+.2f}, {lr['sense']}, {lr['contact']}) <-> {rn} ({rx:+.2f},{ry:+.2f}, {rr['sense']}, {rr['contact']}) | |xL+xR|={ex:.4f} |yL-yR|={ey:.4f} -> {st}")
+            if st == "FAIL":
+                all_failures.append(f"{model_name}: Joiner idlers {ln} & {rn} NOT true X=0 mirror (|xL+xR|={ex:.3f}, |yL-yR|={ey:.3f}, sense_mirror={sense_mirror}, contact_same={contact_same})")
 
     if all_failures:
         print(f"\n  >>> RESULT: FAIL ({len(all_failures)} failure(s))")
