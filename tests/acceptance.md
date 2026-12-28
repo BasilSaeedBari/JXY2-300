@@ -21,13 +21,13 @@ No test is marked `PASS` without recorded evidence in `tests/records/`. All phys
 | TST-015 | REQ-TOOL-001 | D09 | TOOL | Phase 1 | Inspection | 100% conformance to REQ-TOOL-001 | NOT RUN |
 | TST-016 | REQ-XYG-004a | D10 | XYG | Phase 1 | Analysis | 10.00 +/- 0.05 mm OD; X clear span set by toolhead/probe margins (404 mm); LM10LUU fit & prov. parallelism (X 0.10, Y 0.15 mm) checked | NOT RUN |
 | TST-017 | REQ-XYG-004b | D10 | ZAX | Phase 1 | Analysis | 2x 10.00 +/- 0.05 mm Z rods separate from screws; slotted holders + XY-float T8 mounts (D12); prov. Z parallelism 0.15 mm | NOT RUN |
-| TST-018 | REQ-ZAX-002 | D11 | ZAX | Phase 1 | Inspection | 3x T8 (8 mm lead, 400 steps/mm @ 1.8°/1/16) triangle + 1 motor + 1 closed GT2 belt | NOT RUN |
+| TST-018 | REQ-ZAX-002 | D11 | ZAX | Phase 1 | Inspection | 3x T8 (8 mm lead, 400 steps/mm @ 1.8°/1/16) triangle + 1 NEMA 17 (>=0.48 N*m hold @ <=1.2-1.5 A, SF>=2.0 vs pull-out @ <=8 mm/s; A4988 I_trip=1.15-1.20 A) + 1 closed GT2 belt | NOT RUN |
 | TST-019 | REQ-ZAX-003a | D12 | ZAX | Phase 1 | Inspection | 100% conformance to REQ-ZAX-003a | NOT RUN |
 | TST-020 | REQ-ZAX-003b | D12 | ZAX | Phase 1 | Inspection | Belt tensioning slots (+/-15 mm) on Z motor mount; deck flange screw holes & Z rod holders slotted for assembly alignment | NOT RUN |
 | TST-021 | REQ-ZAX-004 | D13 | ZAX | Phase 1 | Inspection | 100% conformance to REQ-ZAX-004 | NOT RUN |
 | TST-022 | REQ-BED-001 | D14 | BED | Phase 1 | Inspection | 100% conformance to REQ-BED-001 | NOT RUN |
 | TST-023 | REQ-FRM-004 | D15 | FRM | Phase 1 | Inspection | Our own joints M3/M5 only (bought-part hardware exempt; CR-004 & D19 M8 exceptions) | NOT RUN |
-| TST-024 | REQ-ELEC-001 | D16 | ELEC | Phase 1 | Inspection | NEMA 17 motors; step angle (1.8° vs 0.9°) verified & recorded for X, Y, Z, and E per unit | NOT RUN |
+| TST-024 | REQ-ELEC-001 | D16 | ELEC | Phase 1 | Inspection | NEMA 17 motors; step angle (1.8° vs 0.9°) verified & recorded for X, Y, Z, E; Z motor >=0.48 N*m hold (42x48 mm) & A4988 V_ref set to 1.15-1.20 A | NOT RUN |
 | TST-025 | REQ-XYG-005a | D17 | XYG | Phase 1 | Test | 100% conformance to REQ-XYG-005a | NOT RUN |
 | TST-026 | REQ-XYG-005b | D17 | XYG | Phase 1 | Inspection | 100% conformance to REQ-XYG-005b | NOT RUN |
 | TST-027 | REQ-XYG-006 | D18 | XYG | Phase 1 | Inspection | Exactly 2 SKUs: 20T GT2 5 mm bore & 20T GT2 8 mm bore | NOT RUN |
