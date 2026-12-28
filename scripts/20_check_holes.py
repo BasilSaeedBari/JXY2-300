@@ -233,6 +233,9 @@ def main():
         zax_p = os.path.join(repo, "cad", "ZAX", "zax_holes_manifest.json")
         if os.path.exists(zax_p):
             paths.append(zax_p)
+        tool_p = os.path.join(repo, "cad", "TOOL", "tool_holes_manifest.json")
+        if os.path.exists(tool_p):
+            paths.append(tool_p)
     total_fail = 0
     for path in paths:
         if not os.path.exists(path):
