@@ -1,311 +1,238 @@
 {
-  "model": "JXY2-300_toolhead.sc (4-Part Monolithic BearExxa v1 Bowden + Voron Legacy CoreXY, 45 mm C-C, 19x M3 Hex-Nut Hardware)",
+  "model": "JXY2-300_toolhead.sc (HD 2-Part Voron Clamshell Bowden, 45 mm C-C, 14x M3 Hex-Nut Hardware, Zero Fan/Duct Screws)",
   "panels": [
     {
-      "name": "TOOL_Unibody_Core",
+      "name": "TOOL_Rear_Carriage",
       "faces": [
         {
-          "name": "RearAnvilFace",
+          "name": "RearExteriorFace",
           "normal": [
             0,
             1,
             0
           ],
           "bounds_uv": [
-            -32.0,
-            534.0,
-            32.0,
-            616.0
+            -31.5,
+            534.5,
+            31.5,
+            615.5
           ],
           "bends": [],
           "holes": [
             {
-              "id": "Rear_BeltL_Out",
+              "id": "Pinch_Up_L",
               "uv": [
-                -24.5,
-                575.0
+                -19.5,
+                609.8
               ],
               "dia": 3.4,
               "world": [
-                -24.5,
-                27.2,
-                575.0
+                -19.5,
+                40.5,
+                609.8
               ]
             },
             {
-              "id": "Rear_BeltL_In",
+              "id": "Pinch_Up_R",
               "uv": [
-                -15.0,
-                575.0
+                19.5,
+                609.8
               ],
               "dia": 3.4,
               "world": [
-                -15.0,
-                27.2,
-                575.0
+                19.5,
+                40.5,
+                609.8
               ]
             },
             {
-              "id": "Rear_BeltR_In",
+              "id": "Pinch_Lo_L",
               "uv": [
-                15.0,
-                575.0
+                -19.5,
+                540.2
               ],
               "dia": 3.4,
               "world": [
-                15.0,
-                27.2,
-                575.0
+                -19.5,
+                40.5,
+                540.2
               ]
             },
             {
-              "id": "Rear_BeltR_Out",
+              "id": "Pinch_Lo_R",
               "uv": [
-                24.5,
-                575.0
+                19.5,
+                540.2
               ],
               "dia": 3.4,
               "world": [
-                24.5,
-                27.2,
-                575.0
+                19.5,
+                40.5,
+                540.2
               ]
             },
             {
-              "id": "Rear_Top_L",
+              "id": "BeltLock_A_L",
               "uv": [
-                -20.0,
-                610.5
+                -22.5,
+                582.5
               ],
               "dia": 3.4,
               "world": [
-                -20.0,
-                27.2,
-                610.5
+                -22.5,
+                40.5,
+                582.5
               ]
             },
             {
-              "id": "Rear_Top_R",
+              "id": "BeltLock_A_R",
               "uv": [
-                20.0,
-                610.5
+                22.5,
+                582.5
               ],
               "dia": 3.4,
               "world": [
-                20.0,
-                27.2,
-                610.5
+                22.5,
+                40.5,
+                582.5
               ]
             },
             {
-              "id": "Rear_Bot_L",
+              "id": "BeltLock_B_L",
               "uv": [
-                -20.0,
-                539.5
+                -22.5,
+                567.5
               ],
               "dia": 3.4,
               "world": [
-                -20.0,
-                27.2,
-                539.5
+                -22.5,
+                40.5,
+                567.5
               ]
             },
             {
-              "id": "Rear_Bot_R",
+              "id": "BeltLock_B_R",
               "uv": [
-                20.0,
-                539.5
+                22.5,
+                567.5
               ],
               "dia": 3.4,
               "world": [
-                20.0,
-                27.2,
-                539.5
+                22.5,
+                40.5,
+                567.5
+              ]
+            },
+            {
+              "id": "Rear_V6_L",
+              "uv": [
+                -12.7,
+                574.5
+              ],
+              "dia": 3.4,
+              "world": [
+                -12.7,
+                0.0,
+                574.5
+              ]
+            },
+            {
+              "id": "Rear_V6_R",
+              "uv": [
+                12.7,
+                574.5
+              ],
+              "dia": 3.4,
+              "world": [
+                12.7,
+                0.0,
+                574.5
               ]
             }
           ]
         },
         {
-          "name": "V6FrontMate",
+          "name": "Rear5015BackWall",
           "normal": [
             0,
             -1,
             0
           ],
           "bounds_uv": [
-            -14.5,
-            561.5,
-            14.5,
-            583.8
+            -32.5,
+            577.6,
+            35.0,
+            618.0
           ],
           "bends": [],
           "holes": [
             {
-              "id": "V6Cap_L",
+              "id": "Rear_Up_L",
               "uv": [
-                -9.2,
-                578.5
+                -26.5,
+                608.5
               ],
               "dia": 3.4,
               "world": [
-                -9.2,
-                0.2,
-                578.5
+                -26.5,
+                -9.8,
+                608.5
               ]
             },
             {
-              "id": "V6Cap_R",
+              "id": "Rear_Up_R",
               "uv": [
-                9.2,
-                578.5
+                29.5,
+                612.5
               ],
               "dia": 3.4,
               "world": [
-                9.2,
-                0.2,
-                578.5
+                29.5,
+                -9.8,
+                612.5
               ]
             }
           ]
         },
         {
-          "name": "Fan4010Face",
-          "normal": [
-            -1,
-            0,
-            0
-          ],
-          "bounds_uv": [
-            -27.5,
-            530.8,
-            15.0,
-            573.2
-          ],
-          "bends": [],
-          "holes": [
-            {
-              "id": "Fan4010_BL",
-              "uv": [
-                -22.3,
-                536.0
-              ],
-              "dia": 3.4,
-              "world": [
-                -14.8,
-                -22.3,
-                536.0
-              ]
-            },
-            {
-              "id": "Fan4010_BR",
-              "uv": [
-                9.7,
-                536.0
-              ],
-              "dia": 3.4,
-              "world": [
-                -14.8,
-                9.7,
-                536.0
-              ]
-            },
-            {
-              "id": "Fan4010_TL",
-              "uv": [
-                -22.3,
-                568.0
-              ],
-              "dia": 3.4,
-              "world": [
-                -14.8,
-                -22.3,
-                568.0
-              ]
-            },
-            {
-              "id": "Fan4010_TR",
-              "uv": [
-                9.7,
-                568.0
-              ],
-              "dia": 3.4,
-              "world": [
-                -14.8,
-                9.7,
-                568.0
-              ]
-            }
-          ]
-        },
-        {
-          "name": "BFPShelfTop",
+          "name": "BFPTouchTopShelf",
           "normal": [
             0,
             0,
             1
           ],
           "bounds_uv": [
-            14.8,
-            -12.6,
-            30.0,
-            15.8
+            13.2,
+            -13.0,
+            38.2,
+            18.5
           ],
           "bends": [],
           "holes": [
             {
               "id": "BFP_F",
               "uv": [
-                22.0,
-                -7.5
+                19.5,
+                -7.25
               ],
               "dia": 3.4,
               "world": [
-                22.0,
-                -7.5,
-                571.8
+                19.5,
+                -7.25,
+                572.0
               ]
             },
             {
               "id": "BFP_R",
               "uv": [
-                22.0,
-                10.5
+                19.5,
+                10.75
               ],
               "dia": 3.4,
               "world": [
-                22.0,
-                10.5,
-                571.8
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Blower5015LRArm",
-          "normal": [
-            0,
-            -1,
-            0
-          ],
-          "bounds_uv": [
-            32.0,
-            526.5,
-            43.0,
-            571.8
-          ],
-          "bends": [],
-          "holes": [
-            {
-              "id": "Fan5015_LR",
-              "uv": [
-                37.6,
-                532.0
-              ],
-              "dia": 3.4,
-              "world": [
-                37.6,
-                -12.6,
-                532.0
+                19.5,
+                10.75,
+                572.0
               ]
             }
           ]
@@ -313,251 +240,90 @@
       ]
     },
     {
-      "name": "TOOL_Rear_Clamp_Back",
+      "name": "TOOL_Front_Cowl",
       "faces": [
         {
-          "name": "RearClampFace",
+          "name": "FrontBrowFace",
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "bounds_uv": [
+            -33.0,
+            520.5,
+            35.0,
+            628.0
+          ],
+          "bends": [],
+          "holes": [
+            {
+              "id": "Cowl_Up_L",
+              "uv": [
+                -26.5,
+                608.5
+              ],
+              "dia": 3.4,
+              "world": [
+                -26.5,
+                -9.8,
+                608.5
+              ]
+            },
+            {
+              "id": "Cowl_Up_R",
+              "uv": [
+                29.5,
+                612.5
+              ],
+              "dia": 3.4,
+              "world": [
+                29.5,
+                -9.8,
+                612.5
+              ]
+            }
+          ]
+        },
+        {
+          "name": "V6TongueFace",
           "normal": [
             0,
             1,
             0
           ],
           "bounds_uv": [
-            -32.0,
-            534.0,
-            32.0,
-            616.0
+            -18.5,
+            560.5,
+            18.5,
+            580.0
           ],
           "bends": [],
           "holes": [
             {
-              "id": "Rear_BeltL_Out",
+              "id": "Cowl_V6_L",
               "uv": [
-                -24.5,
-                575.0
+                -12.7,
+                574.5
               ],
               "dia": 3.4,
               "world": [
-                -24.5,
-                41.0,
-                575.0
+                -12.7,
+                0.0,
+                574.5
               ]
             },
             {
-              "id": "Rear_BeltL_In",
+              "id": "Cowl_V6_R",
               "uv": [
-                -15.0,
-                575.0
+                12.7,
+                574.5
               ],
               "dia": 3.4,
               "world": [
-                -15.0,
-                41.0,
-                575.0
-              ]
-            },
-            {
-              "id": "Rear_BeltR_In",
-              "uv": [
-                15.0,
-                575.0
-              ],
-              "dia": 3.4,
-              "world": [
-                15.0,
-                41.0,
-                575.0
-              ]
-            },
-            {
-              "id": "Rear_BeltR_Out",
-              "uv": [
-                24.5,
-                575.0
-              ],
-              "dia": 3.4,
-              "world": [
-                24.5,
-                41.0,
-                575.0
-              ]
-            },
-            {
-              "id": "Rear_Top_L",
-              "uv": [
-                -20.0,
-                610.5
-              ],
-              "dia": 3.4,
-              "world": [
-                -20.0,
-                41.0,
-                610.5
-              ]
-            },
-            {
-              "id": "Rear_Top_R",
-              "uv": [
-                20.0,
-                610.5
-              ],
-              "dia": 3.4,
-              "world": [
-                20.0,
-                41.0,
-                610.5
-              ]
-            },
-            {
-              "id": "Rear_Bot_L",
-              "uv": [
-                -20.0,
-                539.5
-              ],
-              "dia": 3.4,
-              "world": [
-                -20.0,
-                41.0,
-                539.5
-              ]
-            },
-            {
-              "id": "Rear_Bot_R",
-              "uv": [
-                20.0,
-                539.5
-              ],
-              "dia": 3.4,
-              "world": [
-                20.0,
-                41.0,
-                539.5
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "TOOL_V6_Front_Cap",
-      "faces": [
-        {
-          "name": "V6CapUpperFace",
-          "normal": [
-            0,
-            -1,
-            0
-          ],
-          "bounds_uv": [
-            -14.5,
-            561.5,
-            14.5,
-            583.8
-          ],
-          "bends": [],
-          "holes": [
-            {
-              "id": "V6Cap_L",
-              "uv": [
-                -9.2,
-                578.5
-              ],
-              "dia": 3.4,
-              "world": [
-                -9.2,
-                -12.6,
-                578.5
-              ]
-            },
-            {
-              "id": "V6Cap_R",
-              "uv": [
-                9.2,
-                578.5
-              ],
-              "dia": 3.4,
-              "world": [
-                9.2,
-                -12.6,
-                578.5
-              ]
-            },
-            {
-              "id": "Fan5015_UL",
-              "uv": [
-                -5.4,
-                570.0
-              ],
-              "dia": 3.4,
-              "world": [
-                -5.4,
-                -12.6,
-                570.0
-              ]
-            }
-          ]
-        },
-        {
-          "name": "DuctTabL",
-          "normal": [
-            0,
-            -1,
-            0
-          ],
-          "bounds_uv": [
-            -19.2,
-            521.5,
-            -8.8,
-            531.7
-          ],
-          "bends": [],
-          "holes": [
-            {
-              "id": "Duct_L",
-              "uv": [
-                -14.0,
-                526.6
-              ],
-              "dia": 3.4,
-              "world": [
-                -14.0,
-                -12.6,
-                526.6
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "TOOL_Nozzle_Fan_Duct",
-      "faces": [
-        {
-          "name": "DuctEarL",
-          "normal": [
-            0,
-            -1,
-            0
-          ],
-          "bounds_uv": [
-            -19.2,
-            521.2,
-            -8.8,
-            531.7
-          ],
-          "bends": [],
-          "holes": [
-            {
-              "id": "Duct_L",
-              "uv": [
-                -14.0,
-                526.6
-              ],
-              "dia": 3.4,
-              "world": [
-                -14.0,
-                -18.0,
-                526.6
+                12.7,
+                0.0,
+                574.5
               ]
             }
           ]
@@ -567,751 +333,364 @@
   ],
   "mated_pairs": [
     {
-      "joint": "Rear_Clamp",
-      "part_a": "TOOL_Unibody_Core",
-      "hole_a": "Rear_BeltL_Out",
-      "part_b": "TOOL_Rear_Clamp_Back",
-      "hole_b": "Rear_BeltL_Out"
+      "joint": "Cowl_Up_L",
+      "part_a": "TOOL_Front_Cowl",
+      "hole_a": "Cowl_Up_L",
+      "part_b": "TOOL_Rear_Carriage",
+      "hole_b": "Rear_Up_L"
     },
     {
-      "joint": "Rear_Clamp",
-      "part_a": "TOOL_Unibody_Core",
-      "hole_a": "Rear_BeltL_In",
-      "part_b": "TOOL_Rear_Clamp_Back",
-      "hole_b": "Rear_BeltL_In"
+      "joint": "Cowl_Up_R",
+      "part_a": "TOOL_Front_Cowl",
+      "hole_a": "Cowl_Up_R",
+      "part_b": "TOOL_Rear_Carriage",
+      "hole_b": "Rear_Up_R"
     },
     {
-      "joint": "Rear_Clamp",
-      "part_a": "TOOL_Unibody_Core",
-      "hole_a": "Rear_BeltR_In",
-      "part_b": "TOOL_Rear_Clamp_Back",
-      "hole_b": "Rear_BeltR_In"
+      "joint": "Cowl_V6_L",
+      "part_a": "TOOL_Rear_Carriage",
+      "hole_a": "Rear_V6_L",
+      "part_b": "TOOL_Front_Cowl",
+      "hole_b": "Cowl_V6_L"
     },
     {
-      "joint": "Rear_Clamp",
-      "part_a": "TOOL_Unibody_Core",
-      "hole_a": "Rear_BeltR_Out",
-      "part_b": "TOOL_Rear_Clamp_Back",
-      "hole_b": "Rear_BeltR_Out"
-    },
-    {
-      "joint": "Rear_Clamp",
-      "part_a": "TOOL_Unibody_Core",
-      "hole_a": "Rear_Top_L",
-      "part_b": "TOOL_Rear_Clamp_Back",
-      "hole_b": "Rear_Top_L"
-    },
-    {
-      "joint": "Rear_Clamp",
-      "part_a": "TOOL_Unibody_Core",
-      "hole_a": "Rear_Top_R",
-      "part_b": "TOOL_Rear_Clamp_Back",
-      "hole_b": "Rear_Top_R"
-    },
-    {
-      "joint": "Rear_Clamp",
-      "part_a": "TOOL_Unibody_Core",
-      "hole_a": "Rear_Bot_L",
-      "part_b": "TOOL_Rear_Clamp_Back",
-      "hole_b": "Rear_Bot_L"
-    },
-    {
-      "joint": "Rear_Clamp",
-      "part_a": "TOOL_Unibody_Core",
-      "hole_a": "Rear_Bot_R",
-      "part_b": "TOOL_Rear_Clamp_Back",
-      "hole_b": "Rear_Bot_R"
-    },
-    {
-      "joint": "V6_Front_Cap",
-      "part_a": "TOOL_Unibody_Core",
-      "hole_a": "V6Cap_L",
-      "part_b": "TOOL_V6_Front_Cap",
-      "hole_b": "V6Cap_L"
-    },
-    {
-      "joint": "V6_Front_Cap",
-      "part_a": "TOOL_Unibody_Core",
-      "hole_a": "V6Cap_R",
-      "part_b": "TOOL_V6_Front_Cap",
-      "hole_b": "V6Cap_R"
-    },
-    {
-      "joint": "Nozzle_Duct",
-      "part_a": "TOOL_V6_Front_Cap",
-      "hole_a": "Duct_L",
-      "part_b": "TOOL_Nozzle_Fan_Duct",
-      "hole_b": "Duct_L"
+      "joint": "Cowl_V6_R",
+      "part_a": "TOOL_Rear_Carriage",
+      "hole_a": "Rear_V6_R",
+      "part_b": "TOOL_Front_Cowl",
+      "hole_b": "Cowl_V6_R"
     }
   ],
   "fasteners": [
     {
-      "id": "F_TOOL_Rear_BeltL_Out",
-      "joint": "Rear_Clamp",
-      "size": "M3x18",
-      "thread": "M3",
-      "length_mm": 18,
-      "origin": [
-        -24.5,
-        37.9,
-        575.0
-      ],
-      "head_dir": [
-        0,
-        1,
-        0
-      ],
-      "has_nut": true,
-      "hw_r": 3.0,
+      "id": "F_TOOL_Cowl_Up_L",
+      "joint": "Cowl_Up_L",
+      "size": "M3x30",
       "hw_bbox": [
-        -27.5,
-        21.9,
-        572.0,
-        -21.5,
-        40.9,
-        578.0
+        -29.2,
+        -26.5,
+        605.8,
+        -23.8,
+        5.6,
+        611.2
       ],
       "tool_bbox": [
+        -28.1,
+        -42.0,
+        606.9,
+        -24.9,
         -26.7,
-        41.2,
-        572.8,
-        -22.3,
-        57.2,
-        577.2
+        610.1
       ]
     },
     {
-      "id": "F_TOOL_Rear_BeltL_In",
-      "joint": "Rear_Clamp",
-      "size": "M3x18",
-      "thread": "M3",
-      "length_mm": 18,
-      "origin": [
-        -15.0,
-        37.9,
-        575.0
-      ],
-      "head_dir": [
-        0,
-        1,
-        0
-      ],
-      "has_nut": true,
-      "hw_r": 3.0,
+      "id": "F_TOOL_Cowl_Up_R",
+      "joint": "Cowl_Up_R",
+      "size": "M3x30",
       "hw_bbox": [
-        -18.0,
-        21.9,
-        572.0,
-        -12.0,
-        40.9,
-        578.0
+        26.8,
+        -26.5,
+        609.8,
+        32.2,
+        5.6,
+        615.2
       ],
       "tool_bbox": [
-        -17.2,
-        41.2,
-        572.8,
-        -12.8,
-        57.2,
-        577.2
+        27.9,
+        -42.0,
+        610.9,
+        31.1,
+        -26.7,
+        614.1
       ]
     },
     {
-      "id": "F_TOOL_Rear_BeltR_In",
-      "joint": "Rear_Clamp",
-      "size": "M3x18",
-      "thread": "M3",
-      "length_mm": 18,
-      "origin": [
-        15.0,
-        37.9,
-        575.0
-      ],
-      "head_dir": [
-        0,
-        1,
-        0
-      ],
-      "has_nut": true,
-      "hw_r": 3.0,
+      "id": "F_TOOL_Cowl_V6_L",
+      "joint": "Cowl_V6_L",
+      "size": "M3x40",
       "hw_bbox": [
-        12.0,
-        21.9,
-        572.0,
-        18.0,
-        40.9,
-        578.0
-      ],
-      "tool_bbox": [
-        12.8,
-        41.2,
-        572.8,
-        17.2,
-        57.2,
-        577.2
-      ]
-    },
-    {
-      "id": "F_TOOL_Rear_BeltR_Out",
-      "joint": "Rear_Clamp",
-      "size": "M3x18",
-      "thread": "M3",
-      "length_mm": 18,
-      "origin": [
-        24.5,
-        37.9,
-        575.0
-      ],
-      "head_dir": [
-        0,
-        1,
-        0
-      ],
-      "has_nut": true,
-      "hw_r": 3.0,
-      "hw_bbox": [
-        21.5,
-        21.9,
-        572.0,
-        27.5,
-        40.9,
-        578.0
-      ],
-      "tool_bbox": [
-        22.3,
-        41.2,
-        572.8,
-        26.7,
-        57.2,
-        577.2
-      ]
-    },
-    {
-      "id": "F_TOOL_Rear_Top_L",
-      "joint": "Rear_Clamp",
-      "size": "M3x18",
-      "thread": "M3",
-      "length_mm": 18,
-      "origin": [
-        -20.0,
-        37.9,
-        610.5
-      ],
-      "head_dir": [
-        0,
-        1,
-        0
-      ],
-      "has_nut": true,
-      "hw_r": 3.0,
-      "hw_bbox": [
-        -23.0,
-        21.9,
-        607.5,
-        -17.0,
-        40.9,
-        613.5
-      ],
-      "tool_bbox": [
-        -22.2,
-        41.2,
-        608.3,
-        -17.8,
-        57.2,
-        612.7
-      ]
-    },
-    {
-      "id": "F_TOOL_Rear_Top_R",
-      "joint": "Rear_Clamp",
-      "size": "M3x18",
-      "thread": "M3",
-      "length_mm": 18,
-      "origin": [
-        20.0,
-        37.9,
-        610.5
-      ],
-      "head_dir": [
-        0,
-        1,
-        0
-      ],
-      "has_nut": true,
-      "hw_r": 3.0,
-      "hw_bbox": [
-        17.0,
-        21.9,
-        607.5,
-        23.0,
-        40.9,
-        613.5
-      ],
-      "tool_bbox": [
-        17.8,
-        41.2,
-        608.3,
-        22.2,
-        57.2,
-        612.7
-      ]
-    },
-    {
-      "id": "F_TOOL_Rear_Bot_L",
-      "joint": "Rear_Clamp",
-      "size": "M3x18",
-      "thread": "M3",
-      "length_mm": 18,
-      "origin": [
-        -20.0,
-        37.9,
-        539.5
-      ],
-      "head_dir": [
-        0,
-        1,
-        0
-      ],
-      "has_nut": true,
-      "hw_r": 3.0,
-      "hw_bbox": [
-        -23.0,
-        21.9,
-        536.5,
-        -17.0,
-        40.9,
-        542.5
-      ],
-      "tool_bbox": [
-        -22.2,
-        41.2,
-        537.3,
-        -17.8,
-        57.2,
-        541.7
-      ]
-    },
-    {
-      "id": "F_TOOL_Rear_Bot_R",
-      "joint": "Rear_Clamp",
-      "size": "M3x18",
-      "thread": "M3",
-      "length_mm": 18,
-      "origin": [
-        20.0,
-        37.9,
-        539.5
-      ],
-      "head_dir": [
-        0,
-        1,
-        0
-      ],
-      "has_nut": true,
-      "hw_r": 3.0,
-      "hw_bbox": [
-        17.0,
-        21.9,
-        536.5,
-        23.0,
-        40.9,
-        542.5
-      ],
-      "tool_bbox": [
-        17.8,
-        41.2,
-        537.3,
-        22.2,
-        57.2,
-        541.7
-      ]
-    },
-    {
-      "id": "F_TOOL_V6Cap_L",
-      "joint": "V6_Front_Cap",
-      "size": "M3x20",
-      "thread": "M3",
-      "length_mm": 20,
-      "origin": [
+        -15.4,
         -9.2,
-        -12.7,
-        578.5
-      ],
-      "head_dir": [
-        0,
-        -1,
-        0
-      ],
-      "has_nut": true,
-      "hw_r": 3.0,
-      "hw_bbox": [
-        -12.2,
-        -15.7,
-        575.5,
-        -6.2,
-        7.3,
-        581.5
+        571.8,
+        -10.0,
+        34.0,
+        577.2
       ],
       "tool_bbox": [
-        -11.4,
-        -32.0,
-        576.3,
-        -7.0,
-        -16.0,
-        580.7
+        -14.3,
+        34.2,
+        572.9,
+        -11.1,
+        54.0,
+        576.1
       ]
     },
     {
-      "id": "F_TOOL_V6Cap_R",
-      "joint": "V6_Front_Cap",
+      "id": "F_TOOL_Cowl_V6_R",
+      "joint": "Cowl_V6_R",
+      "size": "M3x40",
+      "hw_bbox": [
+        10.0,
+        -9.2,
+        571.8,
+        15.4,
+        34.0,
+        577.2
+      ],
+      "tool_bbox": [
+        11.1,
+        34.2,
+        572.9,
+        14.3,
+        54.0,
+        576.1
+      ]
+    },
+    {
+      "id": "F_TOOL_Pinch_Up_L",
+      "joint": "Pinch_Up_L",
       "size": "M3x20",
-      "thread": "M3",
-      "length_mm": 20,
-      "origin": [
-        9.2,
-        -12.7,
-        578.5
-      ],
-      "head_dir": [
-        0,
-        -1,
-        0
-      ],
-      "has_nut": true,
-      "hw_r": 3.0,
       "hw_bbox": [
-        6.2,
-        -15.7,
-        575.5,
-        12.2,
-        7.3,
-        581.5
+        -22.2,
+        18.2,
+        607.1,
+        -16.8,
+        39.5,
+        612.5
       ],
       "tool_bbox": [
-        7.0,
-        -32.0,
-        576.3,
-        11.4,
-        -16.0,
-        580.7
-      ]
-    },
-    {
-      "id": "F_TOOL_Fan4010_BL",
-      "joint": "Fan4010",
-      "size": "M3x14",
-      "thread": "M3",
-      "length_mm": 14,
-      "origin": [
-        -25.1,
-        -22.3,
-        536.0
-      ],
-      "head_dir": [
-        -1,
-        0,
-        0
-      ],
-      "has_nut": true,
-      "hw_r": 3.0,
-      "hw_bbox": [
-        -28.1,
-        -25.3,
-        533.0,
-        -11.3,
-        -19.3,
-        539.0
-      ],
-      "tool_bbox": [
-        -42.4,
-        -24.5,
-        533.8,
-        -28.4,
-        -20.1,
-        538.2
-      ]
-    },
-    {
-      "id": "F_TOOL_Fan4010_BR",
-      "joint": "Fan4010",
-      "size": "M3x14",
-      "thread": "M3",
-      "length_mm": 14,
-      "origin": [
-        -25.1,
-        9.7,
-        536.0
-      ],
-      "head_dir": [
-        -1,
-        0,
-        0
-      ],
-      "has_nut": true,
-      "hw_r": 3.0,
-      "hw_bbox": [
-        -28.1,
-        6.7,
-        533.0,
-        -11.3,
-        12.7,
-        539.0
-      ],
-      "tool_bbox": [
-        -42.4,
-        7.5,
-        533.8,
-        -28.4,
-        11.9,
-        538.2
-      ]
-    },
-    {
-      "id": "F_TOOL_Fan4010_TL",
-      "joint": "Fan4010",
-      "size": "M3x14",
-      "thread": "M3",
-      "length_mm": 14,
-      "origin": [
-        -25.1,
-        -22.3,
-        568.0
-      ],
-      "head_dir": [
-        -1,
-        0,
-        0
-      ],
-      "has_nut": true,
-      "hw_r": 3.0,
-      "hw_bbox": [
-        -28.1,
-        -25.3,
-        565.0,
-        -11.3,
-        -19.3,
-        571.0
-      ],
-      "tool_bbox": [
-        -42.4,
-        -24.5,
-        565.8,
-        -28.4,
-        -20.1,
-        570.2
-      ]
-    },
-    {
-      "id": "F_TOOL_Fan4010_TR",
-      "joint": "Fan4010",
-      "size": "M3x14",
-      "thread": "M3",
-      "length_mm": 14,
-      "origin": [
-        -25.1,
-        9.7,
-        568.0
-      ],
-      "head_dir": [
-        -1,
-        0,
-        0
-      ],
-      "has_nut": true,
-      "hw_r": 3.0,
-      "hw_bbox": [
-        -28.1,
-        6.7,
-        565.0,
-        -11.3,
-        12.7,
-        571.0
-      ],
-      "tool_bbox": [
-        -42.4,
-        7.5,
-        565.8,
-        -28.4,
-        11.9,
-        570.2
-      ]
-    },
-    {
-      "id": "F_TOOL_Fan5015_UL",
-      "joint": "Blower5015",
-      "size": "M3x20",
-      "thread": "M3",
-      "length_mm": 20,
-      "origin": [
-        -5.4,
-        -28.1,
-        570.0
-      ],
-      "head_dir": [
-        0,
-        -1,
-        0
-      ],
-      "has_nut": true,
-      "hw_r": 3.0,
-      "hw_bbox": [
-        -8.4,
-        -31.1,
-        567.0,
-        -2.4,
-        -8.1,
-        573.0
-      ],
-      "tool_bbox": [
-        -7.6,
-        -46.4,
-        567.8,
-        -3.2,
-        -31.4,
-        572.2
-      ]
-    },
-    {
-      "id": "F_TOOL_Fan5015_LR",
-      "joint": "Blower5015",
-      "size": "M3x20",
-      "thread": "M3",
-      "length_mm": 20,
-      "origin": [
-        37.6,
-        -28.1,
-        532.0
-      ],
-      "head_dir": [
-        0,
-        -1,
-        0
-      ],
-      "has_nut": true,
-      "hw_r": 3.0,
-      "hw_bbox": [
-        34.6,
-        -31.1,
-        529.0,
-        40.6,
-        -8.1,
-        535.0
-      ],
-      "tool_bbox": [
-        35.4,
-        -46.4,
-        529.8,
-        39.8,
-        -31.4,
-        534.2
-      ]
-    },
-    {
-      "id": "F_TOOL_Duct_L",
-      "joint": "Nozzle_Duct",
-      "size": "M3x12",
-      "thread": "M3",
-      "length_mm": 12,
-      "origin": [
-        -14.0,
-        -18.1,
-        526.6
-      ],
-      "head_dir": [
-        0,
-        -1,
-        0
-      ],
-      "has_nut": true,
-      "hw_r": 3.0,
-      "hw_bbox": [
-        -17.0,
         -21.1,
-        523.6,
-        -11.0,
-        -7.1,
-        529.6
+        39.7,
+        608.2,
+        -17.9,
+        55.0,
+        611.4
+      ]
+    },
+    {
+      "id": "F_TOOL_Pinch_Up_R",
+      "joint": "Pinch_Up_R",
+      "size": "M3x20",
+      "hw_bbox": [
+        16.8,
+        18.2,
+        607.1,
+        22.2,
+        39.5,
+        612.5
       ],
       "tool_bbox": [
-        -16.2,
-        -37.4,
-        524.4,
-        -11.8,
-        -21.4,
-        528.8
+        17.9,
+        39.7,
+        608.2,
+        21.1,
+        55.0,
+        611.4
+      ]
+    },
+    {
+      "id": "F_TOOL_Pinch_Lo_L",
+      "joint": "Pinch_Lo_L",
+      "size": "M3x20",
+      "hw_bbox": [
+        -22.2,
+        18.2,
+        537.5,
+        -16.8,
+        39.5,
+        542.9
+      ],
+      "tool_bbox": [
+        -21.1,
+        39.7,
+        538.6,
+        -17.9,
+        55.0,
+        541.8
+      ]
+    },
+    {
+      "id": "F_TOOL_Pinch_Lo_R",
+      "joint": "Pinch_Lo_R",
+      "size": "M3x20",
+      "hw_bbox": [
+        16.8,
+        18.2,
+        537.5,
+        22.2,
+        39.5,
+        542.9
+      ],
+      "tool_bbox": [
+        17.9,
+        39.7,
+        538.6,
+        21.1,
+        55.0,
+        541.8
+      ]
+    },
+    {
+      "id": "F_TOOL_BeltLock_A_L",
+      "joint": "BeltLock_A_L",
+      "size": "M3x10",
+      "hw_bbox": [
+        -25.2,
+        29.0,
+        579.8,
+        -19.8,
+        40.2,
+        585.2
+      ],
+      "tool_bbox": [
+        -24.1,
+        40.4,
+        580.9,
+        -20.9,
+        55.0,
+        584.1
+      ]
+    },
+    {
+      "id": "F_TOOL_BeltLock_A_R",
+      "joint": "BeltLock_A_R",
+      "size": "M3x10",
+      "hw_bbox": [
+        19.8,
+        29.0,
+        579.8,
+        25.2,
+        40.2,
+        585.2
+      ],
+      "tool_bbox": [
+        20.9,
+        40.4,
+        580.9,
+        24.1,
+        55.0,
+        584.1
+      ]
+    },
+    {
+      "id": "F_TOOL_BeltLock_B_L",
+      "joint": "BeltLock_B_L",
+      "size": "M3x10",
+      "hw_bbox": [
+        -25.2,
+        29.0,
+        564.8,
+        -19.8,
+        40.2,
+        570.2
+      ],
+      "tool_bbox": [
+        -24.1,
+        40.4,
+        565.9,
+        -20.9,
+        55.0,
+        569.1
+      ]
+    },
+    {
+      "id": "F_TOOL_BeltLock_B_R",
+      "joint": "BeltLock_B_R",
+      "size": "M3x10",
+      "hw_bbox": [
+        19.8,
+        29.0,
+        564.8,
+        25.2,
+        40.2,
+        570.2
+      ],
+      "tool_bbox": [
+        20.9,
+        40.4,
+        565.9,
+        24.1,
+        55.0,
+        569.1
       ]
     },
     {
       "id": "F_TOOL_BFP_F",
-      "joint": "BFPTouch",
-      "size": "M3x12",
-      "thread": "M3",
-      "length_mm": 12,
-      "origin": [
-        22.0,
-        -7.5,
-        571.9
-      ],
-      "head_dir": [
-        0,
-        0,
-        1
-      ],
-      "has_nut": true,
-      "hw_r": 3.0,
+      "joint": "BFP_F",
+      "size": "M3x10",
       "hw_bbox": [
-        19.0,
-        -10.5,
-        559.9,
-        25.0,
-        -4.5,
-        574.9
+        16.8,
+        -9.95,
+        564.8,
+        22.2,
+        -4.55,
+        575.0
       ],
       "tool_bbox": [
-        19.8,
-        -9.7,
+        17.9,
+        -8.85,
         575.2,
-        24.2,
-        -5.3,
-        591.2
+        21.1,
+        -5.65,
+        598.0
       ]
     },
     {
       "id": "F_TOOL_BFP_R",
-      "joint": "BFPTouch",
-      "size": "M3x12",
-      "thread": "M3",
-      "length_mm": 12,
-      "origin": [
-        22.0,
-        10.5,
-        571.9
-      ],
-      "head_dir": [
-        0,
-        0,
-        1
-      ],
-      "has_nut": true,
-      "hw_r": 3.0,
+      "joint": "BFP_R",
+      "size": "M3x10",
       "hw_bbox": [
-        19.0,
-        7.5,
-        559.9,
-        25.0,
-        13.5,
-        574.9
+        16.8,
+        8.05,
+        564.8,
+        22.2,
+        13.45,
+        575.0
       ],
       "tool_bbox": [
-        19.8,
-        8.3,
+        17.9,
+        9.15,
         575.2,
-        24.2,
-        12.7,
-        591.2
+        21.1,
+        12.35,
+        598.0
       ]
     }
   ],
   "obstacles": [
+    {
+      "name": "COTS_Fan_4010",
+      "bbox": [
+        -20.0,
+        -24.8,
+        528.0,
+        20.0,
+        -14.8,
+        568.0
+      ]
+    },
+    {
+      "name": "COTS_V6_Heatsink",
+      "bbox": [
+        -8.0,
+        -8.0,
+        561.0,
+        8.0,
+        8.0,
+        576.5
+      ]
+    },
+    {
+      "name": "COTS_BFPTouch_Body",
+      "bbox": [
+        13.5,
+        -10.5,
+        518.0,
+        37.4,
+        14.0,
+        564.5
+      ]
+    },
     {
       "name": "LM10LUU_X_Upper",
       "bbox": [
@@ -1321,8 +700,7 @@
         27.5,
         37.5,
         607.0
-      ],
-      "exempt_joints": []
+      ]
     },
     {
       "name": "LM10LUU_X_Lower",
@@ -1333,56 +711,29 @@
         27.5,
         37.5,
         562.0
-      ],
-      "exempt_joints": []
-    },
-    {
-      "name": "V6_Heatsink_Fins",
-      "bbox": [
-        -11.15,
-        -11.15,
-        533.5,
-        11.15,
-        11.15,
-        563.5
-      ],
-      "exempt_joints": []
-    },
-    {
-      "name": "V6_Heater_Block",
-      "bbox": [
-        -8.0,
-        -8.0,
-        519.45,
-        8.0,
-        15.0,
-        530.85
-      ],
-      "exempt_joints": []
+      ]
     },
     {
       "name": "CoreXY_Belt_A",
       "bbox": [
-        -212.0,
+        -31.5,
         27.31,
         579.5,
-        -29.0,
+        31.5,
         28.69,
         585.5
-      ],
-      "exempt_joints": []
+      ]
     },
     {
       "name": "CoreXY_Belt_B",
       "bbox": [
-        -212.0,
+        -31.5,
         27.31,
         564.5,
-        -29.0,
+        31.5,
         28.69,
         570.5
-      ],
-      "exempt_joints": []
+      ]
     }
   ]
 }
