@@ -24,7 +24,7 @@ The JXY2-300 **High-Definition 2-Part `4020` Voron Clamshell Bowden Toolhead** (
    - **Author:** Bruno Porto
    - **Source:** https://www.printables.com/model/454827 (`Inspiration/BFPTouch/BFPTouch_Main_M3_Nut.stp`, `reuse/01_must/PRB/bfptouch/`)
    - **License:** Creative Commons Attribution 4.0 International (`CC BY 4.0`)
-   - **Usage:** Exact `24.5 × 23.9 × 46.5 mm` body + `+8.0–8.5 mm` rear optical PCB connector keep-out and `18.000 mm` top M3 mounting pitch integrated cleanly onto `TOOL_Rear_Carriage` (`+X` side, pin at `(+19.50, +1.75 mm)`, 100% isolated from `4010` exhaust by the sealed `45°` `+X` thermal baffle wall).
+   - **Usage:** Exact `24.5 × 23.9 × 46.5 mm` body + real `TowerPro SG90` servo (`11.8 × 31.9 × 29.9 mm`, user reference `Servo TowerPro 9g SG90.sc`) + `+8.5 mm` rear optical PCB connector keep-out and `18.000 mm` top M3 mounting pitch integrated cleanly onto `TOOL_Rear_Carriage` (`+X` side, pin at `(+24.00, -1.50 mm)`, 100% isolated from `4010` exhaust by the sealed `45°` `+X` thermal baffle wall).
 
 5. **Hero Me Gen7 Release V4 (Aerodynamic Benchmark Reference ONLY — Clean-Room Native CAD)**
    - **Author:** MediaMan3D (`Hero Me Gen7`)
