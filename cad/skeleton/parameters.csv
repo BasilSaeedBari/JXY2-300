@@ -43,11 +43,11 @@ PROV_KINEMATIC_H,mm,22 mm,22,PROVISIONAL: 3-pt kinematic mount + Phase 2 AC heat
 PROV_BED_CARR_H,mm,25 mm,25,PROVISIONAL: Bent 1.6 mm CRMS bed carriage stiffener depth,false
 PROV_V6_LEN,mm,62.5 mm,62.5,PROVISIONAL: E3D V6 groove-mount top to nozzle tip,false
 PROV_TOOL_NOZ_Y,mm,'-28 mm,-28,PROVISIONAL: Nozzle Y offset in front (-Y) of X-rod plane,false
-PROV_TOOL_FRONT,mm,28 mm,28,PROVISIONAL: 4010 hotend fan + shroud extent in front of nozzle,false
+PROV_TOOL_FRONT,mm,28 mm,28,PROVISIONAL: Tucked 5015 blower + BearExxa duct extent in front of nozzle (<=28 mm zero FRM churn),false
 PROV_TOOL_LEFT,mm,46 mm,46,PROVISIONAL: Toolhead -X margin from nozzle (sets XYJ_INNER_X),false
 PROV_TOOL_RIGHT,mm,44 mm,44,PROVISIONAL: Toolhead +X extent from nozzle (5015 blower),false
-PROV_BFP_X_OFF,mm,'-25 mm,-25,PROVISIONAL (IF-003): Target <=25 mm (flag 1.6mm heatsink gap for TOOL),false
-PROV_BFP_Y_OFF,mm,0 mm,0,PROVISIONAL (IF-003): BFPTouch Y offset from nozzle,false
+PROV_BFP_X_OFF,mm,22 mm,22,CONFIRMED (IF-003): BearExxa Bowden +X BFPTouch pin offset (<=25 mm; 4.85 mm heatsink gap + baffle),false
+PROV_BFP_Y_OFF,mm,1.5 mm,1.5,CONFIRMED (IF-003): BFPTouch Y offset from nozzle (1.75 mm clear of tucked 5015 blower),false
 PROV_SMPS_L,mm,200 mm,200,PROVISIONAL: 12V 10-15A SMPS length,false
 PROV_SMPS_W,mm,110 mm,110,PROVISIONAL: 12V 10-15A SMPS width,false
 PROV_SMPS_H,mm,50 mm,50,PROVISIONAL: 12V 10-15A SMPS height,false
@@ -70,7 +70,7 @@ BELT_R_IDLER,mm,IDLER_625ZZ_OD / 2 + BELT_T / 2,8.69,Smooth 625ZZ effective belt
 BELT_R_PULLEY,mm,PULLEY_20T_PD / 2,6.3662,20T GT2 pitch radius (6.3662 mm),false
 FRAME_COL_W,mm,24 mm,24,Skeleton corner bar envelope width (Option B adopted for FRM detail),false
 ELEC_BAY_H,mm,110 mm,110,Enclosed electronics & Z-drive bay height,false
-X_ROD_SPACING_Z,mm,50 mm,50,Vertical X-rod C-C spacing (IF-002),false
+X_ROD_SPACING_Z,mm,45 mm,45,Vertical X-rod C-C spacing (IF-002; Prusa i3 / BearExxa 45 mm standard),false
 BELT_Z_OFF,mm,7.5 mm,7.5,CoreXY Belt A (+7.5 -> 582.5) and Belt B (-7.5 -> 567.5),false
 XYJ_IDLER_Y_OFF,mm,BELT_R_IDLER,8.69,"XY joiner idler Y offset (+/-7.5 mm -> 15 mm C-C, clears neighbor sleeves)",false
 XYJ_Y_LEN,mm,PROV_LM10LUU_LEN + 10 mm,65,XY joiner Y length (65 mm),false
@@ -81,7 +81,7 @@ XYJ_OUTER_X,mm,Y_ROD_X + 14 mm,250,"XY joiner outer face |X| (250 mm; NO return-
 XY_FRONT_IN_IDLER_X,mm,XY_IDLER_X + 2 * BELT_R_IDLER,229.38,"Front-inner 625ZZ idler |X| (229.38 mm; east tangent = 220.69 mm EXACT)",false
 XY_FRONT_OUT_IDLER_X,mm,XYJ_OUTER_X + 2 mm,252,Front-outer 625ZZ idler |X| (252 mm -> outboard return belt at 260.69 mm),false
 XYMOT_X,mm,XY_FRONT_OUT_IDLER_X + BELT_R_IDLER - BELT_R_PULLEY,254.3238,"Rear XY motor |X| (254.3238 mm; outer tangent = 260.69 mm EXACT)",false
-XYJ_INNER_H,mm,X_ROD_SPACING_Z + ROD_DIA + 8 mm,68,XY joiner printed block height (68 mm),false
+XYJ_INNER_H,mm,X_ROD_SPACING_Z + ROD_DIA + 8 mm,63,XY joiner printed block height (63 mm at 45 mm X-rod spacing),false
 FRAME_INNER_X_HALF,mm,XYMOT_X + NEMA17_W / 2 + 2.6762 mm,278,Half inner chamber X (278 mm -> outer bar envelope X = 604 mm),false
 FRAME_OUTER_X,mm,2 * (FRAME_INNER_X_HALF + FRAME_COL_W),604,"Outer skeleton bar envelope X (604 mm; Option B sheet frame saves ~45 mm)",false
 Y_XROD_MIN,mm,'-TRAVEL_Y / 2 - PROV_TOOL_NOZ_Y,-122,X-rod Y at front travel limit (-122 mm),false
@@ -101,7 +101,7 @@ Z_OVERTRAVEL,mm,5 mm,5,Z mechanical overtravel margin per end,false
 Z_CARR_TOP_ZMAX,mm,ELEC_BAY_H + Z_BOT_HOLDER_H + Z_OVERTRAVEL + PROV_LM10LUU_LEN,188,Bed carriage top Z at Z=300 (188 mm),false
 Z_NOZZLE_TIP,mm,Z_CARR_TOP_ZMAX + PROV_KINEMATIC_H + PROV_BED_PLATE_T + TRAVEL_Z,514,Nozzle tip Z / Z=0 print plane (514 mm),false
 Z_GANTRY,mm,Z_NOZZLE_TIP + 61 mm,575,XY gantry & Y-rod centerline Z (575 mm),false
-FRAME_OUTER_Z,mm,Z_GANTRY + X_ROD_SPACING_Z / 2 + 30 mm,630,Outer frame Z height (630 mm),false
+FRAME_OUTER_Z,mm,Z_GANTRY + 55 mm,630,Outer frame Z height (630 mm constant; protects FRM DXFs at 45 mm X-rod spacing),false
 Z_ROD_X,mm,PLATE_X / 2 + 40 mm,195,Z guide rod |X| (195 mm),false
 Z_ROD_Y,mm,0 mm,0,Z guide rod Y,false
 Z_ROD_LEN,mm,Z_CARR_TOP_ZMAX + TRAVEL_Z + Z_OVERTRAVEL + Z_BOT_HOLDER_H - ELEC_BAY_H,401,Z smooth rod length (401 mm),false

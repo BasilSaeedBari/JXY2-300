@@ -1,25 +1,25 @@
 {
-  "model": "XYG_joiner_prototype.sc (v4, Area A true-mirror co-linear clamps, nominal JOINER_Y=28, DUMMY_CARR_X=-80)",
+  "model": "XYG_joiner_prototype.sc (v5, 45 mm BearExxa Bowden carriage + 63 mm joiner, nominal JOINER_Y=28, DUMMY_CARR_X=-80)",
   "belt_bodies": [
     {
-      "name": "Rig_Belt_A",
       "closed": true,
-      "faces": 22,
       "face_types": {
         "cylinder": 8,
         "plane": 14
       },
-      "volume_mm3": 8867.57029140744
+      "faces": 22,
+      "name": "Rig_Belt_A",
+      "volume_mm3": 8838.590291407478
     },
     {
-      "name": "Rig_Belt_B",
       "closed": true,
-      "faces": 14,
       "face_types": {
         "cylinder": 4,
         "plane": 10
       },
-      "volume_mm3": 4291.717508331292
+      "faces": 14,
+      "name": "Rig_Belt_B",
+      "volume_mm3": 4262.737508331296
     }
   ],
   "sketches": {
@@ -30,14 +30,14 @@
         {
           "id": "l0",
           "start": [
-            -105.5,
+            -109.0,
             28.0
           ],
           "end": [
             -211.9999999999992,
             27.99999999999912
           ],
-          "len": 106.4999999999992
+          "len": 103.0
         },
         {
           "id": "l1",
@@ -162,7 +162,7 @@
           "len": 10.295673211368713
         }
       ],
-      "totalLen": 1070.9625955806139,
+      "totalLen": 1067.4625955806146,
       "world_z": 579.5
     },
     "Rig_Belt_B_Sk": {
@@ -200,10 +200,10 @@
             28.00000000000017
           ],
           "end": [
-            -105.5,
+            -109.0,
             28.0
           ],
-          "len": 106.49999999999983
+          "len": 103.0
         }
       ],
       "arcs": [
@@ -244,7 +244,7 @@
           "len": 13.650220079847353
         }
       ],
-      "totalLen": 518.3233705714119,
+      "totalLen": 514.823370571412,
       "world_z": 564.5
     }
   },
@@ -255,13 +255,13 @@
       "z_mm": 582.5,
       "closed": false,
       "start_hint": [
-        -105.5,
+        -109.0,
         28.0
       ],
       "start_teeth_side": "RIGHT",
       "carriage_clamps": {
         "start": [
-          -105.5,
+          -109.0,
           28.0
         ]
       },
@@ -308,7 +308,7 @@
       "start_teeth_side": "LEFT",
       "carriage_clamps": {
         "end": [
-          -105.5,
+          -109.0,
           28.0
         ]
       },

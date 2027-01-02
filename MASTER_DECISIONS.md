@@ -1,6 +1,6 @@
 # Master decisions: locally viable 300 × 300 × 300 mm 3D printer (Pakistan)
 
-**Revision 8, 2026-12-27.**
+**Revision 9, 2027-01-02.**
 
 ## Revision History
 | Rev | Date | Changes |
@@ -13,6 +13,7 @@
 | 6 | 2026-12-26 | `D12` **RESTORED** (skeleton review): all 3 T8 nut mounts **float sideways (XY)** while staying **rigid vertically (Z)**; Z rod holders and deck leadscrew-flange screw holes **slotted for alignment at assembly** (Z-belt tensioning remains on the Z motor mount); T8 screw tops **stay free** (`REQ-ZAX-008` / `TST-065`). `D14` linked to `D12` float mounts. `IF-003` logged as **ACCEPTED v1 limitation** (unprobed `+X` strip = `\|BFP_X_OFF\|`, target `≤ 25 mm`). Provisional rod parallelism placeholders added (`IF-002`/`017`/`018`). Uncut `400 mm` T8 stack verified in `cad/skeleton/`. |
 | 7 | 2026-12-27 | Rev 6 skeleton **APPROVED as working baseline** (not frozen). **Frame Option B ADOPTED** (`D04`, `REQ-FRM-003a`): bent side/rear windowed panels + closed top perimeter ring (C-channel/flanged strip) + front lower electronics bay wall (torsionally closed box, not a U); front top cross member carries Y-rod front ends & front idler pairs; **2-edge C-bends + tab-and-slot only** (no 4-edge box flanges; stiffness ratio is an estimate, excluded from TSTs). **Z motor slot = `±15 mm`** (`Z_MOT_Y = -103..-133 mm`, `D12`, `IF-016`). **`PROV_BFP_X_OFF = -25 mm`** stays target; **flag `1.6 mm` BFP-to-heatsink gap** for `TOOL` phase (`IF-003`). **Open items logged (`RSK-009`–`011`):** T8 upward-lift (no lower collar), `KFL08` real height measurement, unpowered bed drop (`REQ-ZAX-007`). |
 | 8 | 2026-12-27 | Belt work **ACCEPTED** (`skeleton-v3_xyg-proto-1` snapshot tagged). Added **`REQ-XYG-007`** (true 0-DOF tangent-and-arc belt paths, real openings `≥ 1.5 mm`, zero link/rect bodies, automated tangency audit) & **`REQ-XYG-008`** (`OWN-R10`: XY 20T drive pulleys **`≥ 5` teeth in mesh** at belt tension `≥ T_target` — `92.66° = 5.15` teeth accepted without rerouting; Z 20T pulleys stay **`≥ 6` teeth**). Logged **`D17` v1 compromise:** belt teeth run on smooth `625ZZ` at front/rear corner idlers; upgrade path = toothed `20T` idlers if locally cheap. |
+| 9 | 2027-01-02 | **X-axis rod spacing standardized to `45 mm` C-C (Prusa i3 / BearExxa standard, `IF-002`)** and **4-part monolithic BearExxa v1 (`GPL-3.0`) Bowden + Voron Legacy (`GPL-3.0`) CoreXY toolhead ADOPTED** (replacing the rejected 8-part custom toolhead). `FRAME_OUTER_Z = Z_GANTRY + 55 mm` (`630 mm` constant) and tucked `5015` blower (`PROV_TOOL_FRONT = 28 mm` unchanged) preserve all `FRM` DXFs with zero outer envelope churn; `XYJ_INNER_H` shrinks `68 → 63 mm` (joiner idler spacers updated to `17.5` / `2.5 mm`). Zero brass heat-set inserts (`19× M3` captive hex nuts); integrated `+X` `BFPTouch` shelf at `(+22.0, +1.5 mm)` (`4.85 mm` heatsink gap + `2.8 mm` solid exhaust baffle, `22.0 mm` unprobed `-X` strip); `4` fixed Voron-Legacy toothed lock-in clamps on `TOOL_Rear_Clamp_Back` inside the `26 mm` inter-bearing gap (frame-side fine tensioning, zero floating shuttles); moving mass `~397 g ≤ 450 g`. |
 
 ---
 

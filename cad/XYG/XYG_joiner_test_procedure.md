@@ -1,6 +1,6 @@
 # XY Joiner & Idler Stack Prototype Test Procedure (`IF-009` / `D07` / `D17`)
 
-**Scope:** Bench qualification of **1× Left XY Joiner** (`1.6 mm` CRMS flat plates + PETG/ABS/ASA block + `LM10LUU` + `2× Ø10 mm` X-rod sockets + double-shear `625ZZ` idlers), **Front Double-Idler Bracket**, **Rear Corner Bracket (Motor A + `RLB`)**, and **Dummy X-Carriage** before cutting full printer sheet-metal batches.
+**Scope:** Bench qualification of **1× Left XY Joiner** (`1.6 mm` CRMS flat plates + `63 mm` PETG/ABS/ASA block + `LM10LUU` + `2× Ø10 mm` X-rod sockets at `45 mm` C-C + double-shear `625ZZ` idlers), **Front Double-Idler Bracket**, **Rear Corner Bracket (Motor A + `RLB`)**, and **Real `45 mm` BearExxa Bowden X-Carriage (`TOOL_Unibody_Core` + `TOOL_Rear_Clamp_Back`)** before cutting full printer sheet-metal batches.
 
 ## Prototype Rig BOM & Print/Cut Notes
 - **Laser-cut (`1.6 mm` CRMS, `K = 0.42`, `R_in = 2.0 mm`, 2-edge C-bends only):**
@@ -8,12 +8,12 @@
   - `dxf/XYG_Front_Idler_Bracket_L.dxf` (`52.0 × 133.19 mm` flat, qty `1`; flanges `45.6 mm`, min hole-to-bend `15.4 mm`)
   - `dxf/XYG_Rear_Corner_Bracket_L.dxf` (`79.0 × 170.19 mm` flat w/ `44 mm` upper setback over Motor A & `2.0 × 3.6 mm` obround relief, qty `1`; flanges `65.6 mm`, min hole-to-bend `8.8 mm`)
 - **3D-print (PETG/ABS/ASA, 4 perimeters, 40% gyroid, 0.2 mm layer, ZERO supports):**
-  - `stl/XYG_Joiner_Block_L.stl` (qty `1`; mirror in slicer for Right) — **print flat on `-Z` bottom plate face (`Z = 541`)** so inner clamp pillars grow straight up and all M5 bolt holes are vertical. Both horizontal `LM10LUU` (`Ø19.2 mm`, `+0.2 mm` ream allowance) and `2× Ø10.2 mm` X-rod bores include **truncated 45° teardrop crowns (`+Z` print-up)**; lightly deburr/ream the crown if `LM10LUU` insertion exceeds `30 N`. Real open front/rear belt channel (`X = -223.4..-215.0`, `Z = 556..594`) and carriage window (`Y = ±22`) provide `≥ 2.02 mm` belt-to-edge clearance (`≥ 1.5 mm` req per `REQ-XYG-007`).
-  - `stl/XYG_Dummy_X_Carriage.stl` (qty `1`, `50 × 44 × 66 mm` sliding test carriage on `220 mm` X-rod stubs, Belt A & Belt B clamp slots)
+  - `stl/XYG_Joiner_Block_L.stl` (`63 mm` tall at `45 mm` C-C X-rod spacing, qty `1`; mirror in slicer for Right) — **print flat on `-Z` bottom plate face (`Z = 543.5`)** so inner clamp pillars grow straight up and all M5 bolt holes are vertical. Both horizontal `LM10LUU` (`Ø19.2 mm`, `+0.2 mm` ream allowance) and `2× Ø10.2 mm` X-rod bores include **truncated 45° teardrop crowns (`+Z` print-up)**; lightly deburr/ream the crown if `LM10LUU` insertion exceeds `30 N`. Real open front/rear belt channel (`X = -223.4..-215.0`, `Z = 560..590`) and carriage window (`Y = ±22`) provide `≥ 2.02 mm` horizontal and `4.50 mm` vertical belt-to-edge clearance (`≥ 1.5 mm` req per `REQ-XYG-007`).
+  - Real `45 mm` X-carriage from `cad/TOOL/stl/`: `TOOL_Unibody_Core.stl` (`×1`) + `TOOL_Rear_Clamp_Back.stl` (`×1`, with integrated Voron-Legacy co-linear GT2 clamp teeth)
   - `stl/XYG_YRod_Clamp_Front.stl` (qty `1`) & `stl/XYG_YRod_Clamp_Rear.stl` (qty `1`)
-  - Spacer sleeves (print upright, zero supports): `XYG_Spacer_Joiner_6_5.stl` (`×2`), `XYG_Spacer_Joiner_21_5.stl` (`×2`), `XYG_Spacer_Front_14_9.stl` (`×2`), `XYG_Spacer_Front_19_9.stl` (`×2`), `XYG_Spacer_Rear_2_0.stl` (`×1`), `XYG_Spacer_Rear_29_8.stl` (`×1`).
+  - Spacer sleeves (print upright, zero supports): `XYG_Spacer_Joiner_2_5.stl` (`×2`), `XYG_Spacer_Joiner_17_5.stl` (`×2`), `XYG_Spacer_Front_14_9.stl` (`×2`), `XYG_Spacer_Front_19_9.stl` (`×2`), `XYG_Spacer_Rear_2_0.stl` (`×1`), `XYG_Spacer_Rear_29_8.stl` (`×1`).
 - **COTS Hardware (Bench Rig):**
-  - `1× LM10LUU` (`Ø19 × 55 mm` provisional), `1× Ø10 × 402 mm` Y-rod, **`2× Ø10 × 220 mm` X-rod stubs** (exposed `192 mm` for dummy carriage travel), `5× 625ZZ` (`5×16×5 mm`), `10×` plain M5 washers (`Ø9.5–10.5 mm`, `~1.0 mm`), `10×` large M5 washers (`Ø ≥ 18 mm`, `~1.5 mm`), `4× M5×80` + `4× M5×16` (joiner outer captive nuts) + `5× M5×55` + `6× M5` bench/clamp bolts + nyloc/hex nuts, `4× M3×20` + `4× M3×8` (motor) + M3 nuts, `1×` NEMA 17 + `20T GT2 5 mm` pulley, `~1.8 m` GT2 6 mm belt (plus `1.000 m` cut sample to weigh `m`), rigid wooden/steel test board w/ `+X` board-fixed belt end anchor (`X = -15 mm`).
+  - `1× LM10LUU` (`Ø19 × 55 mm` provisional), `1× Ø10 × 402 mm` Y-rod, **`2× Ø10 × 220 mm` X-rod stubs** (at `45 mm` C-C, exposed `192 mm` for carriage travel), `5× 625ZZ` (`5×16×5 mm`), `10×` plain M5 washers (`Ø9.5–10.5 mm`, `~1.0 mm`), `10×` large M5 washers (`Ø ≥ 18 mm`, `~1.5 mm`), `4× M5×75` + `4× M5×16` (joiner outer captive nuts) + `5× M5×55` + `6× M5` bench/clamp bolts + nyloc/hex nuts, `4× M3×20` + `4× M3×8` (motor) + M3 nuts, `1×` NEMA 17 + `20T GT2 5 mm` pulley, `~1.8 m` GT2 6 mm belt (plus `1.000 m` cut sample to weigh `m`), rigid wooden/steel test board w/ `+X` board-fixed belt end anchor (`X = -15 mm`).
 
 ---
 
@@ -47,7 +47,7 @@
    - **24-hour static hold:** Leave under `T_target = 15.0 N` tension for **24 hours**, then re-pluck at the same span `L` and compute `T_after = 4 · m · L² · f_after²`.
 5. **PASS Criteria:**
    - **Tracking:** Belt stays between the `Ø ≥ 18 mm` large washers on `XYJ_LA`, `XYJ_LB`, `FLA1`, `FLA2`, `RLB` for all 200 cycles — **`0` climb-outs**, **`0` visible belt edge fraying/rubber dust**, **`≥ 1.5 mm` actual clearance** in joiner belt openings (nominal `2.02 mm` wall / `2.62 mm` pillar), **`≥ 8.0 mm` actual clearance** on outboard return span (nominal `10.00 mm`).
-   - **Creep (`D07`/`D08`):** **`T_after ≥ 12.5 N`** (`≤ 17%` tension loss, i.e., `f_after ≥ 0.91 · f_initial`); M5 idler bolt tilt across the `71.2 mm` plate span **`≤ 0.20 mm`** (`< 0.16°`).
+   - **Creep (`D07`/`D08`):** **`T_after ≥ 12.5 N`** (`≤ 17%` tension loss, i.e., `f_after ≥ 0.91 · f_initial`); M5 idler bolt tilt across the `66.2 mm` plate span **`≤ 0.20 mm`** (`< 0.17°`).
 
 ## Test 4 — `LM10LUU` Fit, Slop, Friction & X-Rod Socket Grip (`REQ-XYG-004a`)
 1. **Bearing insertion & retention:** After optional light deburring/reaming of the horizontal teardrop crown, `LM10LUU` seats against the `+Y` shoulder with **`≤ 30 N`** hand force (no cracking at flexure slit); with `-Y` M3 retainer + washer installed, axial end play is **`≤ 0.10 mm`**.
