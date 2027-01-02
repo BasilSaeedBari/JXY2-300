@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>JXY2-300 — BOM Cost &amp; Sourcing Dashboard</title>
+<title>JXY2-300 — BOM Cost &amp; Karachi Sourcing Dashboard (JiddatDex)</title>
 <style>
   :root {
     --bg: #f6f7f9;
@@ -28,19 +28,14 @@
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.45;
-    -webkit-font-smoothing: antialiased;
+    margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text);
+    line-height: 1.45; -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 1320px; margin: 0 auto; padding: 24px 20px 56px; }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 24px 20px 56px; }
 
-  /* Header */
   header {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 16px; margin-bottom: 20px;
+    gap: 16px; margin-bottom: 18px;
   }
   .title-block h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
   .title-block p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
@@ -54,29 +49,28 @@
   button:hover, .file-btn:hover { border-color: #bcc5d3; background: #fbfcfd; }
   button.primary { background: var(--text); color: #fff; border-color: var(--text); }
   button.primary:hover { background: #293142; }
+  button.accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button.accent:hover { filter: brightness(0.95); }
   button.danger { color: var(--red); }
   input[type="file"] { display: none; }
 
-  /* Notice banner */
   .notice {
     background: var(--blue-bg); border: 1px solid #c5daf7; color: #19437d;
     border-radius: var(--radius); padding: 11px 14px; font-size: 13px;
-    margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-bottom: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
   }
-  .notice.hidden { display: none; }
 
-  /* KPI Grid */
   .kpi-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
     gap: 14px; margin-bottom: 18px;
   }
   .card {
     background: var(--surface); border: 1px solid var(--border);
     border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow);
   }
-  .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
   .kpi-val {
-    font-size: 26px; font-weight: 700; margin: 6px 0 4px;
+    font-size: 25px; font-weight: 700; margin: 6px 0 4px;
     font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
   }
   .kpi-sub { font-size: 12.5px; color: var(--muted); }
@@ -84,7 +78,6 @@
   .kpi-val.warn { color: var(--amber); }
   .kpi-val.bad  { color: var(--red); }
 
-  /* Budget runway bar */
   .runway-card { margin-bottom: 18px; }
   .card-head {
     display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
@@ -97,37 +90,21 @@
     height: 28px; width: 100%; background: var(--surface-2); border-radius: 7px;
     overflow: hidden; display: flex; border: 1px solid var(--border);
   }
-  .runway-seg { height: 100%; transition: width .25s ease; position: relative; cursor: pointer; }
+  .runway-seg { height: 100%; transition: width .25s ease; cursor: pointer; }
   .runway-seg:hover { filter: brightness(1.08); }
-  .marker {
-    position: absolute; top: 0; bottom: 0; width: 2px; pointer-events: none;
-  }
-  .marker .tag-top {
-    position: absolute; top: 0; transform: translateX(-50%);
-    font-size: 11px; font-weight: 700; white-space: nowrap;
-  }
-  .marker .tag-bot {
-    position: absolute; bottom: 0; transform: translateX(-50%);
-    font-size: 11px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums;
-  }
-  .marker-line {
-    position: absolute; top: 18px; bottom: 18px; left: 0; width: 2px;
-  }
+  .marker { position: absolute; top: 0; bottom: 0; width: 2px; pointer-events: none; }
+  .marker .tag-top { position: absolute; top: 0; transform: translateX(-50%); font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .marker .tag-bot { position: absolute; bottom: 0; transform: translateX(-50%); font-size: 11px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .marker-line { position: absolute; top: 18px; bottom: 18px; left: 0; width: 2px; }
 
-  /* Charts Row */
-  .charts-grid {
-    display: grid; grid-template-columns: 1.05fr 1.35fr; gap: 16px; margin-bottom: 18px;
-  }
+  .charts-grid { display: grid; grid-template-columns: 1.05fr 1.35fr; gap: 16px; margin-bottom: 18px; }
   @media (max-width: 920px) { .charts-grid { grid-template-columns: 1fr; } }
-  .donut-layout {
-    display: grid; grid-template-columns: 200px 1fr; gap: 18px; align-items: center;
-  }
+  .donut-layout { display: grid; grid-template-columns: 200px 1fr; gap: 18px; align-items: center; }
   @media (max-width: 560px) { .donut-layout { grid-template-columns: 1fr; justify-items: center; } }
   .legend { display: flex; flex-direction: column; gap: 7px; width: 100%; }
   .leg-row {
     display: grid; grid-template-columns: 12px 52px 1fr auto; gap: 8px; align-items: center;
-    font-size: 12.5px; padding: 4px 6px; border-radius: 6px; cursor: pointer;
-    transition: background .12s;
+    font-size: 12.5px; padding: 4px 6px; border-radius: 6px; cursor: pointer; transition: background .12s;
   }
   .leg-row:hover, .leg-row.active { background: var(--surface-2); }
   .leg-dot { width: 10px; height: 10px; border-radius: 3px; }
@@ -136,24 +113,19 @@
   .leg-bar { height: 100%; border-radius: 99px; }
   .leg-num { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; white-space: nowrap; }
 
-  /* Pareto bar list */
   .pareto-list { display: flex; flex-direction: column; gap: 9px; }
-  .p-row { display: grid; grid-template-columns: 1fr 96px 54px; gap: 10px; align-items: center; }
-  .p-label {
-    font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    display: flex; align-items: center; gap: 6px;
-  }
+  .p-row { display: grid; grid-template-columns: 1fr 98px 54px; gap: 10px; align-items: center; }
+  .p-label { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 6px; }
   .p-track { height: 10px; background: var(--surface-2); border-radius: 5px; overflow: hidden; margin-top: 3px; }
   .p-fill { height: 100%; border-radius: 5px; transition: width .25s ease; }
   .p-val { font-size: 12.5px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
   .p-pct { font-size: 11.5px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
 
-  /* Table Card */
   .toolbar {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
     gap: 10px; margin-bottom: 12px;
   }
-  .tabs { display: inline-flex; background: var(--surface-2); padding: 3px; border-radius: 8px; gap: 2px; }
+  .tabs { display: inline-flex; flex-wrap: wrap; background: var(--surface-2); padding: 3px; border-radius: 8px; gap: 2px; }
   .tab {
     border: none; background: transparent; box-shadow: none; padding: 6px 12px;
     font-size: 12.5px; color: var(--muted); border-radius: 6px;
@@ -168,29 +140,31 @@
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   th {
     text-align: left; font-size: 11.5px; font-weight: 700; color: var(--muted);
-    text-transform: uppercase; letter-spacing: 0.04em; padding: 10px 10px;
+    text-transform: uppercase; letter-spacing: 0.04em; padding: 10px 9px;
     border-bottom: 2px solid var(--border); white-space: nowrap; cursor: pointer; user-select: none;
   }
   th:hover { color: var(--text); }
-  td {
-    padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: top;
-  }
+  td { padding: 10px 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
   tr:hover td { background: #fafbfc; }
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .sub-pill {
     display: inline-block; padding: 2px 7px; border-radius: 5px; font-size: 11px;
     font-weight: 700; font-family: var(--mono); color: #fff;
   }
-  .status-pill {
-    display: inline-block; padding: 2px 7px; border-radius: 99px; font-size: 11px; font-weight: 600;
-  }
+  .status-pill { display: inline-block; padding: 2px 7px; border-radius: 99px; font-size: 11px; font-weight: 600; white-space: nowrap; }
   .st-ok   { background: var(--green-bg); color: var(--green); }
   .st-prov { background: var(--blue-bg);  color: var(--blue); }
   .st-tbd  { background: var(--amber-bg); color: var(--amber); }
   .item-title { font-weight: 600; color: var(--text); }
-  .item-spec  { font-size: 12px; color: var(--muted); margin-top: 2px; max-width: 460px; }
+  .item-spec  { font-size: 12px; color: var(--muted); margin-top: 2px; max-width: 410px; }
+  .jdex-tag {
+    display: inline-block; font-size: 11px; font-family: var(--mono); font-weight: 600;
+    padding: 1px 6px; border-radius: 4px; background: #eef2ff; color: #3448a5; margin-right: 4px;
+  }
+  .vendor-cell { font-size: 12px; color: #334155; max-width: 250px; }
+  .vendor-cell strong { color: var(--text); }
   .price-input {
-    width: 108px; text-align: right; padding: 5px 8px; border: 1px solid var(--border);
+    width: 104px; text-align: right; padding: 5px 8px; border: 1px solid var(--border);
     border-radius: 6px; font-family: var(--mono); font-size: 13px; background: #fff;
     font-variant-numeric: tabular-nums;
   }
@@ -201,9 +175,20 @@
     font-variant-numeric: tabular-nums;
   }
   .empty-state {
-    text-align: center; padding: 28px 16px; color: var(--muted); font-size: 13px;
+    text-align: center; padding: 24px 16px; color: var(--muted); font-size: 13px;
     border: 1px dashed var(--border); border-radius: 8px; background: #fafbfc;
   }
+  .vendor-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 12px; margin-top: 6px;
+  }
+  .vcard {
+    border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; background: #fcfcfd;
+  }
+  .vcard h3 { margin: 0 0 4px; font-size: 14px; }
+  .vcard .vmeta { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .vcard .vparts { font-size: 12.5px; color: var(--text); }
+  .vcard .vphone { font-family: var(--mono); font-size: 12px; color: var(--blue); font-weight: 600; margin-top: 6px; }
   .footnote { margin-top: 14px; font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
 </style>
 </head>
@@ -211,47 +196,45 @@
 <div class="wrap">
   <header>
     <div class="title-block">
-      <h1>JXY2-300 — Bill of Materials &amp; Cost Dashboard</h1>
-      <p>300 × 300 × 300 mm Open-Source CoreXY (Rev 9 · 45 mm BearExxa Bowden) · Target Sell: <strong>PKR 75,000</strong> · Cost Cap: <strong>PKR 50,000</strong> (Ideal: PKR 42k–45k)</p>
+      <h1>JXY2-300 — Bill of Materials &amp; Karachi Cost Dashboard</h1>
+      <p>300 × 300 × 300 mm CoreXY (Rev 9 · 45 mm BearExxa Bowden) · Target Sell: <strong>PKR 75,000</strong> · Cost Cap: <strong>PKR 50,000</strong> (Ideal: PKR 42k–45k)</p>
     </div>
     <div class="actions">
+      <button id="loadJdexBtn" class="accent" title="Apply all 11 verified JiddatDex Karachi/PK vendor quotes">Load JiddatDex Quotes</button>
       <label class="file-btn" title="Import a priced skeleton_bom_first_pass.csv">
         Import CSV
         <input type="file" id="csvFile" accept=".csv,text/csv" />
       </label>
       <button id="exportCsvBtn" class="primary">Export Priced CSV</button>
-      <button id="clearBtn" class="danger">Clear Saved Prices</button>
+      <button id="clearBtn" class="danger">Clear All Prices</button>
     </div>
   </header>
 
-  <div id="unpricedNotice" class="notice">
-    <div>
-      <strong>No PKR quotes entered yet</strong> (prices are intentionally left blank per project rules — zero invented estimates).
-      Type local <strong>Unit Price (PKR)</strong> directly into the table below or click <strong>Import CSV</strong>; all charts, Pareto rankings, and margin gauges update live and auto-save in your browser.
-    </div>
+  <div id="statusNotice" class="notice">
+    <div id="noticeText"></div>
   </div>
 
   <!-- KPI Strip -->
   <section class="kpi-grid">
     <div class="card">
-      <div class="kpi-label">Total Build Cost (Master BOM)</div>
+      <div class="kpi-label">Priced Subtotal (Master BOM)</div>
       <div class="kpi-val" id="kpiTotal">PKR 0</div>
       <div class="kpi-sub" id="kpiPriced">0 / 22 items priced</div>
     </div>
     <div class="card">
-      <div class="kpi-label">Margin vs PKR 75,000 Sell (D39/D40)</div>
-      <div class="kpi-val" id="kpiMargin">—</div>
-      <div class="kpi-sub" id="kpiMarginSub">Target ≥ PKR 25,000 (≤ PKR 50,000 build)</div>
+      <div class="kpi-label">Remaining Room Under PKR 50k Cap</div>
+      <div class="kpi-val" id="kpiHeadroom">—</div>
+      <div class="kpi-sub" id="kpiHeadroomSub">For unpriced items + warranty buffer</div>
     </div>
     <div class="card">
-      <div class="kpi-label">Top Cost Driver</div>
-      <div class="kpi-val" id="kpiTopDriver" style="font-size:18px; line-height:1.25;">Enter prices below</div>
-      <div class="kpi-sub" id="kpiTopSub">Shows #1 single line item &amp; % of total</div>
+      <div class="kpi-label">#1 Cost Driver (Priced)</div>
+      <div class="kpi-val" id="kpiTopDriver" style="font-size:17px; line-height:1.25;">—</div>
+      <div class="kpi-sub" id="kpiTopSub">Single most expensive line item</div>
     </div>
     <div class="card">
-      <div class="kpi-label">Sourcing &amp; Hardware Readiness</div>
-      <div class="kpi-val" id="kpiReady">22 lines</div>
-      <div class="kpi-sub" id="kpiReadySub">—</div>
+      <div class="kpi-label">JiddatDex Quote Coverage</div>
+      <div class="kpi-val" id="kpiCoverage">11 / 22</div>
+      <div class="kpi-sub" id="kpiCoverageSub">11 exact/verified PKR · 11 need phone quote</div>
     </div>
   </section>
 
@@ -263,7 +246,6 @@
     </div>
     <div class="runway-wrap">
       <div class="runway-track" id="runwayTrack"></div>
-      <!-- Markers at 42k (56%), 45k (60%), 50k (66.67%), 75k (100%) -->
       <div class="marker" style="left:56%;"><div class="tag-top" style="color:var(--green);">Ideal 42k</div><div class="marker-line" style="background:var(--green); opacity:.55;"></div></div>
       <div class="marker" style="left:60%;"><div class="marker-line" style="background:var(--green); opacity:.55;"></div><div class="tag-bot">45k</div></div>
       <div class="marker" style="left:66.67%;"><div class="tag-top" style="color:var(--red);">Cap 50k</div><div class="marker-line" style="background:var(--red);"></div><div class="tag-bot">66.7%</div></div>
@@ -275,7 +257,7 @@
   <section class="charts-grid">
     <div class="card">
       <div class="card-head">
-        <h2 id="donutTitle">Breakdown by Subsystem</h2>
+        <h2 id="donutTitle">Cost Share by Subsystem (PKR)</h2>
         <span id="donutHint">Click a subsystem to filter table</span>
       </div>
       <div class="donut-layout">
@@ -293,47 +275,48 @@
     </div>
   </section>
 
-  <!-- Interactive BOM Table -->
+  <!-- Interactive BOM Table & Vendor Directory -->
   <section class="card">
     <div class="toolbar">
       <div class="tabs">
         <button class="tab active" data-tab="master">Master BOM (22)</button>
         <button class="tab" data-tab="zax">ZAX Delta (8)</button>
         <button class="tab" data-tab="tool">TOOL Delta (5)</button>
+        <button class="tab" data-tab="vendors">Karachi Vendors (15)</button>
       </div>
-      <div class="filters">
-        <input type="search" id="searchInput" placeholder="Search item, spec, or note..." />
-        <select id="subFilter">
-          <option value="ALL">All Subsystems</option>
-        </select>
+      <div class="filters" id="tableFilters">
+        <input type="search" id="searchInput" placeholder="Search item, vendor, JDEX ID..." />
+        <select id="subFilter"><option value="ALL">All Subsystems</option></select>
         <select id="statusFilter">
-          <option value="ALL">All Statuses</option>
-          <option value="UNPRICED">Unpriced Only</option>
+          <option value="ALL">All Lines</option>
+          <option value="PRICED">Priced (PKR Entered)</option>
+          <option value="UNPRICED">Unpriced (Needs Quote)</option>
           <option value="TBD">Avail TBD / Verify</option>
-          <option value="CONFIRMED">Confirmed</option>
+          <option value="CONFIRMED">Confirmed Spec</option>
         </select>
       </div>
     </div>
 
-    <div class="table-scroll">
+    <div id="tableWrap" class="table-scroll">
       <table>
         <thead>
           <tr>
-            <th data-sort="item_no" style="width:62px;">#</th>
-            <th data-sort="subsystem" style="width:74px;">Subsys</th>
+            <th data-sort="item_no" style="width:56px;">#</th>
+            <th data-sort="subsystem" style="width:68px;">Subsys</th>
             <th data-sort="item">Item &amp; Specification</th>
-            <th data-sort="qty" class="num" style="width:78px;">Qty</th>
-            <th style="width:110px;">Readiness</th>
-            <th data-sort="unit_price_pkr" class="num" style="width:128px;">Unit (PKR)</th>
-            <th data-sort="line_total_pkr" class="num" style="width:124px;">Line Total</th>
-            <th class="num" style="width:64px;">Share</th>
+            <th>JiddatDex Source / Karachi Vendor</th>
+            <th data-sort="qty" class="num" style="width:74px;">Qty</th>
+            <th style="width:102px;">Readiness</th>
+            <th data-sort="unit_price_pkr" class="num" style="width:118px;">Unit (PKR)</th>
+            <th data-sort="line_total_pkr" class="num" style="width:114px;">Line Total</th>
+            <th class="num" style="width:58px;">Share</th>
           </tr>
         </thead>
         <tbody id="bomBody"></tbody>
         <tfoot>
           <tr>
-            <td colspan="3" id="footLabel">Visible subtotal</td>
-            <td class="num" id="footQty"></td>
+            <td colspan="4" id="footLabel">Visible subtotal</td>
+            <td></td>
             <td></td>
             <td class="num" style="color:var(--muted);">Total PKR:</td>
             <td class="num" id="footTotal">PKR 0</td>
@@ -342,9 +325,17 @@
         </tfoot>
       </table>
     </div>
+
+    <div id="vendorsWrap" style="display:none;">
+      <p style="margin:4px 0 12px; font-size:13px; color:var(--muted);">
+        Verified Pakistani &amp; Karachi suppliers pulled read-only from <code>JiddatDex/data/stores.csv</code> and <code>listings.csv</code> (2025–2026 receipts &amp; market survey).
+      </p>
+      <div class="vendor-grid" id="vendorGrid"></div>
+    </div>
+
     <div class="footnote">
-      <span>Source synced with <code>cad/skeleton/skeleton_bom_first_pass.csv</code>, <code>cad/ZAX/zax_bom_delta.csv</code>, and <code>cad/TOOL/tool_bom_delta.csv</code>.</span>
-      <span>Works 100% offline · Edits auto-saved locally in browser <code>localStorage</code>.</span>
+      <span>BOM synced with <code>skeleton_bom_first_pass.csv</code> + read-only vendor survey from <code>JiddatDex/data/listings.csv</code> (zero invented prices; unquoted lines stay blank).</span>
+      <span>Works 100% offline · Edits auto-saved in browser <code>localStorage</code>.</span>
     </div>
   </section>
 </div>
@@ -354,7 +345,7 @@ const TARGET_SELL = 75000;
 const COST_CAP = 50000;
 const IDEAL_LOW = 42000;
 const IDEAL_HIGH = 45000;
-const STORAGE_KEY = "jxy2_300_bom_prices_v1";
+const STORAGE_KEY = "jxy2_300_bom_prices_jdex_v2";
 
 const SUB_COLORS = {
   FRM:  "#2b4c7e",
@@ -368,70 +359,106 @@ const SUB_COLORS = {
   PRB:  "#b83b82",
 };
 
+// Verified exact/direct-composite JiddatDex PKR unit prices (only 100% grounded listings — ZERO invented numbers!)
+const JDEX_VERIFIED_PRICES = {
+  "master:5":  700,   // JDEX-0874 General Electronics Karachi Slip #45 (alt JDEX-0811 Rs 580 300mm DIY Automation)
+  "master:9":  210,   // JDEX-0809 DIY Automation (20T GT2 5mm bore)
+  "master:11": 469,   // JDEX-0808 SKMS & Sons Denso Hall (Rs 143/ft = Rs 1,000/7 ft -> Rs 469/m steel-core 2MGT 6mm)
+  "master:13": 550,   // Composite: 3x JDEX-0888 Refurb NEMA17 @ Rs 399 (Electronation) + 1x JDEX-0806 New Z @ Rs 1,000 (Omega/Digilog) = Rs 2,197 / 4 = Rs 549.25 (use 1000 if 4x new)
+  "master:15": 1650,  // JDEX-0842 E3D V6 12V w/ heater+thermistor Rs 1,450 (Etech Retails) + 2x JDEX-0819 PC4 Rs 200 (H&S Pneumatic); add 4010/5015 fans + PTFE when quoted
+  "master:16": 680,   // JDEX-0841 Etech Retails Karachi (MK8 all-metal extruder kit)
+  "master:17": 8619,  // JDEX-0885 Mega 2560 Rs 3,499 + JDEX-0837 RAMPS 1.6 Rs 1,200 + 4x JDEX-0556 A4988 Rs 920 + JDEX-0847 12V 30A SMPS Rs 3,000 (used SMPS = Rs 1,200 -> Rs 6,819)
+  "master:18": 1600,  // JDEX-0839 Etech Retails Karachi (2004 LCD w/ SD + encoder; Digilog Rs 1,700)
+  "master:19": 220,   // JDEX-0879 Electrobes (RAMPS mechanical limit switch)
+  "master:21": 4800,  // JDEX-0896 Electrobes Order #101268 (1 kg EXYZ matte black Rs 4,800/kg; 0.6 kg = Rs 2,880; 3DPRINT.PK PLA+ Rs 6,000/kg)
+  "master:22": 1793,  // Verified Katchi Gali + Hussaini + Asian Tools: 106x M5@4 + 61x M3@3 + 106x M5nut@6 + 61x M3nut@4 + 72x M5wash@3 + 6" ties@90
+};
+
 const DATA_MASTER = [
-  { item_no:"1",  subsystem:"FRM",  item:"CRMS 1.6 mm (16 ga) sheet — Option B ADOPTED (11 FRM + 6 XYG + 12 ZAX = 29 steel parts)", spec:"1220 x 2440 mm sheet (2.977 m2); FRM=1.886 m2 (63.4%) + XYG=0.055 m2 + ZAX=0.267 m2 (9.0% incl. 3x KFL08 backing plates) = 2.209 m2 gross (74.2%), 2403/2440 mm used, 487x440 mm still free", qty:1, unit:"sheet", note:"CONFIRMED single 1220x2440 sheet fits ALL Frame + XYG + ZAX steel parts (cad/ZAX/zax_sheet_nest_1220x2440.png)" },
-  { item_no:"2",  subsystem:"XYG",  item:"10 mm hardened smooth rod — X axis", spec:"Cut 460 mm each (from 1000 mm stock = 1 bar)", qty:2, unit:"pcs", note:"Stock: 1x 1000 mm bar (80 mm drop; 28 mm socket each side)" },
-  { item_no:"3",  subsystem:"XYG",  item:"10 mm hardened smooth rod — Y axis", spec:"Cut 402 mm each (from 1000 mm stock = 1 bar)", qty:2, unit:"pcs", note:"Stock: 1x 1000 mm bar (196 mm drop; clamped at Y=-176/+226 clear of front idlers & rear belts)" },
-  { item_no:"4",  subsystem:"ZAX",  item:"10 mm hardened smooth rod — Z guide rods", spec:"Cut 401-405 mm each (from 1000 mm stock = 1 bar; or 2x 400 mm stock if Z_OVERTRAVEL trimmed 1 mm)", qty:2, unit:"pcs", note:"Stock: 1x 1000 mm bar (190 mm drop); TOTAL 10 mm rod stock = 3x 1000 mm bars (2.70 m net)" },
-  { item_no:"5",  subsystem:"ZAX",  item:"T8 leadscrew (2 mm pitch, 4-start, 8 mm lead) + brass flange nut", spec:"400 mm standard COTS UNCUT (fits full 300 mm Z travel; 500 mm stock NOT required unless KFL08 stack grows)", qty:3, unit:"sets", note:"CONFIRMED stack fits 400 mm uncut; 500 mm stock = fallback if local nut/collar taller" },
-  { item_no:"6",  subsystem:"XYG",  item:"LM10LUU linear ball bearing (10 mm ID)", spec:"PROVISIONAL 19 mm OD x 55 mm L (2x X, 2x Y, 2x Z)", qty:6, unit:"pcs", note:"Verify actual local LM10LUU OD & length before detailing" },
-  { item_no:"7",  subsystem:"ZAX",  item:"KFL08 flange pillow block bearing (8 mm bore)", spec:"PROVISIONAL 48 x 27 x 12 mm + set-screw collar", qty:3, unit:"pcs", note:"LOCAL AVAILABILITY UNCONFIRMED (owner pick; carries axial bed + radial belt load)" },
-  { item_no:"8",  subsystem:"XYG",  item:"625ZZ non-flanged ball bearing (5 x 16 x 5 mm)", spec:"4x XY joiner + 4x front double-idler + 2x rear idler + 2x Z backside idler", qty:12, unit:"pcs", note:"D17: + 2x plain M5 (~10 mm) & 2x large M5 (>=18 mm) washers per bearing (24 each)" },
-  { item_no:"9",  subsystem:"XYG",  item:"20T GT2 aluminum drive pulley — 5 mm bore", spec:"For 2x XY motors + 1x Z motor", qty:3, unit:"pcs", note:"D18 SKU #1 (no 5x8 couplers)" },
-  { item_no:"10", subsystem:"ZAX",  item:"20T GT2 aluminum drive pulley — 8 mm bore", spec:"For 3x T8 leadscrews under deck", qty:3, unit:"pcs", note:"D18 SKU #2 (no 5x8 couplers)" },
-  { item_no:"11", subsystem:"XYG",  item:"GT2 6 mm open-ended timing belt (CoreXY A & B)", spec:"1782 mm active / ~1885 mm cut each -> order 4.0 m continuous", qty:4.0, unit:"m", note:"Fiberglass/steel-core GT2 6 mm; ~230 mm spare for clamps" },
-  { item_no:"12", subsystem:"ZAX",  item:"GT2 6 mm closed-loop timing belt (Z drive)", spec:"GT2-1300-6 (650T) nominal; +/-10 mm slot fits 1290/1300/1310; +/-15 mm slot fits 1280/1290/1300/1310/1320", qty:1, unit:"pcs", note:"LOCAL AVAILABILITY UNCONFIRMED — confirm local stock length before locking Z_IDLER_Y" },
-  { item_no:"13", subsystem:"ELEC", item:"NEMA 17 stepper motor", spec:"42 x 42 mm, <=48 mm body (2x XY, 1x Z high-torque >=0.48 N*m @ <=1.2-1.5 A for SF>=2.0 vs pull-out, 1x E)", qty:4, unit:"pcs", note:"Salvaged/local; verify step angle (1.8 vs 0.9 deg) per unit (D16); A4988 Z I_trip=1.15-1.20 A w/ heatsink+fan" },
-  { item_no:"14", subsystem:"BED",  item:"Build plate (glass or aluminum)", spec:"310 x 310 x 4 mm (PROVISIONAL thickness; 300 x 300 usable)", qty:1, unit:"pcs", note:"Phase 1 cold bed (D21); Phase 2 220V AC heater + SSR deferred (D22)" },
-  { item_no:"15", subsystem:"TOOL", item:"V6 hotend kit (1.75 mm Bowden)", spec:"V6 heatsink/heatbreak/block/nozzle + 12V 40W heater + 100k NTC + 4010 fan + 5015 blower + PTFE tube + PC4 fittings", qty:1, unit:"kit", note:"Owner picks availability TBD (D20)" },
-  { item_no:"16", subsystem:"EXT",  item:"Frame-mounted Bowden extruder", spec:"Bought MK8-type kit (preferred) or printed Wade's geared (M8 hobbed bolt fallback)", qty:1, unit:"kit", note:"Availability TBD (D19)" },
-  { item_no:"17", subsystem:"ELEC", item:"Control electronics", spec:"Arduino Mega 2560 + RAMPS 1.4/1.6 (D1 installed) + 4x A4988 drivers + 12V 10-15A SMPS + fused mains IEC inlet", qty:1, unit:"set", note:"D24-D26, D30, REQ-PRD-004" },
-  { item_no:"18", subsystem:"UI",   item:"RepRap 2004 character LCD + SD + encoder + reset", spec:"150 x 55 x 36.3 mm (BREP verified B25)", qty:1, unit:"pcs", note:"D06, D27-D29" },
-  { item_no:"19", subsystem:"ELEC", item:"Mechanical micro limit switch (X & Y homing ONLY)", spec:"12.9 x 6.6 x 5.9 mm (B24); 10 mm rod-clamp mounts (NO Z switch)", qty:2, unit:"pcs", note:"D31" },
-  { item_no:"20", subsystem:"PRB",  item:"BFPTouch probe kit (always fitted)", spec:"SG90 9g servo + TCST2103 optical sensor + M3x30 + pen spring + dedicated 5V buck converter + 2x 2x8 mm screws", qty:1, unit:"set", note:"D32-D36 (CR-004); matte black flag" },
-  { item_no:"21", subsystem:"FRM",  item:"Printed parts filament (PETG / ABS / ASA)", spec:"XY joiner blocks (63 mm height + 17.5/2.5 mm spacers), 4-part monolithic BearExxa Bowden toolhead (~90 g), T8 XY-float mounts, kinematic mounts, rod clamps, BFPTouch", qty:0.6, unit:"kg", note:"PROVISIONAL estimate (~600 g incl. matte black flag; 4-part toolhead ~90 g)" },
-  { item_no:"22", subsystem:"FRM",  item:"Fasteners (M3 & M5 bolts, nuts, plain & large >=18 mm washers)", spec:"Frame Option B exact = 52x M5 + 8x M5 (XYG) + 14x M3 + 4x M4 (SMPS); ZAX exact = 46x M5 + 28x M3 + 3x M8 Ø24 washers + 3x springs + bumpers; TOOL exact = 19x M3 + 19x M3 hex nuts (zero heat-set inserts) + braided sleeve/zip-ties", qty:1, unit:"lot", note:"FRM, ZAX & TOOL counts finalized; extruder finalized in EXT phase (D15)" },
+  { item_no:"1",  subsystem:"FRM",  item:"CRMS 1.6 mm (16 ga) sheet — Option B ADOPTED (29 steel parts)", spec:"1220 × 2440 mm sheet (2.977 m²); FRM + XYG + ZAX = 74.2% nested on ONE sheet", qty:1, unit:"sheet", note:"CONFIRMED single sheet fits all steel parts", jdex:"JDEX-0856/0857", vendor:"Laser Engravers Pvt Ltd (Korangi Sec 24, +92312551094) — POR quote needed for sheet + laser + air-bend" },
+  { item_no:"2",  subsystem:"XYG",  item:"10 mm hardened smooth rod — X axis", spec:"Cut 460 mm × 2 (from 1× 1000 mm bar)", qty:2, unit:"pcs", note:"Stock: 1× 1000 mm bar (total 3 m across X/Y/Z)", jdex:"Ref JDEX-0804/0805", vendor:"Super Transmission Bearings (Saddar, +923158603754) — quote 10mm×3m (benchmark: 8mm=Rs 3k, 12mm=Rs 4k per 3m bar)" },
+  { item_no:"3",  subsystem:"XYG",  item:"10 mm hardened smooth rod — Y axis", spec:"Cut 402 mm × 2 (from 1× 1000 mm bar)", qty:2, unit:"pcs", note:"Stock: 1× 1000 mm bar", jdex:"Ref JDEX-0804/0805", vendor:"Super Transmission Bearings (Saddar) — included in 1× 3000 mm bar quote above" },
+  { item_no:"4",  subsystem:"ZAX",  item:"10 mm hardened smooth rod — Z guide rods", spec:"Cut 401–405 mm × 2 (from 1× 1000 mm bar)", qty:2, unit:"pcs", note:"Total 10 mm rod stock = 3× 1000 mm bars (2.70 m net)", jdex:"Ref JDEX-0804/0805", vendor:"Super Transmission Bearings (Saddar) — included in 1× 3000 mm bar quote above" },
+  { item_no:"5",  subsystem:"ZAX",  item:"T8 leadscrew (8 mm lead, 400 mm uncut) + brass nut", spec:"400 mm standard COTS UNCUT (fits full 300 mm Z travel)", qty:3, unit:"sets", note:"CONFIRMED stack fits 400 mm uncut", jdex:"JDEX-0874 / 0811", vendor:"General Electronics (Gulshan, +923003549837) Rs 700/pc (Slip #45); DIY Automation 300mm Rs 580" },
+  { item_no:"6",  subsystem:"XYG",  item:"LM10LUU linear ball bearing (10 mm ID, long)", spec:"PROVISIONAL 19 mm OD × 55 mm L (2× X, 2× Y, 2× Z)", qty:6, unit:"pcs", note:"Verify actual local LM10LUU OD & length", jdex:"Ref JDEX-0801..0803", vendor:"M.A Bearing (+923332249541) / Super Transmission — quote LM10LUU (benchmark: LM8UU Rs 250, LM12UU Rs 280)" },
+  { item_no:"7",  subsystem:"ZAX",  item:"KFL08 flange pillow block bearing (8 mm bore)", spec:"PROVISIONAL 48 × 27 × 12 mm + set-screw collar", qty:3, unit:"pcs", note:"LOCAL AVAILABILITY UNCONFIRMED (owner pick)", jdex:"Not in JiddatDex", vendor:"Call M.A Bearing Center (Gul Plaza, +923332249541) & Super Transmission (Saddar, +923158603754)" },
+  { item_no:"8",  subsystem:"XYG",  item:"625ZZ non-flanged ball bearing (5 × 16 × 5 mm)", spec:"4× joiner + 4× front + 2× rear + 2× Z idler (D17 washer flanges)", qty:12, unit:"pcs", note:"D17: + 24× plain M5 & 24× large ≥18 mm washers", jdex:"Ref JDEX-0798/0800", vendor:"M.A Bearing / Murtaza FUS Shershah (+923212592398) — quote 625ZZ (benchmark: 623ZZ Rs 45, F695 flanged Rs 120!)" },
+  { item_no:"9",  subsystem:"XYG",  item:"20T GT2 aluminum drive pulley — 5 mm bore", spec:"For 2× XY motors + 1× Z motor (D18 SKU #1)", qty:3, unit:"pcs", note:"D18 SKU #1 (no 5×8 couplers)", jdex:"JDEX-0809", vendor:"DIY Automation (Online PK) — Rs 210/pc (black anodized aluminum)" },
+  { item_no:"10", subsystem:"ZAX",  item:"20T GT2 aluminum drive pulley — 8 mm bore", spec:"For 3× T8 leadscrews under deck (D18 SKU #2)", qty:3, unit:"pcs", note:"D18 SKU #2 (confirm 8 mm bore stock)", jdex:"Ref JDEX-0809", vendor:"DIY Automation / Electrobes — quote 8 mm bore (5 mm bore = Rs 210)" },
+  { item_no:"11", subsystem:"XYG",  item:"GT2 6 mm open-ended timing belt (CoreXY A & B)", spec:"1782 mm active / ~1885 mm cut each → order 4.0 m continuous", qty:4.0, unit:"m", note:"Italian steel-wire reinforced 2MGT 6 mm confirmed in Karachi", jdex:"JDEX-0808", vendor:"SKMS & Sons (Denso Hall Karachi, +923361422270) — Rs 143/ft (Rs 1,000/7 ft = Rs 469/m)" },
+  { item_no:"12", subsystem:"ZAX",  item:"GT2 6 mm closed-loop timing belt (Z drive)", spec:"GT2-1300-6 nominal; ±15 mm slot fits 1280/1290/1300/1310/1320", qty:1, unit:"pcs", note:"LOCAL AVAILABILITY UNCONFIRMED — confirm stock length", jdex:"Not in JiddatDex", vendor:"Call SKMS & Sons (Denso Hall, +923361422270) — ask for 1280–1320 mm closed-loop 2MGT 6mm" },
+  { item_no:"13", subsystem:"ELEC", item:"NEMA 17 stepper motor (3× salvaged + 1× high-torque Z)", spec:"42×42 mm, ≤48 mm body; Z ≥0.48 N·m @ ≤1.2–1.5 A", qty:4, unit:"pcs", note:"Verify step angle (1.8° vs 0.9°) per unit (D16)", jdex:"JDEX-0888 / 0806", vendor:"Electronation.pk refurb Rs 399 (JDEX-0888) / 6V 1A Rs 449; Omega Primes & Digilog new Rs 1,000 (4× new = Rs 4k)" },
+  { item_no:"14", subsystem:"BED",  item:"Build plate (310 × 310 × 4 mm glass or aluminum)", spec:"310 × 310 × 4 mm (300 × 300 usable); Phase 1 cold bed", qty:1, unit:"pcs", note:"Phase 2 220V AC heater + SSR deferred (D22)", jdex:"Not in JiddatDex", vendor:"Local Karachi glass/mirror shop (cut 310×310×4 mm float/tempered glass)" },
+  { item_no:"15", subsystem:"TOOL", item:"E3D V6 1.75 mm Bowden hotend kit + PC4 (+ fans/PTFE)", spec:"V6 12V 40W + 100k NTC + 2× PC4 + 4010 fan + 5015 blower + 680 mm PTFE", qty:1, unit:"kit", note:"V6 & PC4 priced; 4010/5015 fans & PTFE POR at Regal/H&S", jdex:"JDEX-0842/0819/0851", vendor:"Etech Retails V6 12V Rs 1,450; H&S Pneumatic PC4 Rs 100×2 + PTFE; Regal Saddar 5015 12V (POR)" },
+  { item_no:"16", subsystem:"EXT",  item:"Frame-mounted Bowden extruder (MK8 all-metal kit)", spec:"Bought MK8-type kit preferred (Wade's M8 fallback)", qty:1, unit:"kit", note:"CONFIRMED IN STOCK in Karachi!", jdex:"JDEX-0841", vendor:"Etech Retails (Regal/Saddar, +922135630392) — Rs 680 (all-metal MK8 feed kit)" },
+  { item_no:"17", subsystem:"ELEC", item:"Control electronics (Mega 2560 + RAMPS 1.6 + 4× A4988 + 12V SMPS)", spec:"Mega 2560 R3 + RAMPS 1.6 + 4× A4988 + 12V SMPS + IEC inlet", qty:1, unit:"set", note:"All 4 core electronics verified in JiddatDex (used SMPS saves Rs 1,800)", jdex:"JDEX-0885/837/556/847", vendor:"Electronation Mega Rs 3,499 + Etech RAMPS 1.6 Rs 1,200 + EHub 4×A4988 Rs 920 + Faizan 12V SMPS Rs 3,000 (used Rs 1,200)" },
+  { item_no:"18", subsystem:"UI",   item:"RepRap 2004 character LCD + SD + encoder + reset", spec:"150 × 55 × 36.3 mm (BREP verified B25)", qty:1, unit:"pcs", note:"CONFIRMED IN STOCK in Karachi!", jdex:"JDEX-0839 / 0840", vendor:"Etech Retails (Karachi) Rs 1,600 · Digilog.pk Rs 1,700" },
+  { item_no:"19", subsystem:"ELEC", item:"Mechanical micro limit switch (X & Y homing ONLY)", spec:"12.9 × 6.6 × 5.9 mm; 10 mm rod-clamp mounts (NO Z switch)", qty:2, unit:"pcs", note:"D31 (X & Y only)", jdex:"JDEX-0879", vendor:"Electrobes (Lahore, ships nationwide, +923377000766) — Rs 220/pc (with cable)" },
+  { item_no:"20", subsystem:"PRB",  item:"BFPTouch probe kit (SG90 + TCST2103 + 5V buck)", spec:"SG90 9g servo + TCST2103 optical sensor + M3×30 + spring + 5V buck", qty:1, unit:"set", note:"5V buck verified Rs 140–160; quote SG90 + TCST2103", jdex:"JDEX-0758 (partial)", vendor:"MegaEshop MP1584EN 5V buck Rs 140 (EHub LM2596 Rs 160); quote SG90 + TCST2103 at GE / Etech" },
+  { item_no:"21", subsystem:"FRM",  item:"Printed parts filament (PETG / ABS / ASA / PLA)", spec:"63 mm XY joiners + 4-part BearExxa toolhead (~90 g) + ZAX (~255 g) + clamps", qty:0.6, unit:"kg", note:"PROVISIONAL ~600 g total (priced at Electrobes 1 kg spool rate)", jdex:"JDEX-0896 / 0846", vendor:"Electrobes EXYZ Matte Black Rs 4,800/kg (Order #101268); 3DPRINT.PK Karachi XPLORER PLA+ Rs 6,000/kg" },
+  { item_no:"22", subsystem:"FRM",  item:"Fasteners lot (M3 & M5 bolts, nuts, washers, cable ties)", spec:"FRM (60×M5, 14×M3) + ZAX (46×M5, 28×M3, 3×M8 wash, 3×springs) + TOOL (19×M3 hex-nut)", qty:1, unit:"lot", note:"Priced from Katchi Gali + Hussaini + Asian Tools verified rates (add springs/M8 fender/sleeve)", jdex:"JDEX-0820..0836/0864", vendor:"Katchi Gali (M3 Rs 3, M5 Rs 4) + Hussaini SS304 nuts/washers (Rs 3–6) + Asian Tools ties Rs 90" },
 ];
 
 const DATA_ZAX = [
-  { item_no:"ZAX-01", subsystem:"ZAX", item:"1.6 mm CRMS ZAX sheet parts (12 parts / 6 SKUs)", spec:"Bed Carriage Main (1), Carriage Ribs (2), Z Rod Holders (4), Z Motor Sled (1), Tensioner Anchor (1), KFL08 Backing Plates (3) — nested in SAME 1220x2440 sheet", qty:0, unit:"sheet", note:"CONFIRMED 0 additional CRMS sheets needed (487x440 mm still spare)" },
-  { item_no:"ZAX-02", subsystem:"ZAX", item:"Printed ZAX parts (23 pieces, 12 STL SKUs)", spec:"2x LM10LUU Holder, 3x 3-pc Captive Dovetail Oldham, 3x Kinematic Thumbwheel + Seat, 4x Rod Clamp Insert, 1x Tensioner NutBlock, 2x Idler Spacer, 1x Heater Cable Clip (~255 g)", qty:0, unit:"kg", note:"Covered by existing 0.6 kg filament line (item 21)" },
-  { item_no:"ZAX-03", subsystem:"ZAX", item:"M5 bolts + M5 nuts & washers (ZAX joints)", spec:"46x M5 total (delta +34 M5 over skeleton estimate of 12): M5x10/12/16/20/25/50", qty:34, unit:"pcs", note:"D15 compliant (M5 only); included in Master item 22" },
-  { item_no:"ZAX-04", subsystem:"ZAX", item:"M3 bolts + M3 nuts (ZAX joints)", spec:"28x M3 total (delta +24 M3 over skeleton Z-mot 4x M3): M3x8/10/12/16/40", qty:24, unit:"pcs", note:"D15 compliant (M3 only); included in Master item 22" },
-  { item_no:"ZAX-05", subsystem:"ZAX", item:"DIN 9021 M8 large fender washer (Ø24x1.6) + 0.55 mm shim", spec:"3x sets above 20T 8 mm pulleys under ZAX_KFL08_Backing_Plate — RSK-009 anti-lift", qty:3, unit:"sets", note:"MITIGATES RSK-009 at +/-3.0 mm slot extremes" },
-  { item_no:"ZAX-06", subsystem:"ZAX", item:"Kinematic bed preload compression springs", spec:"Ø8–10 OD, Ø6 ID, 10–12 mm free length, medium stiffness", qty:3, unit:"pcs", note:"NEW delta for REQ-BED-001 kinematic bed preload" },
-  { item_no:"ZAX-07", subsystem:"ZAX", item:"Rubber bottom bumper pads (2–3 mm adhesive)", spec:"4x rubber pads on bottom deck / rod holder stops — RSK-011 soft bottom stop", qty:1, unit:"set", note:"Baseline RSK-011 mitigation" },
-  { item_no:"ZAX-08", subsystem:"ZAX", item:"Z-axis high-torque NEMA 17 spec delta", spec:"T_hold >= 0.48 N*m @ <=1.2–1.5 A (SF >= 2.0 vs pull-out)", qty:0, unit:"lot", note:"Spec delta on existing skeleton BOM item 13 (0 qty change)" },
+  { item_no:"ZAX-01", subsystem:"ZAX", item:"1.6 mm CRMS ZAX sheet parts (12 parts / 6 SKUs)", spec:"Bed Carriage, 2× Ribs, 4× Rod Holders, Sled, Anchor, 3× KFL08 Backing Plates — SAME 1220×2440 sheet", qty:0, unit:"sheet", note:"CONFIRMED 0 extra CRMS sheets needed", jdex:"Included #1", vendor:"Laser Engravers Pvt Ltd (same sheet)" },
+  { item_no:"ZAX-02", subsystem:"ZAX", item:"Printed ZAX parts (23 pcs, 12 STL SKUs, ~255 g)", spec:"2× LM10LUU Holder, 3× Captive Dovetail Oldham, 3× Kinematic Thumbwheel+Seat, 4× Rod Clamp, etc.", qty:0, unit:"kg", note:"Covered by Master item #21 (0.6 kg filament)", jdex:"Included #21", vendor:"Electrobes / 3DPRINT.PK" },
+  { item_no:"ZAX-03", subsystem:"ZAX", item:"M5 bolts + nuts & washers (ZAX delta +34 pcs)", spec:"46× M5 total (M5×10/12/16/20/25/50)", qty:34, unit:"pcs", note:"Included in Master item #22", jdex:"JDEX-0832/0835", vendor:"Katchi Gali (Rs 4/bolt) + Hussaini (Rs 6/nut)" },
+  { item_no:"ZAX-04", subsystem:"ZAX", item:"M3 bolts + nuts (ZAX delta +24 pcs)", spec:"28× M3 total (incl. 12× M3×10 T8 brass nut screws)", qty:24, unit:"pcs", note:"Included in Master item #22", jdex:"JDEX-0822/0827", vendor:"Katchi Gali (Rs 3/bolt) + Hussaini (Rs 4/nut)" },
+  { item_no:"ZAX-05", subsystem:"ZAX", item:"DIN 9021 M8 Ø24×1.6 large fender washer + 0.55 mm shim", spec:"3× sets for RSK-009 T8 anti-lift retention under KFL08 backing plate", qty:3, unit:"sets", note:"MITIGATES RSK-009", jdex:"Quote Hussaini", vendor:"Hussaini Enterprises (Saddar, +923052515253)" },
+  { item_no:"ZAX-06", subsystem:"ZAX", item:"Kinematic bed preload compression springs", spec:"Ø8–10 OD, Ø6 ID, 10–12 mm free length, medium stiffness", qty:3, unit:"pcs", note:"NEW delta for REQ-BED-001", jdex:"Ref JDEX-0880", vendor:"Local spring shop / Electrobes leveling kit (JDEX-0880 Rs 1,000)" },
+  { item_no:"ZAX-07", subsystem:"ZAX", item:"Rubber bottom bumper pads (2–3 mm adhesive)", spec:"4× pads for RSK-011 soft bottom stop", qty:1, unit:"set", note:"Baseline RSK-011 mitigation", jdex:"Hardware shop", vendor:"Local hardware / Saddar" },
+  { item_no:"ZAX-08", subsystem:"ZAX", item:"Z-axis high-torque NEMA 17 spec delta", spec:"T_hold ≥ 0.48 N·m @ ≤1.2–1.5 A (SF ≥ 2.0 vs pull-out)", qty:0, unit:"lot", note:"Priced as 1× new Rs 1,000 in Master item #13", jdex:"JDEX-0806/0807", vendor:"Omega Primes / Digilog.pk (Rs 1,000)" },
 ];
 
 const DATA_TOOL = [
-  { item_no:"TOOL-01", subsystem:"TOOL", item:"4-Part Monolithic Printed Bowden Toolhead (BearExxa v1 + Voron Legacy)", spec:"TOOL_Unibody_Core (50.3 g), TOOL_Rear_Clamp_Back (33.1 g), TOOL_V6_Front_Cap (4.0 g), TOOL_Nozzle_Fan_Duct (2.4 g) = ~90 g @ 35% gyroid infill", qty:0, unit:"kg", note:"Covered by existing 0.6 kg filament line (item 21); zero heat-set inserts" },
-  { item_no:"TOOL-02", subsystem:"TOOL", item:"M3x12 / M3x14 / M3x18 / M3x20 SHCS + M3 DIN 934 hex nuts", spec:"3x M3x12 (BFPTouch + Duct) + 4x M3x14 (4010) + 8x M3x18 (Rear Clamp) + 4x M3x20 (V6 Cap + 5015) = 19x M3 + 19x M3 hex nuts", qty:19, unit:"pcs", note:"D15 compliant (100% M3 + captive hex nuts, zero heat-set inserts); included in Master item 22" },
-  { item_no:"TOOL-03", subsystem:"TOOL", item:"BFPTouch SG90 servo self-tapping screws (2x8 mm, CR-004)", spec:"Supplied with SG90 servo / BFPTouch kit (item 20)", qty:0, unit:"pcs", note:"Included in skeleton BOM item 20 (CR-004)" },
-  { item_no:"TOOL-04", subsystem:"TOOL", item:"Braided expandable cable sleeve (Ø10 mm, ~1.0 m) + zip ties (10x)", spec:"Routes 13 conductors bundled with 680 mm Bowden PTFE overhead arch to rear-right frame clip", qty:1, unit:"set", note:"NEW delta for IF-015 harness strain relief" },
-  { item_no:"TOOL-05", subsystem:"TOOL", item:"E3D V6 1.75 mm kit + 4010 + 5015 + 680 mm PTFE + BFPTouch + 2x LM10LUU", spec:"No quantity delta vs skeleton_bom_first_pass.csv (items 6, 15, 20)", qty:0, unit:"lot", note:"Unchanged from skeleton BOM" },
+  { item_no:"TOOL-01", subsystem:"TOOL", item:"4-Part Monolithic Printed BearExxa Bowden Toolhead (~90 g)", spec:"TOOL_Unibody_Core (50.3 g), TOOL_Rear_Clamp_Back (33.1 g), TOOL_V6_Front_Cap (4.0 g), TOOL_Nozzle_Fan_Duct (2.4 g)", qty:0, unit:"kg", note:"Covered by Master item #21; zero heat-set inserts", jdex:"Included #21", vendor:"Electrobes / 3DPRINT.PK" },
+  { item_no:"TOOL-02", subsystem:"TOOL", item:"19× M3 SHCS + 19× M3 DIN 934 hex nuts (ZERO heat-sets)", spec:"3× M3×12 + 4× M3×14 + 8× M3×18 + 4× M3×20 + 19× M3 hex nuts", qty:19, unit:"pcs", note:"Included in Master item #22", jdex:"JDEX-0822/0827", vendor:"Katchi Gali (Rs 3/bolt) + Hussaini (Rs 4/nut)" },
+  { item_no:"TOOL-03", subsystem:"TOOL", item:"BFPTouch SG90 servo self-tapping screws (2×8 mm, CR-004)", spec:"Supplied with SG90 servo / BFPTouch kit", qty:0, unit:"pcs", note:"Included in Master item #20", jdex:"Included #20", vendor:"Included with SG90" },
+  { item_no:"TOOL-04", subsystem:"TOOL", item:"Braided cable sleeve (Ø10 mm, 1 m) + nylon zip ties (10×)", spec:"IF-015 overhead umbilical (13 conductors + 680 mm PTFE)", qty:1, unit:"set", note:"Zip ties verified Rs 90/pack; add Ø10 mm sleeve", jdex:"JDEX-0864 / 0870", vendor:"Asian Tools Center ties Rs 90; MOSPEC heat-shrink Rs 30–40/m; Regal sleeve" },
+  { item_no:"TOOL-05", subsystem:"TOOL", item:"E3D V6 + 4010 + 5015 + PTFE + BFPTouch + 2× LM10LUU", spec:"No qty delta vs Master items #6, #15, #20", qty:0, unit:"lot", note:"Unchanged from Master BOM", jdex:"JDEX-0842/0851", vendor:"Etech Retails / Regal / H&S Pneumatic" },
+];
+
+const VENDORS = [
+  { name:"Etech Retails", city:"Karachi", area:"Regal / Saddar", phone:"+922135630392", parts:"RAMPS 1.6 (Rs 1,200), 2004 LCD (Rs 1,600), E3D V6 12V (Rs 1,450), MK8 Extruder (Rs 680), DRV8825 (Rs 280)" },
+  { name:"Electronation.pk", city:"Karachi (Online)", area:"Online PK", phone:"+923202523525", parts:"Arduino Mega 2560 R3 (Rs 3,499), Refurb NEMA 17 (Rs 399), 6V 1A NEMA 17 (Rs 449), E3D V6 (Rs 1,699)" },
+  { name:"Super Transmission Bearings", city:"Karachi", area:"Saddar", phone:"+923158603754", parts:"Smooth rods (8mm×3m Rs 3,000; 12mm×3m Rs 4,000 — quote 10mm×3m!), LM8UU (Rs 250), LM12UU (Rs 280) — quote LM10LUU & KFL08" },
+  { name:"M.A Bearing Center", city:"Karachi", area:"Gul Plaza / Saddar", phone:"+923332249541", parts:"LM8UU (Rs 250), F695 5mm flanged (Rs 120), F623ZZ (Rs 200) — quote LM10LUU, 625ZZ, KFL08 in small qty" },
+  { name:"SKMS & Sons", city:"Karachi", area:"Denso Hall, N. Napier Rd", phone:"+923361422270", parts:"Italian steel-core 2MGT 6mm belt (Rs 143/ft = Rs 469/m) — call for closed-loop GT2-1280..1320-6 Z-belt!" },
+  { name:"Katchi Gali Fastener & Hardware", city:"Karachi", area:"Katchi Gali 3, Market Qtr", phone:"+923465577334", parts:"Bulk metric Allen bolts: M3×8/10 (Rs 3/pc), M5×8/10 (Rs 4/pc) — cheapest bolt source in Karachi" },
+  { name:"Hussaini Enterprises", city:"Karachi", area:"Saddar / Market Qtr", phone:"+923052515253", parts:"SS 304 Taiwan/Korea M3 hex nut (Rs 4), M3 nyloc (Rs 10), M5 hex nut (Rs 6), M5 flat washer (Rs 3), M8 fender washers" },
+  { name:"Faizan Electronics", city:"Karachi", area:"Hashoo / Coop Market, Saddar", phone:"+923343518650", parts:"12V 30A/33A SMPS (new Rs 3,000; used units from Rs 1,200 — ask for 12V 15A)" },
+  { name:"Laser Engravers Pvt Ltd", city:"Karachi", area:"Korangi Industrial Sec 24", phone:"+92312551094", parts:"Fiber laser cutting & CNC metal fabrication (Director Tanver Saleem) — quote 1× 1220×2440 1.6mm CRMS sheet" },
+  { name:"H&S Pneumatic Hub", city:"Karachi", area:"Saddar / Plaza", phone:"+923348597997", parts:"PC4-M6 / PC4-M10 pneumatic push-fit fittings (Rs 100/pc single qty) & 4mm OD PTFE Bowden tubing" },
+  { name:"Regal Electronics Market", city:"Karachi", area:"Regal Chowk, Saddar", phone:"Walk-in (Cash)", parts:"5015 12V radial blower (in stock, POR), 14 AWG silicone wire, Relimate/JST-XH connectors, braided sleeve" },
+  { name:"General Electronics (GE)", city:"Karachi", area:"Gulshan-e-Iqbal (Adj. SSUET)", phone:"+923003549837", parts:"T8 Leadscrew Rod (Rs 700, Slip #45), heated bed (Rs 3,000), Arduino/sensors/servos" },
+  { name:"Omega Primes / Digilog.pk", city:"Karachi", area:"Direct / Online PK", phone:"+923452413282", parts:"New 1.8° 1.5–1.7A NEMA 17 stepper motors (Rs 1,000/pc — ideal for high-torque Z motor); Digilog 2004 LCD (Rs 1,700)" },
+  { name:"Electrobes", city:"Lahore (Ships PK)", area:"Online PK", phone:"+923377000766", parts:"EXYZ 1 kg Matte Black PLA (Rs 4,800), Limit switches w/ cable (Rs 220), V6 nozzles (Rs 200), 12V 40W heater (Rs 250)" },
+  { name:"DIY Automation / ElectronicsHub / MOSPEC / Asian Tools", city:"Karachi / Lahore", area:"Online & Saddar", phone:"+923002146400", parts:"DIY: 20T GT2 5mm pulley (Rs 210), T8 300mm (Rs 580) · EHub: A4988 (Rs 230), LM2596 (Rs 160) · MOSPEC: connectors/heatshrink · Asian Tools: zip ties (Rs 90)" },
 ];
 
 const DATASETS = { master: DATA_MASTER, zax: DATA_ZAX, tool: DATA_TOOL };
+
+function loadInitialPrices() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw !== null) return JSON.parse(raw);
+  } catch {}
+  return { ...JDEX_VERIFIED_PRICES };
+}
 
 let state = {
   tab: "master",
   subFilter: "ALL",
   statusFilter: "ALL",
   search: "",
-  sortCol: "item_no",
-  sortDir: 1,
-  prices: loadPrices(),
+  sortCol: "line_total_pkr",
+  sortDir: -1,
+  prices: loadInitialPrices(),
 };
 
-function loadPrices() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
-  catch { return {}; }
-}
 function savePrices() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.prices)); } catch {}
 }
-
 function priceKey(tab, itemNo) { return `${tab}:${itemNo}`; }
 function getUnitPrice(tab, row) {
   const v = state.prices[priceKey(tab, row.item_no)];
@@ -439,12 +466,11 @@ function getUnitPrice(tab, row) {
 }
 function getLineTotal(tab, row) {
   const u = getUnitPrice(tab, row);
-  if (u === null) return null;
-  return u * Number(row.qty);
+  return u === null ? null : u * Number(row.qty);
 }
 function getReadiness(row) {
   const txt = (row.note + " " + row.spec).toUpperCase();
-  if (txt.includes("UNCONFIRMED") || txt.includes("TBD") || txt.includes("VERIFY")) return { code: "TBD", label: "TBD / Verify", cls: "st-tbd" };
+  if (txt.includes("UNCONFIRMED") || txt.includes("TBD") || txt.includes("VERIFY") || txt.includes("POR")) return { code: "TBD", label: "TBD / Quote", cls: "st-tbd" };
   if (txt.includes("PROVISIONAL")) return { code: "PROV", label: "Provisional", cls: "st-prov" };
   return { code: "CONFIRMED", label: "Confirmed", cls: "st-ok" };
 }
@@ -456,33 +482,27 @@ function fmtShort(n) {
   if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, "") + "k";
   return Math.round(n).toString();
 }
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
 
 function populateSubFilter() {
   const sel = document.getElementById("subFilter");
-  const cur = state.subFilter;
+  if (!DATASETS[state.tab]) return;
   const subs = [...new Set(DATASETS[state.tab].map(r => r.subsystem))];
   sel.innerHTML = `<option value="ALL">All Subsystems</option>` +
     subs.map(s => `<option value="${s}">${s}</option>`).join("");
-  sel.value = subs.includes(cur) ? cur : "ALL";
-  state.subFilter = sel.value;
+  if (!subs.includes(state.subFilter)) state.subFilter = "ALL";
+  sel.value = state.subFilter;
 }
 
 function renderAll() {
-  // Always drive KPIs & Runway from Master BOM (the complete printer build cost)
   const masterRows = DATA_MASTER;
   let totalCost = 0, pricedCount = 0;
-  let confCount = 0, provCount = 0, tbdCount = 0;
-  const subCost = {};
-  const subCount = {};
-  const pricedLines = [];
+  const subCost = {}, subCount = {}, pricedLines = [];
 
   for (const r of masterRows) {
-    const rd = getReadiness(r);
-    if (rd.code === "CONFIRMED") confCount++;
-    else if (rd.code === "PROV") provCount++;
-    else tbdCount++;
     subCount[r.subsystem] = (subCount[r.subsystem] || 0) + 1;
-
     const lt = getLineTotal("master", r);
     if (lt !== null) {
       totalCost += lt;
@@ -492,49 +512,55 @@ function renderAll() {
     }
   }
 
+  const unpricedCount = masterRows.length - pricedCount;
   const hasPrices = pricedCount > 0 && totalCost > 0;
-  document.getElementById("unpricedNotice").classList.toggle("hidden", hasPrices);
 
-  // KPI 1: Total Cost
+  // Notice banner
+  const noticeEl = document.getElementById("noticeText");
+  if (unpricedCount > 0 && hasPrices) {
+    noticeEl.innerHTML = `<strong>${pricedCount} / ${masterRows.length} Master BOM lines priced from verified JiddatDex Karachi listings (${fmtPKR(totalCost)}).</strong> ` +
+      `<strong>${unpricedCount} lines still need local quotes</strong> (CRMS sheet + laser/bend, 10 mm rods, LM10LUU, KFL08, 625ZZ, 20T 8mm, GT2-1300-6, glass bed, SG90/TCST) — filter <em>"Unpriced"</em> or check the <strong>Karachi Vendors</strong> tab for phone numbers.`;
+  } else if (!hasPrices) {
+    noticeEl.innerHTML = `<strong>All prices cleared.</strong> Click <strong>Load JiddatDex Quotes</strong> to restore verified Karachi/Pakistan vendor prices, or type your own PKR quotes below.`;
+  } else {
+    noticeEl.innerHTML = `<strong>100% of Master BOM priced (${fmtPKR(totalCost)})!</strong> Gross margin vs PKR 75,000 sell price: <strong>${fmtPKR(TARGET_SELL - totalCost)}</strong> (${(((TARGET_SELL - totalCost)/TARGET_SELL)*100).toFixed(1)}%).`;
+  }
+
+  // KPIs
   const kpiTotal = document.getElementById("kpiTotal");
   kpiTotal.textContent = hasPrices ? fmtPKR(totalCost) : "PKR 0";
   kpiTotal.className = "kpi-val " + (!hasPrices ? "" : totalCost <= IDEAL_HIGH ? "good" : totalCost <= COST_CAP ? "warn" : "bad");
-  document.getElementById("kpiPriced").textContent = `${pricedCount} / ${masterRows.length} master lines priced` +
-    (hasPrices ? ` · ${totalCost <= COST_CAP ? fmtPKR(COST_CAP - totalCost) + " under 50k cap" : fmtPKR(totalCost - COST_CAP) + " OVER 50k cap!"}` : "");
+  document.getElementById("kpiPriced").textContent = `${pricedCount} / ${masterRows.length} master lines priced (${unpricedCount} unpriced)`;
 
-  // KPI 2: Margin
-  const kpiMargin = document.getElementById("kpiMargin");
-  const kpiMarginSub = document.getElementById("kpiMarginSub");
+  const kpiHead = document.getElementById("kpiHeadroom");
+  const kpiHeadSub = document.getElementById("kpiHeadroomSub");
   if (hasPrices) {
-    const margin = TARGET_SELL - totalCost;
-    const pct = (margin / TARGET_SELL) * 100;
-    kpiMargin.textContent = fmtPKR(margin);
-    kpiMargin.className = "kpi-val " + (margin >= 25000 ? "good" : margin >= 20000 ? "warn" : "bad");
-    kpiMarginSub.textContent = `${pct.toFixed(1)}% gross margin at PKR 75,000 sell price`;
+    const rem = COST_CAP - totalCost;
+    kpiHead.textContent = rem >= 0 ? fmtPKR(rem) : "OVER " + fmtPKR(-rem);
+    kpiHead.className = "kpi-val " + (rem >= 10000 ? "good" : rem >= 0 ? "warn" : "bad");
+    kpiHeadSub.textContent = unpricedCount > 0
+      ? `Left for ${unpricedCount} unpriced items (Sell margin if done: ${fmtPKR(TARGET_SELL - totalCost)})`
+      : `Gross margin vs PKR 75k sell: ${fmtPKR(TARGET_SELL - totalCost)} (${(((TARGET_SELL-totalCost)/TARGET_SELL)*100).toFixed(1)}%)`;
   } else {
-    kpiMargin.textContent = "—";
-    kpiMargin.className = "kpi-val";
-    kpiMarginSub.textContent = "Target ≥ PKR 25,000 (≤ PKR 50,000 build)";
+    kpiHead.textContent = "PKR 50,000";
+    kpiHead.className = "kpi-val";
+    kpiHeadSub.textContent = "Hard build cost ceiling (D40)";
   }
 
-  // KPI 3: Top Cost Driver
   pricedLines.sort((a, b) => b.total - a.total);
   const kpiTop = document.getElementById("kpiTopDriver");
   const kpiTopSub = document.getElementById("kpiTopSub");
   if (pricedLines.length > 0) {
     const top = pricedLines[0];
-    const share = (top.total / totalCost) * 100;
-    kpiTop.textContent = `#${top.row.item_no} ${top.row.item.split("—")[0].trim()}`;
-    kpiTopSub.textContent = `${fmtPKR(top.total)} (${share.toFixed(1)}% of total) · [${top.row.subsystem}]`;
+    kpiTop.textContent = `#${top.row.item_no} ${top.row.item.split("(")[0].split("—")[0].trim()}`;
+    kpiTopSub.textContent = `${fmtPKR(top.total)} (${((top.total/totalCost)*100).toFixed(1)}% of priced cost) · [${top.row.subsystem}]`;
   } else {
-    const topSub = Object.entries(subCount).sort((a, b) => b[1] - a[1])[0];
-    kpiTop.textContent = "Awaiting PKR quotes";
-    kpiTopSub.textContent = `Most BOM lines: ${topSub[0]} (${topSub[1]} lines)`;
+    kpiTop.textContent = "—";
+    kpiTopSub.textContent = "Enter PKR unit prices or load JiddatDex quotes";
   }
 
-  // KPI 4: Readiness
-  document.getElementById("kpiReady").textContent = `${confCount} Ready · ${tbdCount} TBD`;
-  document.getElementById("kpiReadySub").textContent = `${confCount} confirmed · ${provCount} provisional · ${tbdCount} avail TBD/verify`;
+  document.getElementById("kpiCoverage").textContent = `${pricedCount} / ${masterRows.length}`;
+  document.getElementById("kpiCoverageSub").textContent = `${pricedCount} priced · ${unpricedCount} awaiting local quote`;
 
   // Runway Bar
   const runway = document.getElementById("runwayTrack");
@@ -544,34 +570,35 @@ function renderAll() {
     runway.innerHTML = entries.map(([sub, val]) => {
       const w = (val / scaleMax) * 100;
       return `<div class="runway-seg" style="width:${w.toFixed(2)}%; background:${SUB_COLORS[sub] || '#888'};"
-        title="${sub}: ${fmtPKR(val)} (${((val/totalCost)*100).toFixed(1)}%)"
+        title="${sub}: ${fmtPKR(val)} (${((val/totalCost)*100).toFixed(1)}% of priced)"
         onclick="toggleSub('${sub}')"></div>`;
     }).join("");
     document.getElementById("runwaySummary").textContent =
-      `Current: ${fmtPKR(totalCost)} (${((totalCost/TARGET_SELL)*100).toFixed(1)}% of sell price) · Ideal: 42k–45k · Cap: 50k`;
+      `Priced so far: ${fmtPKR(totalCost)} (${((totalCost/TARGET_SELL)*100).toFixed(1)}% of 75k sell) · ${fmtPKR(Math.max(0, COST_CAP - totalCost))} remaining under 50k cap`;
   } else {
-    runway.innerHTML = `<div style="width:100%; display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--muted);">Enter PKR prices below to visualize cost against 42k–45k ideal / 50k cap / 75k sell price</div>`;
-    document.getElementById("runwaySummary").textContent = "Ideal: PKR 42,000–45,000 · Hard Cap: PKR 50,000 · Sell Price: PKR 75,000";
+    runway.innerHTML = `<div style="width:100%; display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--muted);">Click "Load JiddatDex Quotes" or type PKR prices below</div>`;
   }
 
-  // Donut Chart (Cost by Subsystem when priced, else Line Count by Subsystem)
+  // Donut & Pareto
   const metricMap = hasPrices ? subCost : subCount;
   const metricTotal = hasPrices ? totalCost : masterRows.length;
-  document.getElementById("donutTitle").textContent = hasPrices ? "Cost Share by Subsystem (PKR)" : "BOM Lines by Subsystem (Unpriced)";
+  document.getElementById("donutTitle").textContent = hasPrices ? "Priced Cost Share by Subsystem (PKR)" : "BOM Lines by Subsystem (Unpriced)";
   renderDonut(metricMap, metricTotal, hasPrices);
-
-  // Pareto Chart
   renderPareto(pricedLines, totalCost, hasPrices);
 
-  // Table
-  renderTable(totalCost);
+  // Active tab view
+  const isVendors = state.tab === "vendors";
+  document.getElementById("tableWrap").style.display = isVendors ? "none" : "block";
+  document.getElementById("tableFilters").style.display = isVendors ? "none" : "flex";
+  document.getElementById("vendorsWrap").style.display = isVendors ? "block" : "none";
+  if (isVendors) renderVendors();
+  else renderTable(totalCost);
 }
 
 function renderDonut(map, total, isPKR) {
   const entries = Object.entries(map).sort((a, b) => b[1] - a[1]);
   const svg = document.getElementById("donutSvg");
-  const r = 74, cx = 100, cy = 100, sw = 28;
-  const C = 2 * Math.PI * r;
+  const r = 74, cx = 100, cy = 100, sw = 28, C = 2 * Math.PI * r;
   let offset = 0;
   let arcs = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#edf0f5" stroke-width="${sw}" />`;
 
@@ -591,16 +618,13 @@ function renderDonut(map, total, isPKR) {
     </circle>`;
     offset += len;
   }
-
-  arcs += `<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="11" font-weight="600" fill="#5c6678">${isPKR ? "TOTAL COST" : "MASTER BOM"}</text>`;
+  arcs += `<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="11" font-weight="600" fill="#5c6678">${isPKR ? "PRICED TOTAL" : "MASTER BOM"}</text>`;
   arcs += `<text x="${cx}" y="${cy + 16}" text-anchor="middle" font-size="17" font-weight="700" fill="#151922">${isPKR ? fmtShort(total) : total + " items"}</text>`;
   svg.innerHTML = arcs;
 
-  const leg = document.getElementById("donutLegend");
-  leg.innerHTML = entries.map(([sub, val]) => {
+  document.getElementById("donutLegend").innerHTML = entries.map(([sub, val]) => {
     const pct = total > 0 ? (val / total) * 100 : 0;
-    const active = state.subFilter === sub ? "active" : "";
-    return `<div class="leg-row ${active}" onclick="toggleSub('${sub}')">
+    return `<div class="leg-row ${state.subFilter === sub ? 'active' : ''}" onclick="toggleSub('${sub}')">
       <span class="leg-dot" style="background:${SUB_COLORS[sub] || '#888'}"></span>
       <span class="leg-code">${sub}</span>
       <div class="leg-bar-wrap"><div class="leg-bar" style="width:${pct.toFixed(1)}%; background:${SUB_COLORS[sub] || '#888'}"></div></div>
@@ -613,52 +637,35 @@ function renderPareto(pricedLines, totalCost, hasPrices) {
   const box = document.getElementById("paretoContainer");
   const title = document.getElementById("paretoTitle");
   const sub = document.getElementById("paretoSub");
-
   if (!hasPrices) {
-    title.textContent = "Sourcing Readiness & Key Cost-Sensitive Items";
-    sub.textContent = "Populate PKR unit prices below to unlock live Top-10 Pareto cost chart";
-    const tbdItems = DATA_MASTER.filter(r => getReadiness(r).code === "TBD");
-    box.innerHTML = `<div class="empty-state" style="text-align:left;">
-      <div style="font-weight:700; color:var(--text); margin-bottom:8px;">High-Impact Items to Quote First (Local Availability / Price Sensitive):</div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px 14px; font-size:12.5px;">
-        <div>• <strong>#1 CRMS 1.6 mm sheet</strong> (laser + bending)</div>
-        <div>• <strong>#13 4× NEMA 17</strong> (salvaged vs new)</div>
-        <div>• <strong>#17 Mega + RAMPS + SMPS</strong></div>
-        <div>• <strong>#15 E3D V6 + fans + PTFE</strong></div>
-        <div>• <strong>#2–4 3× 1000 mm Ø10 rods</strong></div>
-        <div>• <strong>#5 3× T8 leadscrews + nuts</strong></div>
-        <div>• <strong>#7 3× KFL08 bearings</strong> (avail TBD)</div>
-        <div>• <strong>#12 GT2-1300-6 closed belt</strong> (avail TBD)</div>
-      </div>
-      <div style="margin-top:10px; font-size:12px; color:var(--amber);"><strong>${tbdItems.length} items</strong> currently flagged <em>TBD / Verify</em> — click the <strong>TBD / Verify</strong> status filter below to review them.</div>
-    </div>`;
+    title.textContent = "Top Cost Drivers (Pareto)";
+    sub.textContent = "Load JiddatDex quotes or type PKR prices below";
+    box.innerHTML = `<div class="empty-state">No PKR prices entered. Click <strong>Load JiddatDex Quotes</strong> above to populate verified Karachi vendor prices instantly.</div>`;
     return;
   }
-
   title.textContent = "Top Cost Drivers — Pareto Ranking (PKR)";
   const topN = pricedLines.slice(0, 10);
   const maxVal = topN[0].total || 1;
   let cum = 0;
   const top5Share = pricedLines.slice(0, 5).reduce((s, x) => s + x.total, 0) / totalCost * 100;
-  sub.textContent = `Top 5 items = ${top5Share.toFixed(1)}% of total build cost`;
+  sub.textContent = `Top 5 priced lines = ${top5Share.toFixed(1)}% of priced subtotal`;
 
   box.innerHTML = `<div class="pareto-list">` + topN.map(entry => {
     cum += entry.total;
     const share = (entry.total / totalCost) * 100;
-    const cumPct = (cum / totalCost) * 100;
     const w = (entry.total / maxVal) * 100;
     const color = SUB_COLORS[entry.row.subsystem] || "#555";
-    const shortName = entry.row.item.split("—")[0].trim();
+    const shortName = entry.row.item.split("(")[0].split("—")[0].trim();
     return `<div class="p-row">
       <div style="min-width:0;">
         <div class="p-label">
           <span class="sub-pill" style="background:${color};">${entry.row.subsystem}</span>
-          <span title="${entry.row.item}">#${entry.row.item_no} ${shortName}</span>
+          <span title="${escapeHtml(entry.row.item)}">#${entry.row.item_no} ${escapeHtml(shortName)}</span>
         </div>
         <div class="p-track"><div class="p-fill" style="width:${w.toFixed(1)}%; background:${color};"></div></div>
       </div>
       <div class="p-val">${fmtPKR(entry.total)}</div>
-      <div class="p-pct" title="Cumulative: ${cumPct.toFixed(1)}%">${share.toFixed(1)}%</div>
+      <div class="p-pct" title="Cumulative: ${((cum/totalCost)*100).toFixed(1)}%">${share.toFixed(1)}%</div>
     </div>`;
   }).join("") + `</div>`;
 }
@@ -669,17 +676,18 @@ function renderTable(masterTotalCost) {
 
   let filtered = rows.filter(r => {
     if (state.subFilter !== "ALL" && r.subsystem !== state.subFilter) return false;
-    if (state.statusFilter === "UNPRICED" && getUnitPrice(state.tab, r) !== null) return false;
+    const up = getUnitPrice(state.tab, r);
+    if (state.statusFilter === "PRICED" && up === null) return false;
+    if (state.statusFilter === "UNPRICED" && up !== null) return false;
     if (state.statusFilter === "TBD" && getReadiness(r).code !== "TBD") return false;
     if (state.statusFilter === "CONFIRMED" && getReadiness(r).code !== "CONFIRMED") return false;
     if (q) {
-      const hay = `${r.item_no} ${r.subsystem} ${r.item} ${r.spec} ${r.note}`.toLowerCase();
+      const hay = `${r.item_no} ${r.subsystem} ${r.item} ${r.spec} ${r.note} ${r.jdex} ${r.vendor}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
 
-  // Sort
   filtered.sort((a, b) => {
     const col = state.sortCol;
     let va, vb;
@@ -718,11 +726,15 @@ function renderTable(masterTotalCost) {
         <div class="item-spec">${escapeHtml(r.spec)}</div>
         <div class="item-spec" style="color:#475467;"><em>${escapeHtml(r.note)}</em></div>
       </td>
+      <td class="vendor-cell">
+        <span class="jdex-tag">${escapeHtml(r.jdex || "—")}</span>
+        <div style="margin-top:3px;">${escapeHtml(r.vendor || "")}</div>
+      </td>
       <td class="num">${r.qty} ${r.unit}</td>
       <td><span class="status-pill ${rd.cls}">${rd.label}</span></td>
       <td class="num">
         <input class="price-input ${up !== null ? 'filled' : ''}" type="number" min="0" step="10"
-          placeholder="TBD" value="${up !== null ? up : ''}"
+          placeholder="Quote" value="${up !== null ? up : ''}"
           data-item="${r.item_no}" aria-label="Unit price PKR for item ${r.item_no}" />
       </td>
       <td class="num" style="font-weight:${lt !== null ? '700' : '400'}; color:${lt !== null ? 'var(--text)' : 'var(--muted)'};">
@@ -732,7 +744,6 @@ function renderTable(masterTotalCost) {
     </tr>`;
   }).join("");
 
-  // Bind price inputs without losing focus while typing
   tbody.querySelectorAll(".price-input").forEach(inp => {
     inp.addEventListener("change", e => {
       const no = e.target.dataset.item;
@@ -750,65 +761,72 @@ function renderTable(masterTotalCost) {
     ? ((visTotal / masterTotalCost) * 100).toFixed(1) + "%" : "—";
 }
 
-function escapeHtml(s) {
-  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+function renderVendors() {
+  document.getElementById("vendorGrid").innerHTML = VENDORS.map(v => `
+    <div class="vcard">
+      <h3>${escapeHtml(v.name)}</h3>
+      <div class="vmeta">${escapeHtml(v.city)} · ${escapeHtml(v.area)}</div>
+      <div class="vparts">${escapeHtml(v.parts)}</div>
+      <div class="vphone">${escapeHtml(v.phone)}</div>
+    </div>
+  `).join("");
 }
 
 function toggleSub(sub) {
+  if (state.tab === "vendors") {
+    state.tab = "master";
+    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === "master"));
+    populateSubFilter();
+  }
   state.subFilter = (state.subFilter === sub) ? "ALL" : sub;
   document.getElementById("subFilter").value = state.subFilter;
   renderAll();
 }
 
-// Export priced Master CSV matching exact schema of skeleton_bom_first_pass.csv
+document.getElementById("loadJdexBtn").addEventListener("click", () => {
+  state.prices = { ...state.prices, ...JDEX_VERIFIED_PRICES };
+  savePrices();
+  renderAll();
+});
+
 document.getElementById("exportCsvBtn").addEventListener("click", () => {
-  const rows = DATASETS[state.tab];
-  const qtyCol = state.tab === "master" ? "qty" : "qty_delta";
+  const tabKey = DATASETS[state.tab] ? state.tab : "master";
+  const rows = DATASETS[tabKey];
+  const qtyCol = tabKey === "master" ? "qty" : "qty_delta";
   const header = `item_no,subsystem,item,spec_or_stock_size,${qtyCol},unit,status_or_note,unit_price_pkr,line_total_pkr`;
-  const csvEsc = v => {
-    const s = String(v ?? "");
-    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-  };
+  const csvEsc = v => { const s = String(v ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
   const lines = [header];
   for (const r of rows) {
-    const up = getUnitPrice(state.tab, r);
-    const lt = getLineTotal(state.tab, r);
-    lines.push([
-      r.item_no, r.subsystem, r.item, r.spec, r.qty, r.unit, r.note,
-      up !== null ? up : "", lt !== null ? Math.round(lt) : ""
-    ].map(csvEsc).join(","));
+    const up = getUnitPrice(tabKey, r);
+    const lt = getLineTotal(tabKey, r);
+    lines.push([r.item_no, r.subsystem, r.item, r.spec, r.qty, r.unit, r.note, up !== null ? up : "", lt !== null ? Math.round(lt) : ""].map(csvEsc).join(","));
   }
   const blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv;charset=utf-8;" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = state.tab === "master" ? "skeleton_bom_first_pass.csv" : `${state.tab}_bom_delta.csv`;
+  a.download = tabKey === "master" ? "skeleton_bom_first_pass.csv" : `${tabKey}_bom_delta.csv`;
   a.click();
 });
 
-// Import CSV (reads unit_price_pkr by item_no into active tab)
 document.getElementById("csvFile").addEventListener("change", e => {
   const file = e.target.files[0];
   if (!file) return;
+  const tabKey = DATASETS[state.tab] ? state.tab : "master";
   const reader = new FileReader();
   reader.onload = ev => {
     const parsed = parseCSV(ev.target.result);
     if (parsed.length < 2) return;
     const hdr = parsed[0].map(h => h.trim().toLowerCase());
-    const iNo = hdr.indexOf("item_no");
-    const iUp = hdr.indexOf("unit_price_pkr");
+    const iNo = hdr.indexOf("item_no"), iUp = hdr.indexOf("unit_price_pkr");
     if (iNo < 0 || iUp < 0) { alert("CSV must have item_no and unit_price_pkr columns."); return; }
     let loaded = 0;
     for (let i = 1; i < parsed.length; i++) {
-      const no = (parsed[i][iNo] || "").trim();
-      const up = (parsed[i][iUp] || "").trim();
-      if (no && up !== "" && !isNaN(Number(up))) {
-        state.prices[priceKey(state.tab, no)] = Number(up);
-        loaded++;
-      }
+      const no = (parsed[i][iNo] || "").trim(), up = (parsed[i][iUp] || "").trim();
+      if (no && up !== "" && !isNaN(Number(up))) { state.prices[priceKey(tabKey, no)] = Number(up); loaded++; }
     }
     savePrices();
     renderAll();
-    alert(`Imported ${loaded} PKR unit prices into ${state.tab.toUpperCase()} BOM.`);
+    alert(`Imported ${loaded} PKR unit prices into ${tabKey.toUpperCase()} BOM.`);
   };
   reader.readAsText(file);
   e.target.value = "";
